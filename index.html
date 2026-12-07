@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>자전거문화사회적협동조합 (바이쿱) · 자전거면 충분하다</title>
+    <title>자전거문화사회적협동조합 (바이쿱)</title>
     <meta name="description" content="자전거문화사회적협동조합(바이쿱)은 2014년 6월 안전행정부 인가 제4호로 설립된 비영리 사회적협동조합이자 고용노동부 인증 사회적기업입니다. 찾아가는 자전거 안전교육과 정비·납품, 정책·문화, 시설 위탁 운영으로 일상 속 자전거 문화를 만들며, 누적 교육 인원 18만 명 이상을 기록했습니다.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="자전거문화사회적협동조합 (바이쿱)">
@@ -19,152 +19,187 @@
     <meta name="twitter:image" content="https://bikecoop2014-del.github.io/logo.png">
     <link rel="icon" href="logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="logo.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; scroll-behavior: smooth; }
-        section[id] { scroll-margin-top: 6rem; }
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Pretendard', sans-serif; scroll-behavior: smooth; }
         @media print {
             body * { visibility: hidden; }
             #printableCertificate, #printableCertificate * { visibility: visible; }
-            #printableCertificate { position: absolute; left: 0; top: 0; width: 100%; border-color: #059669 !important; }
+            #printableCertificate { position: absolute; left: 0; top: 0; width: 100%; }
         }
     </style>
+
+    <style id="certificate-design">
+#printableCertificate { position:relative; width:100%; max-width:650px; margin:0 auto 2rem; aspect-ratio:990/1400; overflow:hidden; container-type:inline-size; background:white; box-shadow:0 6px 20px #0002; color:#161713; }
+#printableCertificate .cert-art { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
+#printableCertificate .cert-title { position:absolute; top:22.5%; left:9%; width:82%; margin:0; font-family:system-ui,sans-serif; font-size:5.3cqw; line-height:1.2; font-weight:900; letter-spacing:-.06em; white-space:nowrap; }
+#printableCertificate .cert-fields { position:absolute; top:36.5%; left:14%; width:72%; font-family:serif; text-align:left; font-size:2.8cqw; line-height:1.6; }
+#printableCertificate .cert-row { display:grid; grid-template-columns:19% 1fr; column-gap:2%; align-items:start; }
+#printableCertificate .cert-row span:last-child { overflow-wrap:anywhere; }
+#printableCertificate .cert-body { position:absolute; top:50%; left:14%; width:72%; margin:0; font-family:serif; font-size:2.8cqw; line-height:1.75; word-break:keep-all; }
+#printableCertificate .cert-date { position:absolute; top:67%; left:12%; width:76%; font-family:serif; font-size:2.9cqw; }
+#printableCertificate .cert-org { position:absolute; top:72%; left:10%; width:80%; font-family:system-ui,sans-serif; font-size:3.1cqw; font-weight:800; line-height:1.45; color:#154e41; }
+#printableCertificate .cert-seal { position:absolute; top:69%; left:63.7%; width:15%; height:auto; }
+#printableCertificate .cert-no { position:absolute; top:5.9%; left:5%; font-size:2cqw; font-weight:700; }
+#certEligibility { margin:0 auto 1rem; max-width:650px; font-size:14px; text-align:left; color:#334155; }
+#printCertificate:disabled { opacity:.45; cursor:not-allowed; }
+@media print { @page { size:A4 portrait; margin:0; } html,body { margin:0!important; padding:0!important; } #printableCertificate { position:absolute!important; left:0!important; top:0!important; width:210mm!important; height:297mm!important; max-width:none!important; margin:0!important; box-shadow:none!important; print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+</style>
+<style id="recommendation-style">
+#purchase-panel{max-width:1180px;padding-top:56px;padding-bottom:100px}
+#purchase-panel .purchase-inner{background:#fff;border:1px solid #d5eae0;border-radius:24px;box-shadow:0 8px 30px #164e2d0b;padding:32px}
+#purchase-panel .purchase-heading{color:#075f47;font-weight:800;letter-spacing:.1em;font-size:12px}
+#purchase-panel .purchase-title{font-size:30px;font-weight:850;color:#16382d;margin:8px 0 12px}
+#purchase-panel .purchase-lead{color:#52675c;line-height:1.75;font-size:15px}
+#purchase-panel .products-title{font-size:23px;font-weight:800;color:#203e34;margin:32px 0 8px}
+#purchase-panel .products-intro{font-size:14px;color:#667a70;line-height:1.7;margin-bottom:22px}
+#purchase-panel .recommend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#purchase-panel .recommend-card{min-width:0;position:relative;background:white;border:1px solid #e1e9e3;border-radius:18px;overflow:hidden;text-align:center;box-shadow:0 4px 18px #193f2a0a}
+#purchase-panel .recommend-top{display:flex;align-items:center;justify-content:center;gap:9px;padding:18px 14px 4px}
+#purchase-panel .recommend-badge{display:inline-flex;background:#e5232e;color:white;border-radius:6px;padding:3px 8px;line-height:1.2;font-weight:800;font-size:18px}
+#purchase-panel .recommend-name{font-size:21px;font-weight:850;color:#151b18;line-height:1.3}
+#purchase-panel .recommend-imgbox{position:relative;width:100%;background:white}
+#purchase-panel .recommend-img{display:block;width:100%;height:240px;object-fit:contain;background:#fff}
+#purchase-panel .recommend-details{padding:8px 18px 22px}
+#purchase-panel .recommend-colour{font-size:15px;color:#33463c;line-height:1.45;margin:3px 0 12px;min-height:22px}
+#purchase-panel .recommend-price-label{font-size:13px;color:#758178;margin-right:6px}
+#purchase-panel .recommend-price{font-size:22px;font-weight:850;color:#17241c}
+#purchase-panel .recommend-context{font-size:13px;line-height:1.55;color:#78867d;margin:10px 0 0}
+#purchase-panel .product-photo-edit{display:none;position:absolute;right:10px;top:10px;padding:7px 9px;border:1px solid #b5dcc7;background:#fff;border-radius:8px;font-size:12px;font-weight:700;color:#116447;cursor:pointer}
+body.editing #purchase-panel .product-photo-edit{display:block}
+#purchase-panel .purchase-notice{margin-top:20px;padding:16px;border-radius:12px;background:#f2faf4;color:#52685b;font-size:13px;line-height:1.7}
+#purchase-panel .manufacturer{margin-top:32px;padding-top:25px;border-top:1px solid #e0ece3}
+#purchase-panel .manufacturer h3{font-weight:800;color:#1c4233;font-size:18px;margin-bottom:6px}
+#purchase-panel .manufacturer p{font-size:13px;color:#718277;margin-bottom:14px}
+#purchase-panel .manufacturer-links{display:flex;flex-wrap:wrap;gap:10px}
+#purchase-panel .manufacturer-links a{display:inline-block;border-radius:10px;padding:12px 17px;font-size:14px;font-weight:750;text-decoration:none}
+#purchase-panel .manufacturer-links a:nth-child(1){background:#0e9669;color:white}
+#purchase-panel .manufacturer-links a:nth-child(2){border:1px solid #9bd6b4;color:#08754f;background:#fff}
+#purchase-panel .manufacturer-links a:nth-child(3){background:#172f27;color:white}
+@media(max-width:640px){#purchase-panel{padding-top:30px}#purchase-panel .purchase-inner{padding:22px 16px}#purchase-panel .purchase-title{font-size:25px}#purchase-panel .recommend-grid{grid-template-columns:1fr;gap:14px}#purchase-panel .recommend-img{height:220px}}
+</style>
+<style id="bright-hero-style">
+      #hero { background: linear-gradient(118deg, #e7f9ed 0%, #f8fff9 46%, #e5f6ff 100%); color: #153d33; isolation: isolate; }
+      #hero::before, #hero::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+      #hero::before { width: 340px; height: 340px; top: -150px; right: 8%; background: rgba(255, 225, 138, .42); }
+      #hero::after { width: 390px; height: 390px; left: -150px; bottom: -230px; background: rgba(132, 221, 179, .24); }
+      #hero > div:first-child { opacity: .25; background-image: radial-gradient(#65ba91 1px, transparent 1px); }
+      #hero h1 { color: #163d33; }
+      #hero p { color: #496a61; }
+      #hero > div:nth-child(2) > span { color: #08744f; background: rgba(255,255,255,.8); border-color: #a5dfc2; }
+      #hero > div:nth-child(2) > div:first-child { border-color: #7ed8a8; box-shadow: 0 16px 35px rgba(13, 121, 79, .14); }
+    </style>
+
+<style id="home-layout-style">
+  #home-menu{padding:80px 20px;background:#fff} .home-menu-inner{max-width:1280px;margin:0 auto}.home-heading{text-align:center;margin-bottom:38px}.home-eyebrow{font-size:12px;font-weight:800;color:#079669;letter-spacing:.15em}.home-heading h2{font-size:30px;line-height:1.3;font-weight:800;color:#173d34;margin:8px 0}.home-heading p{color:#64748b;font-size:15px}.home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.home-card{display:flex;align-items:flex-start;gap:14px;width:100%;min-height:142px;padding:23px;background:#fff;border:1px solid #e2eee8;border-radius:18px;text-align:left;color:#1e293b;box-shadow:0 5px 20px rgba(20,80,55,.04);transition:transform .2s,border-color .2s,box-shadow .2s}.home-card:hover{transform:translateY(-4px);border-color:#6dd1a4;box-shadow:0 12px 28px rgba(20,100,65,.10)}.home-card:focus-visible{outline:3px solid #059669;outline-offset:3px}.menu-icon{flex:none;width:46px;height:46px;background:#e7f9ef;border-radius:13px;color:#059669;display:grid;place-items:center;font-size:19px}.menu-text{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}.menu-text strong{font-size:16px;line-height:1.4;font-weight:800;color:#183b32;word-break:keep-all}.menu-text span{font-size:13px;line-height:1.55;color:#718078;word-break:keep-all}.menu-arrow{color:#27a873;font-size:19px;line-height:1}
+  #detail-back{max-width:1280px;margin:0 auto;padding:26px 20px 0}#detail-back button{padding:10px 15px;border:1px solid #d5e9dd;background:white;border-radius:12px;color:#047857;font-weight:700;font-size:14px}
+  #about,#history,#tour-details,#quiz,#reservation,#contact,#nowon-panel,#purchase-panel,#detail-back{display:none!important}
+  body[data-view="about"] #about,body[data-view="about"] #history,body[data-view="tour"] #tour-details,body[data-view="quiz"] #quiz,body[data-view="education"] #reservation,body[data-view="contact"] #contact,body[data-view="nowon"] #nowon-panel,body[data-view="purchase"] #purchase-panel,body:not([data-view="home"]) #detail-back{display:block!important}
+  body:not([data-view="home"]) #hero,body:not([data-view="home"]) #home-menu,body:not([data-view="home"]) #photo-strip{display:none!important}
+  @media(max-width:1023px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){#home-menu{padding:55px 16px}.home-grid{gap:10px}.home-card{min-height:155px;padding:16px 12px;gap:9px}.menu-icon{width:36px;height:36px;font-size:16px}.menu-text strong{font-size:14px;overflow-wrap:anywhere}.menu-text span{font-size:12px;overflow-wrap:anywhere}.menu-arrow{display:none}.home-heading h2{font-size:25px}}
+</style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <style id="apply-style">
+        /* 한글 웹폰트: v2의 Google Fonts Pretendard 주소는 400을 반환해 실제로는 적용되지 않으므로 Pretendard Variable 로 연결 */
+        body { font-family: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }
+        /* 제작용 미리보기 편집 바는 공개 페이지에서 숨깁니다 (v2 원본 기능은 그대로 유지) */
+        #editorBar { display: none !important; }
+        body { padding-bottom: 0 !important; }
+        /* 학교 교육 신청 버튼 상태 */
+        #schoolSubmit.school-submit-ready { background: #059669 !important; color: #fff !important; cursor: pointer !important; }
+        #schoolSubmit.school-submit-ready:hover { background: #047857 !important; }
+        #schoolSubmit.school-submit-busy { opacity: .65; cursor: progress !important; }
+        .school-day { cursor: pointer; }
+        .school-day.school-day-full { cursor: not-allowed; }
+        .school-day.school-day-past { opacity: .5; cursor: not-allowed; }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+
+<body class="bg-slate-50 text-slate-800" data-view="home">
 
     <!-- 상단 헤더 -->
-    <header class="bg-white/95 backdrop-blur shadow-sm sticky top-0 z-50 border-b border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <a href="#top" class="flex items-center space-x-3 min-w-0">
-                <img src="logo.svg" alt="바이쿱 로고" width="48" height="48" class="h-12 w-12 object-contain rounded-full shadow-sm border border-emerald-100 shrink-0">
-                <span class="min-w-0">
-                    <span class="text-slate-900 font-extrabold text-sm sm:text-base block truncate">자전거문화사회적협동조합</span>
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="logo.png" alt="바이쿱 임시 로고" class="h-12 w-12 object-contain rounded-full shadow-sm border border-emerald-100" onerror="this.onerror=null;this.src='images/logo-fallback.svg'">
+                <div>
+                    <span class="text-slate-900 font-extrabold text-sm sm:text-base block">자전거문화사회적협동조합</span>
                     <span class="text-emerald-700 font-bold text-xs bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 inline-block mt-0.5">자전거면 충분하다!!</span>
-                </span>
-            </a>
-
-            <!-- 데스크톱 메뉴 -->
-            <nav class="hidden lg:flex items-center space-x-7 font-semibold text-slate-700 text-[15px]">
-                <a href="#about" class="hover:text-emerald-600 transition">조합소개</a>
-                <a href="#history" class="hover:text-emerald-600 transition">연혁·성과</a>
-                <a href="#programs" class="hover:text-emerald-600 transition">주요사업</a>
-                <a href="#quiz" class="hover:text-emerald-600 transition text-emerald-600">안전능력고사</a>
-                <a href="#reservation" class="hover:text-emerald-600 transition">교육신청</a>
-                <a href="#channels" class="hover:text-emerald-600 transition">공식채널</a>
-            </nav>
-
-            <div class="flex items-center gap-2">
-                <a href="#reservation" class="hidden sm:inline-flex bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-semibold shadow-sm transition text-sm">
-                    교육 신청하기
-                </a>
-                <!-- 모바일 햄버거 버튼 -->
-                <button type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기"
-                    class="lg:hidden w-11 h-11 rounded-xl border border-slate-200 text-slate-700 flex items-center justify-center hover:bg-slate-50 transition">
-                    <i class="fa-solid fa-bars text-lg" id="menuIcon"></i>
-                </button>
+                </div>
             </div>
-        </div>
 
-        <!-- 모바일 메뉴 패널 -->
-        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-100 bg-white shadow-lg">
-            <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col text-slate-700 font-semibold">
-                <a href="#about" class="mobile-link py-3 border-b border-slate-100 hover:text-emerald-600">조합소개</a>
-                <a href="#history" class="mobile-link py-3 border-b border-slate-100 hover:text-emerald-600">연혁·성과</a>
-                <a href="#programs" class="mobile-link py-3 border-b border-slate-100 hover:text-emerald-600">주요사업</a>
-                <a href="#quiz" class="mobile-link py-3 border-b border-slate-100 hover:text-emerald-600">자전거 안전지식 능력고사</a>
-                <a href="#reservation" class="mobile-link py-3 border-b border-slate-100 hover:text-emerald-600">학교 교육 신청</a>
-                <a href="#channels" class="mobile-link py-3 border-b border-slate-100 hover:text-emerald-600">공식 채널</a>
-                <a href="https://blog.naver.com/bikecoop" target="_blank" rel="noopener" class="mobile-link py-3 border-b border-slate-100 hover:text-emerald-600">네이버 공식 블로그 <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i></a>
-                <a href="#reservation" class="mobile-link mt-3 mb-2 bg-emerald-600 hover:bg-emerald-700 text-white text-center py-3 rounded-xl">교육 신청하기</a>
-            </nav>
         </div>
     </header>
 
-    <!-- 첫 화면 (히어로 섹션) -->
-    <section id="top" class="relative bg-gradient-to-r from-emerald-900 to-slate-900 text-white py-20 md:py-24 overflow-hidden">
+    <!-- 첫 화면 (히어로 섹션 - 첫 화면 로고 추가 완료) -->
+    <section id="hero" class="relative bg-gradient-to-r from-emerald-900 to-slate-900 text-white py-24 overflow-hidden">
         <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
-            <!-- 첫 화면 중앙 로고 -->
-            <div class="mb-7 bg-white p-2.5 rounded-full shadow-2xl border-4 border-emerald-400 transform hover:scale-105 transition">
-                <img src="logo.svg" alt="바이쿱 메인 로고" width="128" height="128" class="h-28 w-28 md:h-32 md:w-32 object-contain rounded-full">
+            <!-- 첫 화면 중앙에 배치된 조합 정식 로고 이미지 -->
+            <div class="mb-6 bg-white p-3 rounded-full shadow-2xl border-4 border-emerald-400 transform hover:scale-105 transition">
+                <img src="logo.png" alt="바이쿱 임시 로고" class="h-32 w-32 object-contain rounded-full" onerror="this.onerror=null;this.src='images/logo-fallback.svg'">
             </div>
 
             <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-sm px-4 py-1.5 rounded-full inline-block mb-6 font-medium">
                 자전거면 충분하다!! 자전거문화사회적협동조합
             </span>
-            <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
                 모두를 위한 자전거 교통 문화와<br>지속 가능한 미래를 열어갑니다
             </h1>
-            <p class="text-base md:text-xl text-slate-300 max-w-2xl mx-auto">
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">
                 일상 중심의 자전거 교통 문화 정착 및 안전한 교육 환경을 조성합니다.
             </p>
-
-            <div class="mt-9 flex flex-col sm:flex-row gap-3">
-                <a href="#reservation" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
-                    <i class="fa-regular fa-calendar-check mr-2"></i>학교 교육 신청
-                </a>
-                <a href="#quiz" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-7 py-3.5 rounded-xl transition">
-                    <i class="fa-solid fa-graduation-cap mr-2"></i>안전지식 능력고사
-                </a>
-            </div>
-
-            <div class="mt-10 grid grid-cols-3 gap-4 sm:gap-10 text-center w-full max-w-2xl">
-                <div>
-                    <div class="text-2xl md:text-3xl font-extrabold text-yellow-300">18만+</div>
-                    <div class="text-[11px] md:text-xs text-slate-400 mt-1">누적 교육 인원</div>
-                </div>
-                <div>
-                    <div class="text-2xl md:text-3xl font-extrabold text-emerald-300">2014</div>
-                    <div class="text-[11px] md:text-xs text-slate-400 mt-1">설립 이후</div>
-                </div>
-                <div>
-                    <div class="text-2xl md:text-3xl font-extrabold text-emerald-300">2027~29</div>
-                    <div class="text-[11px] md:text-xs text-slate-400 mt-1">노원구 어린이교통공원</div>
-                </div>
-            </div>
         </div>
     </section>
+
+
+    <main id="home-menu" aria-label="바이쿱 메뉴">
+      <div class="home-menu-inner">
+        <div class="home-heading"><span class="home-eyebrow">BIKECOOP</span><h2>무엇을 도와드릴까요?</h2><p>원하는 메뉴를 선택해 자세한 내용을 확인해 보세요.</p></div>
+        <div class="home-grid"><button type="button" class="home-card" data-open-view="about"><span class="menu-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span><span class="menu-text"><strong>조합소개</strong><span>바이쿱의 이야기와 발자취</span></span><span class="menu-arrow" aria-hidden="true">→</span></button>
+<button type="button" class="home-card" data-open-view="education"><span class="menu-icon"><i class="fa-solid fa-school" aria-hidden="true"></i></span><span class="menu-text"><strong>찾아가는 자전거안전교육 신청</strong><span>학교 교육 일정 및 신청 안내</span></span><span class="menu-arrow" aria-hidden="true">→</span></button>
+<button type="button" class="home-card" data-open-view="nowon"><span class="menu-icon"><i class="fa-solid fa-traffic-light" aria-hidden="true"></i></span><span class="menu-text"><strong>어린이교통공원 교육신청</strong><span>노원구 어린이교통공원 교육 안내</span></span><span class="menu-arrow" aria-hidden="true">→</span></button>
+<button type="button" class="home-card" data-open-view="tour"><span class="menu-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span><span class="menu-text"><strong>자전거국토종주</strong><span>청소년 국토종주 프로그램</span></span><span class="menu-arrow" aria-hidden="true">→</span></button>
+<button type="button" class="home-card" data-open-view="purchase"><span class="menu-icon"><i class="fa-solid fa-handshake-angle" aria-hidden="true"></i></span><span class="menu-text"><strong>사회연대 우선구매</strong><span>공공·순찰용 자전거 구매 안내</span></span><span class="menu-arrow" aria-hidden="true">→</span></button>
+<a class="home-card" href="https://m.blog.naver.com/bikecoop" target="_blank" rel="noopener noreferrer"><span class="menu-icon"><i class="fa-solid fa-blog" aria-hidden="true"></i></span><span class="menu-text"><strong>블로그</strong><span>바이쿱의 새로운 소식</span></span><span class="menu-arrow" aria-hidden="true">→</span></a>
+<button type="button" class="home-card" data-open-view="quiz"><span class="menu-icon"><i class="fa-solid fa-bicycle" aria-hidden="true"></i></span><span class="menu-text"><strong>자전거안전지식능력시험</strong><span>문제를 풀고 안전 지식 확인</span></span><span class="menu-arrow" aria-hidden="true">→</span></button>
+<button type="button" class="home-card" data-open-view="contact"><span class="menu-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span class="menu-text"><strong>문의하기</strong><span>바이쿱 연락처와 오시는 길</span></span><span class="menu-arrow" aria-hidden="true">→</span></button></div>
+      </div>
+    </main>
+
+<section id="photo-strip" aria-label="바이쿱 활동 사진">
+ <div class="photo-heading"><span class="home-eyebrow">BIKECOOP MOMENTS</span><h2>바이쿱과 함께한 순간</h2><p>교육, 라이딩, 토론회 현장을 전합니다. 사진을 누르면 블로그 원문을 볼 수 있습니다.</p></div>
+ <div class="photo-viewport"><div class="photo-track"><div class="photo-set" data-gallery-original><figure class="photo-card" data-photo-card="0"><a href="https://m.blog.naver.com/bikecoop/221608327601" target="_blank" rel="noopener noreferrer" aria-label="찾아가는 자전거안전교육 사진의 블로그 원문"><img data-photo-index="0" src="images/photo-01.jpg" alt="찾아가는 자전거안전교육" loading="lazy"></a><figcaption data-caption-index="0">찾아가는 자전거안전교육</figcaption><button type="button" class="gallery-edit-btn" data-photo-upload="0">사진 교체</button></figure>
+<figure class="photo-card" data-photo-card="1"><a href="https://m.blog.naver.com/bikecoop/221608327601" target="_blank" rel="noopener noreferrer" aria-label="자전거 안전교육 실습 사진의 블로그 원문"><img data-photo-index="1" src="images/photo-02.jpg" alt="자전거 안전교육 실습" loading="lazy"></a><figcaption data-caption-index="1">자전거 안전교육 실습</figcaption><button type="button" class="gallery-edit-btn" data-photo-upload="1">사진 교체</button></figure>
+<figure class="photo-card" data-photo-card="2"><a href="https://blog.naver.com/bikecoop/224277051615" target="_blank" rel="noopener noreferrer" aria-label="함께하는 자전거 라이딩 사진의 블로그 원문"><img data-photo-index="2" src="images/photo-03.jpg" alt="함께하는 자전거 라이딩" loading="lazy"></a><figcaption data-caption-index="2">함께하는 자전거 라이딩</figcaption><button type="button" class="gallery-edit-btn" data-photo-upload="2">사진 교체</button></figure>
+<figure class="photo-card" data-photo-card="3"><a href="https://blog.naver.com/bikecoop/221720170247" target="_blank" rel="noopener noreferrer" aria-label="전국 자전거단체 네트워크 토론회 사진의 블로그 원문"><img data-photo-index="3" src="images/photo-04.jpg" alt="전국 자전거단체 네트워크 토론회" loading="lazy"></a><figcaption data-caption-index="3">전국 자전거단체 네트워크 토론회</figcaption><button type="button" class="gallery-edit-btn" data-photo-upload="3">사진 교체</button></figure></div></div></div>
+ <input id="photo-file-input" type="file" accept="image/*" hidden>
+</section>
+<style>
+#photo-strip{padding:70px 0 95px;background:linear-gradient(130deg,#f1fbf5,#eef8fc);overflow:hidden}.photo-heading{text-align:center;padding:0 20px;margin-bottom:32px}.photo-heading h2{font-size:30px;line-height:1.3;font-weight:800;color:#173d34;margin:8px 0}.photo-heading p{font-size:14px;color:#64748b;line-height:1.6}.photo-viewport{overflow:hidden}.photo-track{display:flex;width:max-content;animation:photo-right 36s linear infinite}.photo-viewport:hover .photo-track,.photo-viewport:focus-within .photo-track,body.editing .photo-track{animation:none;transform:translateX(0)}body.editing .photo-viewport{overflow-x:auto}.photo-set{display:flex;gap:18px;padding-right:18px}.photo-card{width:300px;position:relative;flex:none;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #12543816}.photo-card img{display:block;width:300px;height:200px;object-fit:cover}.photo-card figcaption{font-size:14px;font-weight:700;color:#294a3e;padding:14px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gallery-edit-btn{display:none;position:absolute;top:10px;right:10px;background:#fff;color:#075e43;border:1px solid #a7e1c3;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;box-shadow:0 2px 8px #0002}body.editing .gallery-edit-btn{display:block}@keyframes photo-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}@media(prefers-reduced-motion:reduce){.photo-track{animation:none;transform:none}.photo-viewport{overflow-x:auto}}@media(max-width:550px){#photo-strip{padding:55px 0 85px}.photo-heading h2{font-size:25px}.photo-card{width:240px}.photo-card img{width:240px;height:170px}}
+</style>
+<script>
+(function(){const root=document.getElementById('photo-strip'), track=root.querySelector('.photo-track'), original=root.querySelector('[data-gallery-original]'), duplicate=original.cloneNode(true);duplicate.removeAttribute('data-gallery-original');duplicate.setAttribute('data-gallery-clone','');duplicate.setAttribute('aria-hidden','true');duplicate.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));track.appendChild(duplicate);
+ const input=document.getElementById('photo-file-input');let selected='';root.addEventListener('click',e=>{const btn=e.target.closest('[data-photo-upload]');if(btn){selected=btn.dataset.photoUpload;input.click();return;}if(document.body.classList.contains('editing')&&e.target.closest('.photo-card a'))e.preventDefault()});
+ input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file||!file.type.startsWith('image/')){input.value='';return;}const reader=new FileReader();reader.onload=()=>{root.querySelectorAll('img[data-photo-index="'+selected+'"]').forEach(img=>{img.src=reader.result;img.alt='직접 추가한 활동 사진'});root.querySelectorAll('[data-photo-card="'+selected+'"] a').forEach(a=>{a.removeAttribute('href');a.removeAttribute('target')});root.querySelectorAll('[data-caption-index="'+selected+'"]').forEach(c=>c.textContent='직접 추가한 사진');input.value='';};reader.readAsDataURL(file)});
+ root.addEventListener('input',e=>{if(!e.target.matches('[data-caption-index]'))return;const index=e.target.dataset.captionIndex;root.querySelectorAll('[data-caption-index="'+index+'"]').forEach(other=>{if(other!==e.target)other.textContent=e.target.textContent})});})();
+</script>
+
+    <div id="detail-back"><button type="button" data-open-view="home">← 첫 화면으로</button></div>
 
     <!-- 조합 소개 섹션 -->
     <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-14">
-            <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider mb-2 block">About Us</span>
+        <div class="text-center mb-16">
             <h2 class="text-3xl font-bold text-slate-900 mb-4">조합 소개</h2>
-            <p class="text-slate-600 max-w-3xl mx-auto leading-relaxed">
-                자전거문화사회적협동조합(바이쿱)은 2014년 6월 <b class="text-slate-800">안전행정부(현 행정안전부) 인가 제4호</b>로 설립된 비영리 사회적협동조합이자,
-                2019년 11월 <b class="text-slate-800">고용노동부 사회적기업 인증(제2019-243호)</b>을 받은 사회적경제 조직입니다.
-                자전거를 통해 생태적 전환을 이루고, 건강한 지역 공동체를 구축하며, 누구나 안전하게 자전거를 탈 수 있는 교육과 인프라를 만들어 갑니다.
+            <p class="text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                자전거문화사회적협동조합(바이쿱)은 자전거를 통해 생태적 전환을 이루고, 건강한 지역 공동체를 구축하며, 누구나 안전하게 자전거를 탈 수 있는 교육과 인프라를 만들어가는 비영리 사회적경제 조직입니다.
             </p>
-            <div class="mt-8 flex flex-wrap justify-center gap-2 text-xs font-semibold">
-                <span class="bg-white text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full shadow-sm"><i class="fa-solid fa-certificate mr-1 text-emerald-600"></i>사회적협동조합 인가 제4호</span>
-                <span class="bg-white text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full shadow-sm"><i class="fa-solid fa-certificate mr-1 text-emerald-600"></i>고용노동부 사회적기업 인증</span>
-                <span class="bg-white text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full shadow-sm"><i class="fa-solid fa-certificate mr-1 text-emerald-600"></i>자전거안전교육지도자 민간자격 발급기관</span>
-                <span class="bg-white text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full shadow-sm"><i class="fa-solid fa-award mr-1 text-emerald-600"></i>행정안전부장관 표창</span>
-            </div>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-white p-7 rounded-2xl border border-slate-100 shadow-sm">
-                <div class="w-11 h-11 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4"><i class="fa-solid fa-seedling"></i></div>
-                <h3 class="font-bold text-slate-900 mb-2">생태적 전환</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">자동차 중심의 일상을 자전거 중심으로 바꾸어 탄소를 줄이고, 동네의 속도를 사람의 속도로 되돌립니다.</p>
-            </div>
-            <div class="bg-white p-7 rounded-2xl border border-slate-100 shadow-sm">
-                <div class="w-11 h-11 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4"><i class="fa-solid fa-people-group"></i></div>
-                <h3 class="font-bold text-slate-900 mb-2">지역 공동체</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">조합원과 지역 주민, 학교와 지자체가 함께 만드는 자전거 생활 문화와 사회연대경제 활동을 이어갑니다.</p>
-            </div>
-            <div class="bg-white p-7 rounded-2xl border border-slate-100 shadow-sm">
-                <div class="w-11 h-11 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4"><i class="fa-solid fa-shield-halved"></i></div>
-                <h3 class="font-bold text-slate-900 mb-2">안전한 교육</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">찾아가는 자전거 안전교육과 실내 강습으로 아이부터 어른까지 스스로 안전하게 탈 수 있게 합니다.</p>
-            </div>
         </div>
     </section>
 
-    <!-- 조합 연혁 및 성과 섹션 -->
+    <!-- 조합 연혁 및 성과 섹션 — 공식 홈페이지(work_homepage/index.html) #history 내용을 그대로 반영 (2026-12-07) -->
     <section id="history" class="py-16 bg-slate-100/75 border-y border-slate-200/60">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
@@ -426,190 +461,112 @@
         </div>
     </section>
 
-    <!-- 주요 사업 소개 -->
-    <section id="programs" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-14">
-            <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider mb-2 block">Our Work</span>
-            <h2 class="text-3xl font-bold text-slate-900 mb-4">주요 사업 및 활동</h2>
-            <p class="text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                찾아가는 안전교육을 중심으로 정비·납품, 정책·문화, 시설 위탁 운영, 콘텐츠까지 다섯 축으로 일합니다.
-                카드를 클릭하면 세부 내용과 상품을 확인하실 수 있습니다.
-            </p>
+    <!-- 바이쿱 블로그의 2027 국토종주 프로그램 안내 -->
+    <section id="tour-details" class="py-20 bg-emerald-50/70 border-y border-emerald-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-emerald-700 font-semibold text-sm tracking-wider">BIKECOOP GRAND SLAM</span>
+          <h2 class="text-3xl font-bold text-slate-900 mt-2 mb-3">자전거 국토종주 그랜드슬램</h2>
+          <p class="text-slate-600 max-w-2xl mx-auto">자전거로 도전하고, 함께 달리며, 끝까지 해내는 경험. 바이쿱의 청소년 국토종주 1년 대장정을 소개합니다.</p>
+          <p class="text-xs text-slate-500 mt-3">2026년 11월 27일 바이쿱 블로그 게시글 기준입니다. 모집 상황과 세부 일정은 원문에서 확인해 주세요.</p>
         </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <!-- 1. 자전거 안전 교육 -->
-            <a href="#reservation" class="md:col-span-2 lg:col-span-1 bg-white p-7 rounded-2xl shadow-sm border-2 border-emerald-100 hover:shadow-lg hover:border-emerald-500 transition block group">
-                <div class="flex items-start justify-between mb-5">
-                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl group-hover:bg-emerald-600 group-hover:text-white transition">
-                        <i class="fa-solid fa-school"></i>
-                    </div>
-                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">주력 사업</span>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition">① 찾아가는 자전거 안전교육 &rarr;</h3>
-                <p class="text-sm text-slate-500 mb-4 leading-relaxed">미취학부터 성인·노인·장애인까지 생애주기별로 학교와 기관을 찾아갑니다.</p>
-                <ul class="space-y-1.5 text-[13px] text-slate-600 leading-relaxed">
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>미취학 밸런스바이크 3단계 → 초·중등 이론 20분 + 실습 40분 → 성인·노인·장애인</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>발달장애·느린학습자 소수정예 클래스(기수 5명 이내, 기본 5회기)</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>민간자격 ‘자전거안전교육지도자’ 발급기관 · 매년 강사단 워크숍(2023·2024년 각 40명)</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>2023년 136개교·21,619명, 2026년 평택 13개교·6,767명</span></li>
-                </ul>
-                <span class="inline-flex items-center gap-1 mt-5 text-sm font-bold text-emerald-700">교육 일정 신청하기 <i class="fa-solid fa-arrow-right text-xs"></i></span>
-            </a>
-
-            <!-- 2. 사회연대경제 우선구매 -->
-            <div onclick="openModal('purchase')" class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-emerald-500 transition cursor-pointer group">
-                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-5 group-hover:bg-emerald-600 group-hover:text-white transition">
-                    <i class="fa-solid fa-handshake-angle"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition">② 자전거 정비·납품 &rarr;</h3>
-                <p class="text-sm text-slate-500 mb-4 leading-relaxed">공공자전거·순찰용자전거 납품과 찾아가는 이동정비. 사회연대경제 우선구매로 인정됩니다.</p>
-                <ul class="space-y-1.5 text-[13px] text-slate-600 leading-relaxed">
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>2016~2017년 2년간 시민 자전거 1만 대 수리</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>한국서부발전(삼천포·태안·서인천·평택·당진) 등 발전 4개 본부, 한수원(월성), 남부발전, 남동발전(영흥)</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>오산시 공공자전거, 고창 고인돌박물관, 군산시, 과천시, 경기도시장상권진흥원, 대한체육회, 대구교통공사 납품</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>자체 브랜드 AERO · 카고바이크 어반로더·어반미니(적재 150kg)</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>협동조합기본법 제95조의2 · 사회적기업육성법 제12조에 따른 우선구매 실적</span></li>
-                </ul>
-                <span class="inline-flex items-center gap-1 mt-5 text-sm font-bold text-emerald-700">납품 안내·상품 보기 <i class="fa-solid fa-arrow-right text-xs"></i></span>
+        <div class="grid lg:grid-cols-3 gap-8 items-start">
+          <figure class="bg-white p-3 rounded-2xl border border-emerald-100 shadow-sm">
+            <img src="images/grand-slam-poster.jpg" alt="바이쿱 2027 자전거 국토종주 1년 대장정 모집 안내 이미지" class="w-full rounded-xl">
+            <figcaption class="text-xs text-slate-500 p-3">출처: 바이쿱 공식 블로그, 2026.11.27</figcaption>
+          </figure>
+          <div class="lg:col-span-2 space-y-5">
+            <div class="bg-white p-6 md:p-8 rounded-2xl border border-emerald-100 shadow-sm">
+              <h3 class="text-xl font-bold text-slate-900 mb-4">2027년 1년 대장정</h3>
+              <p class="text-slate-600 leading-relaxed mb-5">초등학교 5학년부터 중학교 1학년까지 함께하는 소수정예 프로그램입니다. 4대강과 제주, 해안·섬 자전거길을 달리며 스스로 계획하고 협력하는 경험을 쌓습니다.</p>
+              <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                <li><strong>대상·인원:</strong> 초등 5학년~중학교 1학년, 선착순 10명 (회차별 최소 출발 5명)</li>
+                <li><strong>모집:</strong> 2027년 2월 12일까지, 선착순 조기 마감 가능</li>
+                <li><strong>사전 OT:</strong> 2027년 2월 20일, 서울사이클존. 체력 테스트와 자세 교정</li>
+                <li><strong>본 라이딩:</strong> 2027년 3월~12월, 총 14회차. 학기 중 토요일과 방학 집중 캠프</li>
+                <li><strong>코스:</strong> 4대강 633km, 제주환상자전거길 234km, 해안·섬 자전거길 등 총 1,857km</li>
+              </ul>
             </div>
-
-            <!-- 3. 정책·문화 -->
-            <div onclick="openModal('tour')" class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-emerald-500 transition cursor-pointer group">
-                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-5 group-hover:bg-emerald-600 group-hover:text-white transition">
-                    <i class="fa-solid fa-route"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition">③ 자전거 정책·문화 &rarr;</h3>
-                <p class="text-sm text-slate-500 mb-4 leading-relaxed">정책 토론회와 컨퍼런스, 라이딩 행사와 국토종주로 자전거 문화를 넓힙니다.</p>
-                <ul class="space-y-1.5 text-[13px] text-slate-600 leading-relaxed">
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>수원시 자전거이용시설 실태조사·개선방안 토론회(2016), 전국 자전거안전교육 활성화 컨퍼런스(2017)</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>마실그란폰도 in 수원(2017)·동탄(2018)·과천(2019), 키즈&amp;밸런스바이크 대회(2019, 300명+)</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>청소년 유적지 답사단·블라디보스토크 독립유적지 답사단, 국토종주(동해안 4박5일 등)</span></li>
-                </ul>
-                <span class="inline-flex items-center gap-1 mt-5 text-sm font-bold text-emerald-700">국토종주·투어 안내 보기 <i class="fa-solid fa-arrow-right text-xs"></i></span>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 mb-3">안전 지원</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">전문 가이드 2인과 서포트 차량 1인이 동행하며, 15인승 차량과 전용 트레일러, 20km 이동식 보급소를 운영합니다. 주행 상황은 학부모에게 공유합니다.</p>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 mb-3">참가 비용</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">가입비 30만 원(사전 OT·인증수첩 포함)과 참여 회차별 비용을 납부합니다. 수도권 당일 15만 원, 이외 지역 당일 20만 원, 1박 2일 35만 원, 제주 3박 4일 60만 원입니다.</p>
+              </div>
             </div>
-
-            <!-- 4. 시설 위탁 운영 -->
-            <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-emerald-500 transition group">
-                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-5 group-hover:bg-emerald-600 group-hover:text-white transition">
-                    <i class="fa-solid fa-building-circle-check"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">④ 시설 위탁 운영</h3>
-                <p class="text-sm text-slate-500 mb-4 leading-relaxed">자전거 주차장과 어린이교통공원을 맡아 직접 운영합니다.</p>
-                <ul class="space-y-1.5 text-[13px] text-slate-600 leading-relaxed">
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span><b class="text-slate-800">오산역 자전거 주차장(대여소)</b> — 2021년 관리운영 시작, 2025년 52,642,300원·2026년 51,963,800원 수의계약</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span><b class="text-slate-800">노원구 어린이교통공원</b> — 2027.1.1~2029.12.31(3년), 실내 250㎡·실외 1,566㎡</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>밸런스바이크 3단계 커리큘럼, 느린학습자 맞춤반, 노원 키즈 바이크 크루 운영</span></li>
-                </ul>
-                <a href="tel:01043765553" class="inline-flex items-center gap-1 mt-5 text-sm font-bold text-emerald-700 hover:underline">운영 문의 010-4376-5553 <i class="fa-solid fa-phone text-xs"></i></a>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://m.blog.naver.com/bikecoop/224494982145" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-xl font-semibold text-sm transition">블로그 원문 보기 →</a>
+              <a href="https://smartstore.naver.com/bikecoop2014/products/13901651039" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl font-semibold text-sm transition">신청 안내 보기 →</a>
+              <a href="tel:0312717771" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 px-5 py-3 rounded-xl font-semibold text-sm transition">문의 031-271-7771</a>
             </div>
-
-            <!-- 5. 콘텐츠·자회사 -->
-            <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-emerald-500 transition group">
-                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-5 group-hover:bg-emerald-600 group-hover:text-white transition">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">⑤ 콘텐츠·자회사</h3>
-                <p class="text-sm text-slate-500 mb-4 leading-relaxed">교재와 캐릭터, 출판·애니메이션으로 교육의 폭을 넓힙니다.</p>
-                <ul class="space-y-1.5 text-[13px] text-slate-600 leading-relaxed">
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>2022년 자전거안전교육 교재 발간, 2024년 최종본 정비</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>2024년 3월 자회사 <b class="text-slate-800">(주)바이크프렌즈</b> 설립 — 캐릭터 IP, 출판사·애니메이션 제작 신고</span></li>
-                    <li class="flex gap-2"><i class="fa-solid fa-circle text-emerald-400 text-[5px] mt-2 shrink-0"></i><span>2025년 7월 <b class="text-slate-800">바이크프렌즈사이클아카데미</b> 개업 — 1:1 강습·판매·정비, 실내 교육장 운영</span></li>
-                </ul>
-                <a href="https://smartstore.naver.com/bikecoop2014" target="_blank" rel="noopener" class="inline-flex items-center gap-1 mt-5 text-sm font-bold text-emerald-700 hover:underline">스마트스토어 보기 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
-            </div>
-
-            <!-- 숫자로 보는 실적 -->
-            <div class="bg-slate-900 text-white p-7 rounded-2xl shadow-sm border border-slate-800 flex flex-col justify-center">
-                <div class="text-[11px] font-bold text-emerald-400 tracking-wider mb-4">숫자로 보는 바이쿱</div>
-                <div class="grid grid-cols-2 gap-5 text-center">
-                    <div>
-                        <div class="text-2xl font-extrabold text-yellow-300">18만+</div>
-                        <div class="text-[11px] text-slate-400 mt-1">누적 교육 인원</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl font-extrabold text-emerald-300">136개교</div>
-                        <div class="text-[11px] text-slate-400 mt-1">2023년 교육 학교</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl font-extrabold text-emerald-300">6,767명</div>
-                        <div class="text-[11px] text-slate-400 mt-1">2026년 평택 교육</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl font-extrabold text-emerald-300">2곳</div>
-                        <div class="text-[11px] text-slate-400 mt-1">시설 위탁 운영</div>
-                    </div>
-                </div>
-                <p class="text-[11px] text-slate-500 leading-relaxed mt-5">누적 교육 인원은 2014~2026년 확인된 실적 기준입니다.</p>
-            </div>
+            <p class="text-xs text-slate-500">주관: 전국자전거학교연합회 / 자전거문화사회적협동조합(바이쿱)</p>
+          </div>
         </div>
+        <div class="mt-10 grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <figure class="bg-white p-3 rounded-2xl border border-emerald-100 shadow-sm"><img src="images/grand-slam-course.png" alt="바이쿱 2027 국토종주 그랜드슬램 연간 코스 안내" class="w-full rounded-xl" loading="lazy"><figcaption class="text-sm text-slate-600 p-3">연간 코스 안내 · 바이쿱 공식 블로그</figcaption></figure>
+          <figure class="bg-white p-3 rounded-2xl border border-emerald-100 shadow-sm"><img src="images/grand-slam-safety.jpg" alt="바이쿱 국토종주 안전 지원 시스템 안내" class="w-full rounded-xl" loading="lazy"><figcaption class="text-sm text-slate-600 p-3">안전 지원 안내 · 바이쿱 공식 블로그</figcaption></figure>
+        </div>
+      </div>
     </section>
 
-    <!-- 공식 채널 / 바이크프렌즈 사이클아카데미 -->
-    <section id="channels" class="py-16 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10">
-                <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider mb-2 block">Bike Friends &amp; Official Channels</span>
-                <h2 class="text-3xl font-bold mb-3">바이크프렌즈 사이클아카데미</h2>
-                <p class="text-slate-300 max-w-2xl mx-auto text-sm leading-relaxed">
-                    어린이·성인 1:1 자전거 강습부터 자전거 판매·정비, 공공기관 우선구매까지.
-                    바이쿱의 소식과 프로그램은 아래 공식 채널에서 가장 먼저 확인하실 수 있습니다.
-                </p>
-            </div>
 
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- 스마트스토어 -->
-                <a href="https://smartstore.naver.com/bikecoop2014" target="_blank" rel="noopener"
-                   class="group bg-slate-800/70 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-2xl p-7 transition">
-                    <div class="w-12 h-12 bg-[#03c75a]/15 text-[#03c75a] rounded-xl flex items-center justify-center text-2xl mb-5">
-                        <i class="fa-solid fa-bag-shopping"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 flex items-center gap-2">네이버 스마트스토어
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-emerald-400"></i>
-                    </h3>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">자전거·정비·강습 상품을 한눈에 보고 바로 예약·구매하실 수 있습니다.</p>
-                    <span class="text-xs font-semibold text-emerald-400">smartstore.naver.com/bikecoop2014</span>
-                </a>
-
-                <!-- 인스타그램 -->
-                <a href="https://www.instagram.com/bikecoop2014/" target="_blank" rel="noopener"
-                   class="group bg-slate-800/70 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-2xl p-7 transition">
-                    <div class="w-12 h-12 bg-pink-500/15 text-pink-400 rounded-xl flex items-center justify-center text-2xl mb-5">
-                        <i class="fa-brands fa-instagram"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 flex items-center gap-2">인스타그램
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-emerald-400"></i>
-                    </h3>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">현장 교육 사진과 강습 안내, 이벤트 소식을 가장 빠르게 전합니다.</p>
-                    <span class="text-xs font-semibold text-emerald-400">@bikecoop2014</span>
-                </a>
-
-                <!-- 블로그 -->
-                <a href="https://blog.naver.com/bikecoop" target="_blank" rel="noopener"
-                   class="group bg-slate-800/70 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-2xl p-7 transition">
-                    <div class="w-12 h-12 bg-emerald-500/15 text-emerald-400 rounded-xl flex items-center justify-center text-2xl mb-5">
-                        <i class="fa-solid fa-blog"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 flex items-center gap-2">네이버 공식 블로그
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-emerald-400"></i>
-                    </h3>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">자전거 교육 현장과 조합의 활동을 사진과 글로 자세히 기록합니다.</p>
-                    <span class="text-xs font-semibold text-emerald-400">blog.naver.com/bikecoop</span>
-                </a>
-            </div>
-
-            <p class="text-center text-xs text-slate-500 mt-8">
-                강습·납품 문의 <a href="tel:01043765553" class="text-emerald-400 underline">010-4376-5553</a> ·
-                <a href="tel:0312717771" class="text-emerald-400 underline">031-271-7771</a> (평일 09:00~18:00)
-            </p>
+    <section id="nowon-panel" class="py-16 bg-emerald-50/55 border-y border-emerald-100/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-emerald-700 text-sm font-semibold tracking-wider">CHILDREN'S TRAFFIC PARK</span>
+          <h2 class="text-3xl font-bold text-slate-900 mt-2 mb-4">어린이교통공원 교육 일정 및 신청</h2>
+          <p class="text-slate-600 max-w-2xl mx-auto leading-relaxed">날짜를 선택하고 오전반, 오후 1반, 오후 2반 중 원하는 반을 골라주세요. 각 반별 1회, 하루 최대 3회 신청하는 기준입니다.</p>
+          <p id="nowon-backend-notice" role="status" class="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-5 max-w-3xl mx-auto">예약 현황을 확인하고 있습니다. 잠시만 기다려 주세요.</p>
         </div>
+        <div class="grid lg:grid-cols-3 gap-8 items-start">
+          <div class="lg:col-span-2 bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex justify-between items-center mb-6 gap-3"><h3 id="nowon-month-title" class="text-xl font-bold text-slate-900" aria-live="polite"></h3><div class="flex gap-2"><button type="button" id="nowon-prev" aria-label="이전 달" class="p-2 w-10 h-10 rounded-lg border border-slate-200 hover:bg-slate-50 transition"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" id="nowon-next" aria-label="다음 달" class="p-2 w-10 h-10 rounded-lg border border-slate-200 hover:bg-slate-50 transition"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></div>
+            <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center font-semibold text-slate-400 text-sm mb-3" aria-hidden="true"><span class="text-red-500">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="text-blue-500">토</span></div>
+            <div id="nowon-calendar-days" class="grid grid-cols-7 gap-1 sm:gap-2" aria-label="교육 날짜 선택"></div>
+            <p id="nowon-calendar-legend" class="text-xs text-slate-500 mt-4">예약 시스템 연결 전에는 실제 예약 가능 여부를 표시하지 않습니다.</p>
+          </div>
+          <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="text-xl font-bold text-slate-900 mb-4">교육 신청서</h3>
+            <div id="nowon-selected-info" class="mb-5 p-4 bg-slate-50 rounded-xl border border-slate-100 text-slate-600 text-sm" aria-live="polite">달력에서 날짜를 선택해 주세요.</div>
+            <div id="nowon-slots" class="hidden mb-5" role="group" aria-label="교육 반 선택"><h4 class="text-sm font-bold text-slate-700 mb-3">교육 반 선택</h4><div class="grid grid-cols-3 gap-2"><button type="button" data-nowon-slot="오전반" aria-pressed="false" class="nowon-slot border border-slate-200 rounded-xl py-3 px-1 text-sm font-semibold text-slate-700 hover:border-emerald-500 transition"><span>오전반</span><small class="nowon-slot-status block text-xs font-normal mt-1">연결 전</small></button><button type="button" data-nowon-slot="오후 1반" aria-pressed="false" class="nowon-slot border border-slate-200 rounded-xl py-3 px-1 text-sm font-semibold text-slate-700 hover:border-emerald-500 transition"><span>오후 1반</span><small class="nowon-slot-status block text-xs font-normal mt-1">연결 전</small></button><button type="button" data-nowon-slot="오후 2반" aria-pressed="false" class="nowon-slot border border-slate-200 rounded-xl py-3 px-1 text-sm font-semibold text-slate-700 hover:border-emerald-500 transition"><span>오후 2반</span><small class="nowon-slot-status block text-xs font-normal mt-1">연결 전</small></button></div><p class="text-xs text-slate-500 mt-3">이미 확정된 반은 신청할 수 없습니다. 세부 시간은 문의해 주세요.</p></div>
+            <form id="nowon-apply" class="hidden space-y-4">
+              <div><label for="nowon-org" class="block text-xs font-semibold text-slate-600 mb-1">기관·학교명</label><input id="nowon-org" required type="text" placeholder="예: OO어린이집" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></div>
+              <div><label for="nowon-person" class="block text-xs font-semibold text-slate-600 mb-1">담당자명</label><input id="nowon-person" required type="text" placeholder="이름을 입력해 주세요" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></div>
+              <div><label for="nowon-phone" class="block text-xs font-semibold text-slate-600 mb-1">담당자 연락처</label><input id="nowon-phone" required type="tel" placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></div>
+              <div><label for="nowon-people" class="block text-xs font-semibold text-slate-600 mb-1">교육 인원</label><input id="nowon-people" required type="number" min="1" placeholder="인원을 입력해 주세요" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></div>
+              <button type="submit" id="nowon-submit" disabled class="w-full bg-slate-300 text-slate-700 font-semibold py-3 rounded-xl text-sm cursor-not-allowed">신청 접수 준비 중</button></form>
+            <p id="nowon-result" class="text-sm leading-relaxed" role="status" aria-live="polite"></p>
+            <div class="mt-6 pt-5 border-t border-slate-100 text-sm text-slate-600"><p>하루 3개 반으로 운영하는 신청 화면입니다.</p><a href="tel:0312717771" class="inline-block mt-3 font-semibold text-emerald-700 underline">전화 문의 031-271-7771</a></div>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <section id="purchase-panel" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="purchase-inner"><span class="purchase-heading">SOCIAL ECONOMY</span><h2 class="purchase-title">사회연대 우선구매</h2><p class="purchase-lead">공공기관 및 학교 등을 위한 사회연대경제 우선구매 안내입니다. 공공자전거와 순찰용자전거 납품에 관해 문의해 주세요.</p><h3 class="products-title">삼천리자전거 추천 품목</h3><p class="products-intro">2026년 ‘삼천리자전거-추천’ 자료에 수록된 16개 제품입니다. 표시 가격은 자료에 적힌 권장소비자가이며, 현재 가격과 색상·재고는 다를 수 있습니다. 구매 전 확인해 주세요.</p><div class="recommend-grid"><article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">16</span><h3 class="recommend-name">팬텀 이콘 F</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="0" src="images/product-01.jpg" alt="16 팬텀 이콘 F 자전거, 베이지"><button type="button" class="product-photo-edit" data-product-upload="0">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">베이지 / 블랙</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">840,000원</span><p class="recommend-context">사진: 베이지</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">16</span><h3 class="recommend-name">팬텀 어라운드</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="1" src="images/product-02.jpg" alt="16 팬텀 어라운드 자전거, 샌드 베이지"><button type="button" class="product-photo-edit" data-product-upload="1">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">샌드 베이지 / 다크 실버</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">770,000원</span><p class="recommend-context">사진: 샌드 베이지</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">27.5</span><h3 class="recommend-name">아팔란치아 M20</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="2" src="images/product-03.jpg" alt="27.5 아팔란치아 M20 자전거, 다크 그린 블랙"><button type="button" class="product-photo-edit" data-product-upload="2">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">다크 그린 블랙 / 블랙(무광)</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">499,000원</span><p class="recommend-context">사진: 다크 그린 블랙</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">27.5</span><h3 class="recommend-name">아팔란치아 M10</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="3" src="images/product-04.jpg" alt="27.5 아팔란치아 M10 자전거, 블랙(무광)"><button type="button" class="product-photo-edit" data-product-upload="3">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">블랙(무광) / 펄 화이트</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">430,000원</span><p class="recommend-context">사진: 블랙(무광)</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">20</span><h3 class="recommend-name">아팔란치아 F10</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="4" src="images/product-05.jpg" alt="20 아팔란치아 F10 자전거, 오로라 실버"><button type="button" class="product-photo-edit" data-product-upload="4">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">오로라 실버 / 블랙(무광)</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">490,000원</span><p class="recommend-context">사진: 오로라 실버</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">26</span><h3 class="recommend-name">스팅거 SFD</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="5" src="images/product-06.jpg" alt="26 스팅거 SFD 자전거, 네이비(무광)"><button type="button" class="product-photo-edit" data-product-upload="5">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">네이비(무광) / 블랙</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">395,000원</span><p class="recommend-context">사진: 네이비(무광)</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">26</span><h3 class="recommend-name">스팅거 SF</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="6" src="images/product-07.jpg" alt="26 스팅거 SF 자전거, 그레이(무광)"><button type="button" class="product-photo-edit" data-product-upload="6">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">그레이(무광) / 블랙(무광)</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">375,000원</span><p class="recommend-context">사진: 그레이(무광)</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">27.5</span><h3 class="recommend-name">라피타 DISC</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="7" src="images/product-08.jpg" alt="27.5 라피타 DISC 자전거, 오션 블루"><button type="button" class="product-photo-edit" data-product-upload="7">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">오션 블루 / 블랙</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">385,000원</span><p class="recommend-context">사진: 오션 블루</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">27.5</span><h3 class="recommend-name">태풍 SF</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="8" src="images/product-09.jpg" alt="27.5 태풍 SF 자전거, 레드 와인"><button type="button" class="product-photo-edit" data-product-upload="8">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">레드 와인 / 블랙</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">295,000원</span><p class="recommend-context">사진: 레드 와인</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">26</span><h3 class="recommend-name">태풍 SF</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="9" src="images/product-10.jpg" alt="26 태풍 SF 자전거, 블랙 그린"><button type="button" class="product-photo-edit" data-product-upload="9">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">블랙 그린 / 다크 실버(무광)</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">290,000원</span><p class="recommend-context">사진: 블랙 그린</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">26</span><h3 class="recommend-name">태풍 DX</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="10" src="images/product-11.jpg" alt="26 태풍 DX 자전거, 레드 브라운 / 실버(무광)"><button type="button" class="product-photo-edit" data-product-upload="10">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">화이트/블랙, 레드 브라운/실버(무광)</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">315,000원</span><p class="recommend-context">사진: 레드 브라운 / 실버(무광)</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">20</span><h3 class="recommend-name">에피소드</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="11" src="images/product-12.jpg" alt="20 에피소드 자전거, 블랙(무광)"><button type="button" class="product-photo-edit" data-product-upload="11">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">블랙(무광) / 블루</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">390,000원</span><p class="recommend-context">사진: 블랙(무광)</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">20</span><h3 class="recommend-name">링크 플러스</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="12" src="images/product-13.jpg" alt="20 링크 플러스 자전거, 다크 그린"><button type="button" class="product-photo-edit" data-product-upload="12">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">다크 그린 / 블랙(무광)</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">355,000원</span><p class="recommend-context">사진: 다크 그린</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">26</span><h3 class="recommend-name">루시아</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="13" src="images/product-14.jpg" alt="26 루시아 자전거, 루비 레드(무광)"><button type="button" class="product-photo-edit" data-product-upload="13">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">루비 레드(무광) / 차콜</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">410,000원</span><p class="recommend-context">사진: 루비 레드(무광)</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">26</span><h3 class="recommend-name">프림로즈</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="14" src="images/product-15.jpg" alt="26 프림로즈 자전거, 다크 레드(무광)"><button type="button" class="product-photo-edit" data-product-upload="14">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">다크 레드(무광) / 펄 블랙 / 베이지</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">365,000원</span><p class="recommend-context">사진: 다크 레드(무광)</p></div></article>
+<article class="recommend-card"><div class="recommend-top"><span class="recommend-badge">26</span><h3 class="recommend-name">선데이 7</h3></div><div class="recommend-imgbox"><img class="recommend-img" data-product-image="15" src="images/product-16.jpg" alt="26 선데이 7 자전거, 펄 다크 그린"><button type="button" class="product-photo-edit" data-product-upload="15">사진 교체</button></div><div class="recommend-details"><p class="recommend-colour">펄 다크 그린 / 펄 그레이(무광) / 다크 브라운</p><span class="recommend-price-label">추천자료 기재 가격</span><span class="recommend-price">295,000원</span><p class="recommend-context">사진: 펄 다크 그린</p></div></article></div><input id="product-photo-input" type="file" accept="image/*" hidden><p class="purchase-notice">가격과 재고, 단체 구매 및 사회연대 우선구매에 관한 사항은 바이쿱으로 문의해 주세요. 제품 사진의 색상은 화면에 따라 달라 보일 수 있습니다.</p><div class="manufacturer"><h3>제조사 홈페이지</h3><p>각 제조사 홈페이지에서 더 많은 제품을 살펴보실 수 있습니다.</p><div class="manufacturer-links"><a href="https://www.samchuly.co.kr" target="_blank" rel="noopener noreferrer">삼천리자전거 홈페이지 →</a><a href="https://www.altonsports.com" target="_blank" rel="noopener noreferrer">알톤자전거 홈페이지 →</a><a href="tel:0312717771">바이쿱 전화 문의</a></div></div></div></section>
+<script>(function(){const root=document.getElementById('purchase-panel'),input=document.getElementById('product-photo-input');let selected='';root.addEventListener('click',event=>{const button=event.target.closest('[data-product-upload]');if(!button)return;selected=button.dataset.productUpload;input.click()});input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file||!file.type.startsWith('image/')){input.value='';return;}const reader=new FileReader();reader.onload=()=>{const img=root.querySelector('img[data-product-image="'+selected+'"]');if(img)img.src=reader.result;input.value='';};reader.readAsDataURL(file)});})();</script>
 
     <!-- 상세 내용 모달 팝업 창 -->
     <div id="detailModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative border border-slate-100 max-h-[90vh] overflow-y-auto">
-            <button onclick="closeModal()" aria-label="닫기" class="absolute top-6 right-6 text-slate-400 hover:text-slate-700 text-xl font-bold w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center transition">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative border border-slate-100">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-700 text-xl font-bold w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div id="modalContent" class="space-y-4"></div>
@@ -620,26 +577,30 @@
     <section id="quiz" class="py-20 bg-white border-y border-slate-200/60">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider mb-2 block">Safety Knowledge Test &amp; Certificate</span>
+                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider mb-2 block">Safety Knowledge Test & Certificate</span>
                 <h2 class="text-3xl font-bold text-slate-900 mb-4">자전거 안전지식 능력고사</h2>
                 <p class="text-slate-600 max-w-xl mx-auto">
-                    바이크프렌즈와 함께 알아보는 안전한 자전거 생활! 문제를 풀고 라이더 수료증을 받아보세요.
+                    안전한 자전거 생활을 위한 문제를 풀어보세요. 교육을 이수하고 시험에 합격하신 분은 수료증을 인쇄할 수 있습니다.
                 </p>
             </div>
 
             <!-- 응시자 정보 입력 박스 -->
             <div id="quizUserInfo" class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm mb-8">
-                <h3 class="text-lg font-bold text-slate-900 mb-2"><i class="fa-solid fa-user-pen text-emerald-600 mr-2"></i>학교명 / 이름 입력</h3>
-                <p class="text-xs text-slate-500 mb-4">예시: 사랑초등학교 / 홍길동</p>
+                <h3 class="text-lg font-bold text-slate-900 mb-2"><i class="fa-solid fa-user-pen text-emerald-600 mr-2"></i>이름 / 소속 / 과정명 입력</h3>
+                <p class="text-xs text-slate-500 mb-4">수료증에 들어갈 정보를 입력해 주세요.</p>
                 <div class="grid md:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label for="userSchool" class="block text-xs font-semibold text-slate-600 mb-1">학교명</label>
-                        <input type="text" id="userSchool" placeholder="예: 사랑초등학교" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
+                        <label for="userSchool" class="block text-xs font-semibold text-slate-600 mb-1">소속</label>
+                        <input type="text" id="userSchool" maxlength="45" placeholder="예: 사랑초등학교" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
                     </div>
                     <div>
                         <label for="userName" class="block text-xs font-semibold text-slate-600 mb-1">이름</label>
-                        <input type="text" id="userName" placeholder="예: 홍길동" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
+                        <input type="text" maxlength="30" id="userName" placeholder="예: 홍길동" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
                     </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div><label for="userCourse" class="block text-xs font-semibold text-slate-600 mb-1">과정명</label><input type="text" id="userCourse" maxlength="45" placeholder="자전거안전교육 초급과정" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"><p class="text-xs text-slate-500 mt-1">비워두면 자전거안전교육 초급과정으로 표시됩니다.</p></div>
+                    <div><label for="userCertNo" class="block text-xs font-semibold text-slate-600 mb-1">증서번호 (선택)</label><input type="text" id="userCertNo" maxlength="35" placeholder="발급받은 번호가 있으면 입력" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></div>
                 </div>
                 <button onclick="startQuiz()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow-sm transition text-sm">
                     능력고사 시작하기
@@ -658,26 +619,26 @@
             <div id="resultContainer" class="hidden bg-emerald-50 p-8 rounded-2xl border border-emerald-200 text-center">
                 <div id="scoreMessage" class="text-2xl font-bold text-slate-900 mb-4"></div>
                 <p id="scoreSubText" class="text-slate-600 mb-6 text-sm"></p>
-
-                <!-- 수료증 카드 (프린트 가능) -->
-                <div id="printableCertificate" class="bg-white p-8 md:p-12 rounded-2xl border-4 border-double border-emerald-600 shadow-md max-w-2xl mx-auto mb-8 text-center relative">
-                    <div class="text-emerald-700 font-bold text-xs tracking-widest uppercase mb-2">Certificate of Completion</div>
-                    <h3 class="text-3xl font-extrabold text-slate-900 mb-6 tracking-tight">자전거 안전지식 수료증</h3>
-                    <div class="text-slate-700 text-base leading-relaxed mb-8">
-                        위 사람은 자전거문화사회적협동조합에서 주관하는<br>
-                        <span class="font-bold text-slate-900 text-lg">"자전거 안전지식 능력고사"</span>를 우수한 성적으로 이수하였기에<br>
-                        이 수료증을 수여합니다.
+                
+                <!-- 첨부 수료증을 바탕으로 한 출력 서식 -->
+                <div id="printableCertificate">
+                    <img class="cert-art" alt="" src="images/certificate-template.png">
+                    <div id="certNo" class="cert-no"></div>
+                    <h3 class="cert-title">자전거안전교육수료증</h3>
+                    <div class="cert-fields">
+                        <div class="cert-row"><span>성　　명 :</span><span id="certName"></span></div>
+                        <div class="cert-row"><span>소　　속 :</span><span id="certSchool"></span></div>
+                        <div class="cert-row"><span>과 정 명 :</span><span id="certCourse"></span></div>
                     </div>
-                    <div class="grid grid-cols-2 gap-4 text-left bg-slate-50 p-4 rounded-xl mb-8 text-sm border border-slate-100">
-                        <div><span class="text-slate-400">성 명:</span> <span id="certName" class="font-bold text-slate-800"></span></div>
-                        <div><span class="text-slate-400">소 속:</span> <span id="certSchool" class="font-bold text-slate-800"></span></div>
-                    </div>
-                    <div class="text-sm font-bold text-slate-800 mb-2" id="certDate">2026년 11월 19일</div>
-                    <div class="text-xl font-extrabold text-emerald-700 tracking-wider">자전거문화사회적협동조합 이사장</div>
+                    <p class="cert-body">위 사람은 전국자전거학교연합회에서 주관하고 자전거문화사회적협동조합에서 진행한 자전거안전교육(교통법규, 안전수칙, 실기)과정을 안전하게 완료하였기에 이 증서를 수여합니다.</p>
+                    <div id="certDate" class="cert-date"></div>
+                    <div class="cert-org"><div>전국자전거학교연합회</div><div>자전거문화사회적협동조합</div></div>
+                    <img class="cert-seal" alt="원본 수료증의 자전거 안전 그림 도장" src="images/certificate-seal.png">
                 </div>
+                <div id="certEligibility"><label><input type="checkbox" id="certCompleted"> 저는 교통법규, 안전수칙, 실기 교육을 모두 이수했습니다.</label><p>시험 합격만으로 교육 이수 여부가 확인되지는 않습니다. 실제 수료한 경우에만 인쇄해 주세요.</p></div>
 
-                <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold text-sm transition shadow-sm">
+                <div class="flex justify-center gap-4">
+                    <button id="printCertificate" disabled onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold text-sm transition shadow-sm">
                         <i class="fa-solid fa-print mr-2"></i> 수료증 인쇄 / PDF 저장
                     </button>
                     <button onclick="resetQuiz()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-6 py-3 rounded-xl font-semibold text-sm transition">
@@ -695,7 +656,7 @@
                 <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider mb-2 block">School Education Reservation</span>
                 <h2 class="text-3xl font-bold text-slate-900 mb-4">학교 교육 일정 및 신청</h2>
                 <p class="text-slate-600 max-w-xl mx-auto">
-                    원하시는 날짜를 선택하여 학교 교육을 신청하세요. (하루 최대 2팀까지 신청 가능합니다.)
+                    달력과 신청서는 미리보기입니다. 실제 일정 및 신청은 전화로 문의해 주세요.
                 </p>
             </div>
 
@@ -703,23 +664,18 @@
                 <!-- 캘린더 박스 -->
                 <div class="lg:col-span-2 bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100">
                     <div class="flex justify-between items-center mb-6">
-                        <h3 id="currentMonthYear" class="text-xl font-bold text-slate-900">2026년 11월</h3>
+                        <h3 id="currentMonthYear" class="text-xl font-bold text-slate-900">2026년 9월</h3>
                         <div class="flex space-x-2">
-                            <button onclick="changeMonth(-1)" aria-label="이전 달" class="p-2 w-10 h-10 rounded-lg border border-slate-200 hover:bg-slate-50 transition"><i class="fa-solid fa-chevron-left"></i></button>
-                            <button onclick="goToday()" class="px-3 h-10 rounded-lg border border-slate-200 hover:bg-slate-50 transition text-xs font-semibold text-slate-600">오늘</button>
-                            <button onclick="changeMonth(1)" aria-label="다음 달" class="p-2 w-10 h-10 rounded-lg border border-slate-200 hover:bg-slate-50 transition"><i class="fa-solid fa-chevron-right"></i></button>
+                            <button onclick="changeMonth(-1)" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 transition"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button onclick="changeMonth(1)" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-50 transition"><i class="fa-solid fa-chevron-right"></i></button>
                         </div>
                     </div>
                     <!-- 요일 헤더 -->
-                    <div class="grid grid-cols-7 gap-1.5 md:gap-2 text-center font-semibold text-slate-400 text-sm mb-3">
+                    <div class="grid grid-cols-7 gap-2 text-center font-semibold text-slate-400 text-sm mb-4">
                         <span class="text-red-500">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="text-blue-500">토</span>
                     </div>
                     <!-- 날짜 그리드 -->
-                    <div id="calendarDays" class="grid grid-cols-7 gap-1.5 md:gap-2"></div>
-                    <p class="mt-5 text-xs text-slate-500 leading-relaxed">
-                        <i class="fa-solid fa-circle-info text-emerald-600 mr-1"></i>
-                        달력의 날짜는 <b>신청 희망일</b>입니다. 실제 일정은 담당자 확인 후 확정되며, 지난 날짜는 선택할 수 없습니다.
-                    </p>
+                    <div id="calendarDays" class="grid grid-cols-7 gap-2"></div>
                 </div>
 
                 <!-- 선택된 날짜 신청 패널 -->
@@ -732,7 +688,7 @@
                     <div id="reservationFormWrapper" class="hidden">
                         <form id="applyForm" onsubmit="handleReservationSubmit(event)" class="space-y-4">
                             <div>
-                                <label for="schoolRegion" class="block text-xs font-semibold text-slate-600 mb-1">지역 선택</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">지역 선택</label>
                                 <select id="schoolRegion" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
                                     <option value="수원시">수원시</option>
                                     <option value="용인시">용인시</option>
@@ -741,57 +697,37 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="schoolName" class="block text-xs font-semibold text-slate-600 mb-1">학교명</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">학교명</label>
                                 <input type="text" id="schoolName" required placeholder="예: OO초등학교" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label for="classCount" class="block text-xs font-semibold text-slate-600 mb-1">학급수</label>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">학급수</label>
                                     <input type="number" id="classCount" min="1" value="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
                                 </div>
                                 <div>
-                                    <label for="studentCount" class="block text-xs font-semibold text-slate-600 mb-1">학생수</label>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">학생수</label>
                                     <input type="number" id="studentCount" min="1" value="50" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
                                 </div>
                             </div>
                             <div>
-                                <label for="teacherPhone" class="block text-xs font-semibold text-slate-600 mb-1">담당 선생님 연락처</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">담당 선생님 연락처</label>
                                 <input type="tel" id="teacherPhone" required placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
                             </div>
                             <div>
-                                <label for="instructorName" class="block text-xs font-semibold text-slate-600 mb-1">담당 강사단 이름 (선택입력)</label>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">담당 강사단 이름 (선택입력)</label>
                                 <input type="text" id="instructorName" placeholder="예: 김바이쿱 강사단" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
                             </div>
-                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow-sm transition text-sm">
-                                교육 신청 완료하기
+                            <button type="submit" id="schoolSubmit" disabled class="w-full bg-slate-300 text-slate-700 font-semibold py-3 rounded-xl text-sm cursor-not-allowed">
+                                신청 접수 준비 중
                             </button>
                         </form>
-                    </div>
-
-                    <!-- 신청 완료 안내 (제출 후 표시) -->
-                    <div id="applySuccess" class="hidden">
-                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl mx-auto mb-4">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-                        <h4 class="text-center text-lg font-bold text-slate-900 mb-3">신청 내역이 확인되었습니다</h4>
-                        <p class="text-sm text-slate-600 leading-relaxed text-center mb-4">
-                            빠른 확정을 위해
-                            <a href="tel:0312717771" class="font-bold text-emerald-700 underline whitespace-nowrap">031-271-7771</a> 또는
-                            <a href="tel:01043765553" class="font-bold text-emerald-700 underline whitespace-nowrap">010-4376-5553</a>으로
-                            연락 주시면 바로 일정 확정해 드립니다.
-                        </p>
-                        <div id="applySummary" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 space-y-1.5 mb-5"></div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <a href="tel:0312717771" class="bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2.5 rounded-xl text-sm transition">사무실 전화</a>
-                            <a href="tel:01043765553" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-center font-semibold py-2.5 rounded-xl text-sm transition">담당자 휴대폰</a>
-                        </div>
-                        <button onclick="startNewApplication()" class="w-full mt-3 text-xs text-slate-500 underline">다른 날짜로 다시 신청하기</button>
+                        <p id="schoolResult" class="text-sm leading-relaxed mt-4" role="status" aria-live="polite"></p>
                     </div>
 
                     <div class="mt-8 pt-6 border-t border-slate-100 text-xs text-slate-500 space-y-2">
                         <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>하루 최대 2팀까지 신청 가능합니다.</span></div>
-                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>신청 후 담당자가 전화로 일정을 확정해 드립니다.</span></div>
-                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>상담 가능 시간: 평일 09:00 ~ 18:00</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i><span id="schoolConnectNotice">온라인 접수 후 담당자가 확인하여 확정해 드립니다. 문의 031-271-7771</span></div>
                     </div>
                 </div>
             </div>
@@ -800,99 +736,34 @@
 
     <!-- 푸터 / 오시는 길 및 안내 문구 -->
     <footer id="contact" class="bg-slate-900 text-slate-400 py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-start">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
             <div>
                 <div class="flex items-center space-x-3 mb-4">
-                    <img src="logo.svg" alt="바이쿱 로고" width="44" height="44" class="h-11 w-11 rounded-full bg-white p-0.5">
                     <span class="text-white font-bold text-lg">자전거문화사회적협동조합 (바이쿱)</span>
                 </div>
                 <p class="text-sm mb-4 leading-relaxed">
                     조합소개, 연혁, 교육신청 등 궁금한 점은 언제든지 연락주시기 바랍니다.
                 </p>
-                <div class="mb-5">
+                <div class="mb-4">
                     <span class="inline-block bg-slate-800 text-emerald-400 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 mb-1">상담 가능 시간</span>
                     <p class="text-xs text-slate-300">평일 09:00 ~ 18:00</p>
                 </div>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                    대표 김진태 · 사업자등록번호 124-87-51000<br>
-                    사회적협동조합 인가 제4호(2014.6.12, 안전행정부) · 고용노동부 사회적기업 인증 제2019-243호<br>
-                    © <span id="copyrightYear">2026</span> 자전거문화사회적협동조합. All rights reserved.
-                </p>
+                <p class="text-xs text-slate-500">© 2026 자전거문화사회적협동조합. All rights reserved.</p>
             </div>
             <div class="space-y-3 text-sm">
-                <p>
-                    <i class="fa-solid fa-phone w-6 text-emerald-500"></i>
-                    대표연락처:
-                    <a href="tel:0312717771" class="hover:text-emerald-400">031-271-7771</a> /
-                    <a href="tel:01043765553" class="hover:text-emerald-400">010-4376-5553</a>
-                </p>
-                <p class="leading-relaxed">
-                    <i class="fa-solid fa-location-dot w-6 text-emerald-500"></i>
-                    경기도 수원시 권선구 산업로 156번길 142-10, B동 405호 (수원벤처밸리2, 우 16648)
-                </p>
-                <p><i class="fa-solid fa-blog w-6 text-emerald-500"></i> <a href="https://blog.naver.com/bikecoop" target="_blank" rel="noopener" class="text-emerald-400 underline">네이버 공식 블로그 바로가기</a></p>
-                <p><i class="fa-brands fa-instagram w-6 text-emerald-500"></i> <a href="https://www.instagram.com/bikecoop2014/" target="_blank" rel="noopener" class="text-emerald-400 underline">인스타그램 @bikecoop2014</a></p>
-                <p><i class="fa-solid fa-bag-shopping w-6 text-emerald-500"></i> <a href="https://smartstore.naver.com/bikecoop2014" target="_blank" rel="noopener" class="text-emerald-400 underline">바이크프렌즈 사이클아카데미 스마트스토어</a></p>
+                <p><i class="fa-solid fa-phone w-6 text-emerald-500"></i> 대표연락처: <a href="tel:0312717771" class="hover:text-emerald-400">031-271-7771</a> / <a href="tel:01043765553" class="hover:text-emerald-400">010-4376-5553</a></p>
+                <p><i class="fa-solid fa-location-dot w-6 text-emerald-500"></i> 경기도 수원시 권선구 산업로 156번길 142-10, B동 405호 (수원벤처밸리2, 우 16648)</p>
+                <p><i class="fa-solid fa-blog w-6 text-emerald-500"></i> <a href="https://m.blog.naver.com/bikecoop" target="_blank" class="text-emerald-400 underline">네이버 공식 블로그 바로가기</a></p>
             </div>
         </div>
     </footer>
 
     <!-- 자바스크립트 로직 -->
     <script>
-        /* ---------- 공통 날짜 ---------- */
-        const TODAY = new Date();
-        const pad2 = (n) => String(n).padStart(2, '0');
-        const ymd = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-        const TODAY_KEY = ymd(TODAY);
-
-        function formatKoreanDate(d) {
-            return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const certDate = document.getElementById('certDate');
-            if (certDate) certDate.innerText = formatKoreanDate(TODAY);
-            const cy = document.getElementById('copyrightYear');
-            if (cy) cy.innerText = TODAY.getFullYear();
-        });
-
-        /* ---------- 모바일 메뉴 ---------- */
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const menuIcon = document.getElementById('menuIcon');
-
-        function closeMobileMenu() {
-            mobileMenu.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-            menuBtn.setAttribute('aria-label', '메뉴 열기');
-            menuIcon.className = 'fa-solid fa-bars text-lg';
-        }
-
-        menuBtn.addEventListener('click', () => {
-            const isOpen = !mobileMenu.classList.contains('hidden');
-            if (isOpen) {
-                closeMobileMenu();
-            } else {
-                mobileMenu.classList.remove('hidden');
-                menuBtn.setAttribute('aria-expanded', 'true');
-                menuBtn.setAttribute('aria-label', '메뉴 닫기');
-                menuIcon.className = 'fa-solid fa-xmark text-lg';
-            }
-        });
-
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', closeMobileMenu);
-        });
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth >= 1024) closeMobileMenu();
-        });
-
-        /* ---------- 상세 모달 ---------- */
         function openModal(type) {
             const modal = document.getElementById('detailModal');
             const content = document.getElementById('modalContent');
-
+            
             if (type === 'tour') {
                 content.innerHTML = `
                     <div class="text-emerald-600 text-3xl mb-3"><i class="fa-solid fa-route"></i></div>
@@ -904,7 +775,17 @@
                         <p>· 대상: 초·중·고 청소년 및 동아리</p>
                         <p>· 주요코스: 국토종주 자전거길 및 지역 명소 투어</p>
                     </div>
-                    <a href="tel:01043765553" class="block w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold text-sm hover:bg-emerald-700 transition text-center">문의하기 (010-4376-5553)</a>
+                    <button onclick="closeModal()" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold text-sm hover:bg-emerald-700 transition">확인</button>
+                `;
+            } else if (type === 'nowon') {
+                content.innerHTML = `
+                    <div class="text-emerald-600 text-3xl mb-3"><i class="fa-solid fa-traffic-light"></i></div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">노원구 어린이교통공원</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        노원구 어린이교통공원 관련 사업에 대한 자세한 내용은 바이쿱으로 문의해 주세요.
+                    </p>
+                    <a href="tel:0312717771" class="block w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold text-sm text-center hover:bg-emerald-700 transition mb-2">전화 문의: 031-271-7771</a>
+                    <button onclick="closeModal()" class="w-full bg-slate-900 text-white py-3 rounded-xl font-semibold text-sm hover:bg-slate-800 transition">닫기</button>
                 `;
             } else if (type === 'purchase') {
                 content.innerHTML = `
@@ -914,34 +795,26 @@
                         공공기관 및 학교 등을 위한 사회연대경제 우선구매 연계 서비스입니다. <b>공공자전거, 순찰용자전거 납품</b>을 통해 안전하고 내구성 뛰어난 제품을 투명하게 공급합니다.
                     </p>
                     <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl text-xs text-emerald-900 space-y-2 mb-6">
-                        <p class="font-bold">🚲 공식 상품 안내</p>
+                        <p class="font-bold">🚲 공식 상품 쇼핑몰 바로가기</p>
                         <div class="flex gap-2 mt-2">
-                            <a href="https://www.samchuly.co.kr" target="_blank" rel="noopener" class="flex-1 bg-white hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-300 font-semibold py-2.5 px-3 rounded-lg text-center transition shadow-sm">
+                            <a href="https://www.samchuly.co.kr" target="_blank" class="flex-1 bg-white hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-300 font-semibold py-2.5 px-3 rounded-lg text-center transition shadow-sm">
                                 삼천리자전거몰 &rarr;
                             </a>
-                            <a href="https://www.altonsports.com" target="_blank" rel="noopener" class="flex-1 bg-white hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-300 font-semibold py-2.5 px-3 rounded-lg text-center transition shadow-sm">
+                            <a href="https://www.altonsports.com" target="_blank" class="flex-1 bg-white hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-300 font-semibold py-2.5 px-3 rounded-lg text-center transition shadow-sm">
                                 알톤자전거몰 &rarr;
                             </a>
                         </div>
-                        <a href="https://smartstore.naver.com/bikecoop2014" target="_blank" rel="noopener" class="block text-center text-emerald-700 font-semibold underline pt-2">바이크프렌즈 사이클아카데미 스마트스토어 &rarr;</a>
                     </div>
                     <button onclick="closeModal()" class="w-full bg-slate-900 text-white py-3 rounded-xl font-semibold text-sm hover:bg-slate-800 transition">닫기</button>
                 `;
             }
             modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
             document.getElementById('detailModal').classList.add('hidden');
-            document.body.style.overflow = '';
         }
 
-        document.getElementById('detailModal').addEventListener('click', (e) => {
-            if (e.target.id === 'detailModal') closeModal();
-        });
-
-        /* ---------- 안전지식 능력고사 ---------- */
         const quizData = [
             {
                 q: "1. 자전거는 법적으로 □다.",
@@ -983,18 +856,22 @@
 
         let participantName = "";
         let participantSchool = "";
+        let participantCourse = "";
+        let participantCertNo = "";
 
         function startQuiz() {
             const school = document.getElementById('userSchool').value.trim();
             const name = document.getElementById('userName').value.trim();
 
             if (!school || !name) {
-                alert("학교명과 이름을 모두 입력해 주세요!");
+                alert("소속과 이름을 모두 입력해 주세요!");
                 return;
             }
 
             participantSchool = school;
             participantName = name;
+            participantCourse = document.getElementById('userCourse').value.trim() || "자전거안전교육 초급과정";
+            participantCertNo = document.getElementById('userCertNo').value.trim();
 
             document.getElementById('quizUserInfo').classList.add('hidden');
             document.getElementById('quizContainer').classList.remove('hidden');
@@ -1033,8 +910,6 @@
                     </div>
                 `;
             });
-
-            document.getElementById('quizContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function submitQuiz() {
@@ -1050,7 +925,7 @@
                     const inputElem = document.querySelector(`input[name="q_${index}"]`);
                     if (inputElem) {
                         const val = inputElem.value.trim().replace(/\s+/g, '');
-                        const isMatch = item.answer.some(ans => val.includes(ans));
+                        const isMatch = item.answer.some(ans => val === ans);
                         if (isMatch) {
                             correctCount++;
                         }
@@ -1069,28 +944,141 @@
 
             document.getElementById('certName').innerText = participantName;
             document.getElementById('certSchool').innerText = participantSchool;
-            document.getElementById('certDate').innerText = formatKoreanDate(new Date());
-
-            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('certCourse').innerText = participantCourse;
+            document.getElementById('certNo').innerText = participantCertNo;
+            document.getElementById('certCompleted').checked = false;
+            document.getElementById('printCertificate').disabled = true;
+            document.getElementById('certEligibility').classList.toggle('hidden', !isPassed);
+            document.getElementById('certDate').innerText = new Intl.DateTimeFormat('ko-KR', {year:'numeric', month:'long', day:'numeric'}).format(new Date());
+            document.getElementById('printableCertificate').classList.toggle('hidden', !isPassed);
+            document.getElementById('printCertificate').classList.toggle('hidden', !isPassed);
         }
+
+        document.getElementById('certCompleted').addEventListener('change', function(){ document.getElementById('printCertificate').disabled = !this.checked; });
 
         function resetQuiz() {
             document.getElementById('resultContainer').classList.add('hidden');
             document.getElementById('quizUserInfo').classList.remove('hidden');
             document.getElementById('userName').value = "";
             document.getElementById('userSchool').value = "";
-            document.getElementById('quizUserInfo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById('userCourse').value = "";
+            document.getElementById('userCertNo').value = "";
+            document.getElementById('certCompleted').checked = false;
         }
 
-        /* ---------- 교육 신청 달력 ---------- */
-        const SCRIPT_URL = ""; // 구글 시트 웹앱을 연결하면 이곳에 URL을 넣습니다.
-        let currentYear = TODAY.getFullYear();
-        let currentMonth = TODAY.getMonth();
+        /* ── 신청 접수 백엔드(Google Apps Script 웹앱) 연결 ──────────────
+           SCRIPT_URL 에 웹앱 배포 주소(.../exec)를 넣으면 신청이 구글 시트·캘린더에
+           실제로 기록됩니다. 플레이스홀더 그대로면 화면은 미리보기로 동작합니다. */
+        const SCRIPT_URL = "여기에_구글_웹앱_URL을_붙여넣으세요";
+        const API_URL = /^https?:\/\//.test(SCRIPT_URL) ? SCRIPT_URL : "";
+
+        let apiSeq = 0;
+        function apiCall(action, params) {
+            return new Promise(function (resolve, reject) {
+                if (!API_URL) { reject(new Error('NO_API')); return; }
+                const callback = 'bikecoopApi' + (++apiSeq) + '_' + Date.now();
+                const query = Object.keys(params || {}).map(function (k) {
+                    const v = params[k];
+                    return encodeURIComponent(k) + '=' + encodeURIComponent(v === undefined || v === null ? '' : v);
+                }).join('&');
+                const url = API_URL + (API_URL.indexOf('?') === -1 ? '?' : '&') + 'action=' + encodeURIComponent(action) + (query ? '&' + query : '') + '&callback=' + callback;
+                const script = document.createElement('script');
+                let settled = false;
+                const timer = setTimeout(function () { finish(new Error('TIMEOUT')); }, 20000);
+                function finish(err, data) {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    try { delete window[callback]; } catch (e) { window[callback] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    if (err) reject(err); else resolve(data);
+                }
+                window[callback] = function (data) { finish(null, data); };
+                script.onerror = function () { finish(new Error('NETWORK')); };
+                script.src = url;
+                document.head.appendChild(script);
+            });
+        }
+
+        /* Apps Script 의 google.script.run 과 같은 호출 방식을 흉내 내는 어댑터 */
+        function apiRunner() {
+            let onSuccess = null, onFailure = null;
+            const runner = {
+                withSuccessHandler: function (fn) { onSuccess = fn; return runner; },
+                withFailureHandler: function (fn) { onFailure = fn; return runner; },
+                getAvailability: function (month) {
+                    apiCall('availability', { type: 'nowon', month: month })
+                        .then(function (r) { if (onSuccess) onSuccess(r); })
+                        .catch(function (e) { if (onFailure) onFailure(e); });
+                },
+                getSchoolAvailability: function (month) {
+                    apiCall('availability', { type: 'school', month: month })
+                        .then(function (r) { if (onSuccess) onSuccess(r); })
+                        .catch(function (e) { if (onFailure) onFailure(e); });
+                },
+                createReservation: function (request) {
+                    apiCall('reserve', { type: 'nowon', payload: JSON.stringify(request) })
+                        .then(function (r) { if (onSuccess) onSuccess(r); })
+                        .catch(function (e) { if (onFailure) onFailure(e); });
+                },
+                createSchoolReservation: function (request) {
+                    apiCall('reserve', { type: 'school', payload: JSON.stringify(request) })
+                        .then(function (r) { if (onSuccess) onSuccess(r); })
+                        .catch(function (e) { if (onFailure) onFailure(e); });
+                }
+            };
+            return runner;
+        }
+        const runner = {
+            withSuccessHandler: function (fn) { return apiRunner().withSuccessHandler(fn); },
+            withFailureHandler: function (fn) { return apiRunner().withFailureHandler(fn); }
+        };
+
+        let reservations = {};        // 학교 교육: 날짜별 접수 팀 수
+        let schoolState = API_URL ? 'loading' : 'offline';
+        let schoolSeq = 0;
+        let schoolBusy = false;
+
+        let currentYear = new Date().getFullYear();
+        let currentMonth = new Date().getMonth();
         let selectedDateStr = "";
+        const SCHOOL_CAPACITY = 2;    // 학교 교육: 하루 최대 2팀
         const monthNames = ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"];
 
-        function isPastDate(dateStr) {
-            return dateStr < TODAY_KEY;
+        function pad2(n) { return String(n).padStart(2, '0'); }
+        function dateKeyOf(y, m, d) { return y + '-' + pad2(m + 1) + '-' + pad2(d); }
+        function todayKey() {
+            const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' })
+                .formatToParts(new Date()).filter(function (x) { return x.type !== 'literal'; });
+            const map = {};
+            parts.forEach(function (x) { map[x.type] = x.value; });
+            return map.year + '-' + map.month + '-' + map.day;
+        }
+
+        function setSchoolResult(text, ok) {
+            const el = document.getElementById('schoolResult');
+            if (!el) return;
+            el.textContent = text || '';
+            el.className = 'text-sm leading-relaxed mt-4 ' + (text ? (ok ? 'text-emerald-700 font-semibold' : 'text-red-600') : '');
+        }
+
+        function syncSchoolSubmit() {
+            const btn = document.getElementById('schoolSubmit');
+            if (!btn) return;
+            const canApply = !!API_URL && schoolState === 'ready' && !!selectedDateStr && !schoolBusy
+                && (reservations[selectedDateStr] || 0) < SCHOOL_CAPACITY;
+            btn.disabled = !canApply;
+            btn.classList.toggle('school-submit-ready', canApply);
+            btn.classList.toggle('school-submit-busy', schoolBusy);
+            btn.classList.toggle('bg-slate-300', !canApply);
+            btn.classList.toggle('text-slate-700', !canApply);
+            btn.classList.toggle('cursor-not-allowed', !canApply);
+            btn.textContent = schoolBusy ? '접수 중...'
+                : !API_URL ? '신청 접수 준비 중'
+                : !selectedDateStr ? '달력에서 날짜를 선택해 주세요'
+                : schoolState === 'loading' ? '예약 현황 확인 중'
+                : schoolState === 'error' ? '전화로 문의해 주세요'
+                : canApply ? '교육 신청하기' : '이 날짜는 마감되었습니다';
         }
 
         function renderCalendar() {
@@ -1105,38 +1093,192 @@
                 daysContainer.appendChild(document.createElement('div'));
             }
 
+            const today = todayKey();
             for (let day = 1; day <= totalDays; day++) {
-                const dateStr = `${currentYear}-${pad2(currentMonth + 1)}-${pad2(day)}`;
-                const isPast = isPastDate(dateStr);
-                const isToday = dateStr === TODAY_KEY;
-                const isSelected = dateStr === selectedDateStr;
+                const dateStr = dateKeyOf(currentYear, currentMonth, day);
+                const bookedCount = reservations[dateStr] || 0;
+                const isFull = schoolState === 'ready' && bookedCount >= SCHOOL_CAPACITY;
+                const isPast = dateStr < today;
 
                 const dayBtn = document.createElement('div');
-                dayBtn.className = `h-16 sm:h-20 p-1.5 sm:p-2 rounded-xl border flex flex-col justify-between transition relative ${
-                    isPast
-                        ? 'bg-slate-50 border-slate-100 opacity-60 cursor-not-allowed'
-                        : 'bg-white border-slate-100 hover:border-emerald-500 hover:shadow-sm cursor-pointer'
-                }`;
-                if (isToday && !isPast) dayBtn.classList.add('border-emerald-300', 'bg-emerald-50/40');
-                if (isSelected) dayBtn.classList.add('ring-2', 'ring-emerald-500', 'border-emerald-500');
+                dayBtn.className = `school-day h-20 p-2 rounded-xl border flex flex-col justify-between transition relative ${
+                    isFull || isPast ? 'bg-slate-100 border-slate-200 opacity-70' : 'bg-white border-slate-100 hover:border-emerald-500 hover:shadow-sm'
+                } ${isFull ? 'school-day-full' : ''} ${isPast ? 'school-day-past' : ''}`;
+
+                if (dateStr === selectedDateStr) {
+                    dayBtn.classList.add('ring-2', 'ring-emerald-500', 'border-emerald-500');
+                }
+
+                const rest = Math.max(SCHOOL_CAPACITY - bookedCount, 0);
+                const statusText = schoolState === 'offline' ? '전화 문의'
+                    : schoolState === 'loading' ? '확인 중'
+                    : schoolState === 'error' ? '확인 불가'
+                    : isFull ? '마감' : '가능 ' + rest + '팀';
+                const statusClass = isFull ? 'bg-red-100 text-red-600 font-semibold' : 'bg-emerald-50 text-emerald-600';
 
                 dayBtn.innerHTML = `
-                    <div class="flex justify-between items-start gap-1 text-[11px] sm:text-xs">
-                        <span class="font-bold ${isPast ? 'text-slate-400' : 'text-slate-800'}">${day}</span>
-                        <span class="px-1 sm:px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-semibold whitespace-nowrap ${
-                            isPast ? 'bg-slate-100 text-slate-400' : (isToday ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-600')
-                        }">${isPast ? '지난날' : (isToday ? '오늘' : '신청')}</span>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold ${isFull || isPast ? 'text-slate-400' : 'text-slate-800'}">${day}</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded ${statusClass}">
+                            ${statusText}
+                        </span>
                     </div>
-                    <div class="text-[10px] sm:text-[11px] leading-tight ${isPast ? 'text-slate-400' : 'text-slate-500'}">
-                        ${isPast ? '선택 불가' : '교육 신청'}
+                    <div class="text-[11px] text-slate-500 truncate">
+                        ${schoolState === 'ready' ? (isFull ? '신청 마감' : '일정 문의') : '일정 문의'}
                     </div>
                 `;
 
-                if (!isPast) {
+                if (!isFull && !isPast) {
                     dayBtn.onclick = () => selectDate(dateStr);
-                    dayBtn.setAttribute('role', 'button');
-                    dayBtn.setAttribute('tabindex', '0');
-                    dayBtn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectDate(dateStr); } };
+                } else if (isFull) {
+                    dayBtn.onclick = () => alert("선택하신 날짜는 이미 2팀이 모두 예약되어 마감되었습니다.");
+                }
+                daysContainer.appendChild(dayBtn);
+            }
+            syncSchoolSubmit();
+        }
+
+        function changeMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+            else if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+            selectedDateStr = "";
+            document.getElementById('reservationFormWrapper').classList.add('hidden');
+            document.getElementById('selectedDateInfo').textContent = '달력에서 날짜를 선택해 주세요.';
+            setSchoolResult('');
+            loadSchoolMonth();
+        }
+
+        function selectDate(dateStr) {
+            selectedDateStr = dateStr;
+            renderCalendar();
+
+            document.getElementById('selectedDateInfo').innerHTML = API_URL
+                ? `<div class="font-bold text-slate-900 text-base mb-1"><i class="fa-regular fa-calendar-check text-emerald-600 mr-2"></i>선택 날짜: ${dateStr}</div>
+                   <div class="text-xs text-emerald-600 font-medium">신청서를 보내면 담당자 확인 후 확정 안내를 드립니다.</div>`
+                : `<div class="font-bold text-slate-900 text-base mb-1"><i class="fa-regular fa-calendar-check text-emerald-600 mr-2"></i>선택 날짜: ${dateStr}</div>
+                   <div class="text-xs text-emerald-600 font-medium">미리보기 날짜입니다. 실제 신청은 전화로 문의해 주세요.</div>`;
+            document.getElementById('reservationFormWrapper').classList.remove('hidden');
+            setSchoolResult('');
+            syncSchoolSubmit();
+        }
+
+        function loadSchoolMonth() {
+            if (!API_URL) { schoolState = 'offline'; reservations = {}; renderCalendar(); return; }
+            const requestMonth = currentYear + '-' + pad2(currentMonth + 1);
+            const token = ++schoolSeq;
+            schoolState = 'loading'; reservations = {}; renderCalendar();
+            apiCall('availability', { type: 'school', month: requestMonth })
+                .then(function (res) {
+                    if (token !== schoolSeq) return;
+                    if (!res || !res.ok || res.month !== requestMonth || !res.reserved || typeof res.reserved !== 'object') {
+                        schoolState = 'error'; reservations = {};
+                    } else {
+                        schoolState = 'ready'; reservations = res.reserved;
+                    }
+                    renderCalendar();
+                })
+                .catch(function () {
+                    if (token !== schoolSeq) return;
+                    schoolState = 'error'; reservations = {}; renderCalendar();
+                });
+        }
+
+        function handleReservationSubmit(event) {
+            event.preventDefault();
+            if (!API_URL) {
+                alert('온라인 신청은 아직 연결되지 않았습니다. 031-271-7771로 문의해 주세요.');
+                return;
+            }
+            if (!selectedDateStr || schoolBusy) return;
+
+            const request = {
+                date: selectedDateStr,
+                region: document.getElementById('schoolRegion').value,
+                school: document.getElementById('schoolName').value.trim(),
+                classCount: Number(document.getElementById('classCount').value),
+                studentCount: Number(document.getElementById('studentCount').value),
+                phone: document.getElementById('teacherPhone').value.trim(),
+                instructor: document.getElementById('instructorName').value.trim()
+            };
+            schoolBusy = true;
+            setSchoolResult('신청을 보내고 있습니다...', true);
+            syncSchoolSubmit();
+
+            apiCall('reserve', { type: 'school', payload: JSON.stringify(request) })
+                .then(function (res) {
+                    schoolBusy = false;
+                    if (res && res.ok) {
+                        setSchoolResult(res.code === 'DUPLICATE'
+                            ? '이미 접수된 신청입니다. 담당자가 확인 후 연락드립니다.'
+                            : '신청이 접수되었습니다. 담당자 확인 후 확정 안내를 드립니다.', true);
+                        document.getElementById('applyForm').reset();
+                    } else {
+                        const code = res && res.code;
+                        const guide = {
+                            FULL: '선택하신 날짜는 마감되었습니다. 다른 날짜를 선택해 주세요.',
+                            PAST_DATE: '지난 날짜는 신청할 수 없습니다.',
+                            ALREADY_BOOKED: '다른 곳에서 먼저 신청하여 마감된 날짜입니다.',
+                            BAD_PHONE: '연락처를 다시 확인해 주세요.',
+                            BAD_DATE: '날짜를 다시 선택해 주세요.',
+                            BUSY: '접수가 몰리고 있습니다. 잠시 후 다시 시도해 주세요.'
+                        };
+                        setSchoolResult(guide[code] || '신청을 완료하지 못했습니다. 전화(031-271-7771)로 문의해 주세요.', false);
+                    }
+                    loadSchoolMonth();
+                })
+                .catch(function () {
+                    schoolBusy = false;
+                    setSchoolResult('서버 응답을 확인하지 못했습니다. 전화(031-271-7771)로 문의해 주세요.', false);
+                    loadSchoolMonth();
+                });
+        }
+
+        function renderCalendar() {
+            const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+            const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            document.getElementById('currentMonthYear').innerText = `${currentYear}년 ${monthNames[currentMonth]}`;
+            const daysContainer = document.getElementById('calendarDays');
+            daysContainer.innerHTML = "";
+
+            for (let i = 0; i < firstDayIndex; i++) {
+                daysContainer.appendChild(document.createElement('div'));
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                const monthFormatted = String(currentMonth + 1).padStart(2, '0');
+                const dayFormatted = String(day).padStart(2, '0');
+                const dateStr = `${currentYear}-${monthFormatted}-${dayFormatted}`;
+                
+                const bookedCount = reservations[dateStr] || 0;
+                const isFull = bookedCount >= 2;
+
+                const dayBtn = document.createElement('div');
+                dayBtn.className = `h-20 p-2 rounded-xl border flex flex-col justify-between transition cursor-pointer relative ${
+                    isFull ? 'bg-slate-100 border-slate-200 opacity-70' : 'bg-white border-slate-100 hover:border-emerald-500 hover:shadow-sm'
+                }`;
+                
+                if (dateStr === selectedDateStr) {
+                    dayBtn.classList.add('ring-2', 'ring-emerald-500', 'border-emerald-500');
+                }
+
+                dayBtn.innerHTML = `
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold ${isFull ? 'text-slate-400' : 'text-slate-800'}">${day}</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded ${isFull ? 'bg-red-100 text-red-600 font-semibold' : 'bg-emerald-50 text-emerald-600'}">
+                            ${isFull ? '확인 필요' : '미리보기'}
+                        </span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 truncate">
+                        일정 문의
+                    </div>
+                `;
+
+                if (!isFull) {
+                    dayBtn.onclick = () => selectDate(dateStr);
+                } else {
+                    dayBtn.onclick = () => alert("선택하신 날짜는 이미 2팀이 모두 예약되어 마감되었습니다.");
                 }
 
                 daysContainer.appendChild(dayBtn);
@@ -1150,79 +1292,88 @@
             renderCalendar();
         }
 
-        function goToday() {
-            currentYear = TODAY.getFullYear();
-            currentMonth = TODAY.getMonth();
-            renderCalendar();
-        }
-
         function selectDate(dateStr) {
             selectedDateStr = dateStr;
             renderCalendar();
 
-            const [y, m, d] = dateStr.split('-');
             document.getElementById('selectedDateInfo').innerHTML = `
-                <div class="font-bold text-slate-900 text-base mb-1"><i class="fa-regular fa-calendar-check text-emerald-600 mr-2"></i>선택 날짜: ${y}년 ${Number(m)}월 ${Number(d)}일</div>
-                <div class="text-xs text-emerald-600 font-medium">이 날짜로 학교 교육 신청을 진행합니다.</div>
+                <div class="font-bold text-slate-900 text-base mb-1"><i class="fa-regular fa-calendar-check text-emerald-600 mr-2"></i>선택 날짜: ${dateStr}</div>
+                <div class="text-xs text-emerald-600 font-medium">미리보기 날짜입니다. 실제 신청은 전화로 문의해 주세요.</div>
             `;
-            document.getElementById('applySuccess').classList.add('hidden');
             document.getElementById('reservationFormWrapper').classList.remove('hidden');
-            document.getElementById('reservationFormWrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function handleReservationSubmit(event) {
             event.preventDefault();
-            if (!selectedDateStr) return;
-
-            const region = document.getElementById('schoolRegion').value;
-            const school = document.getElementById('schoolName').value.trim();
-            const classes = document.getElementById('classCount').value;
-            const students = document.getElementById('studentCount').value;
-            const phone = document.getElementById('teacherPhone').value.trim();
-            const instructor = document.getElementById('instructorName').value.trim();
-
-            const formData = { date: selectedDateStr, region, school, classes, students, phone, instructor };
-
-            if (SCRIPT_URL) {
-                fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData)
-                }).catch(err => console.log('Google Sheet sync error:', err));
-            }
-
-            const [y, m, d] = selectedDateStr.split('-');
-            const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-            document.getElementById('applySummary').innerHTML = `
-                <div><span class="text-slate-400">· 신청 날짜:</span> <b>${y}년 ${Number(m)}월 ${Number(d)}일</b></div>
-                <div><span class="text-slate-400">· 지역:</span> ${esc(region)}</div>
-                <div><span class="text-slate-400">· 학교명:</span> <b>${esc(school)}</b></div>
-                <div><span class="text-slate-400">· 학급수/학생수:</span> ${esc(classes)}학급 / ${esc(students)}명</div>
-                <div><span class="text-slate-400">· 담당 강사단:</span> ${esc(instructor || '미배정')}</div>
-                <div><span class="text-slate-400">· 담당 선생님 연락처:</span> ${esc(phone)}</div>
-            `;
-
-            document.getElementById('applyForm').reset();
-            document.getElementById('reservationFormWrapper').classList.add('hidden');
-            document.getElementById('applySuccess').classList.remove('hidden');
-            document.getElementById('selectedDateInfo').innerHTML = `
-                <div class="font-bold text-slate-900 text-base mb-1"><i class="fa-regular fa-calendar-check text-emerald-600 mr-2"></i>신청 날짜: ${y}년 ${Number(m)}월 ${Number(d)}일</div>
-                <div class="text-xs text-emerald-600 font-medium">아래 연락처로 전화 주시면 일정을 확정해 드립니다.</div>
-            `;
-            document.getElementById('applySuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function startNewApplication() {
-            selectedDateStr = "";
-            document.getElementById('applySuccess').classList.add('hidden');
-            document.getElementById('selectedDateInfo').innerHTML = "달력에서 날짜를 선택해 주세요.";
-            renderCalendar();
-            document.getElementById('reservation').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            alert('온라인 신청은 아직 연결되지 않았습니다. 031-271-7771로 문의해 주세요.');
         }
 
         renderCalendar();
+        loadSchoolMonth();
+        document.querySelectorAll('[data-open-view="education"]').forEach(function (el) {
+            el.addEventListener('click', function () { loadSchoolMonth(); });
+        });
+        window.addEventListener('focus', function () {
+            if (document.body.dataset.view === 'education' && !schoolBusy) loadSchoolMonth();
+        });
     </script>
+
+<style>
+#editorBar{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#0f172a;color:white;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -4px 18px #0003;font-family:system-ui,sans-serif;font-size:13px} #editorBar button{border:0;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}#editToggle{background:#10b981;color:white}#saveEdited{background:white;color:#0f172a}body{padding-bottom:76px}.editing [data-page-edit]{outline:2px dashed #10b981;outline-offset:4px;cursor:text}.editing a[data-page-edit]{cursor:text} @media(max-width:600px){body{padding-bottom:140px}} @media print{#editorBar{display:none!important}body{padding-bottom:0}}
+</style>
+<div id="editorBar" role="region" aria-label="페이지 수정 도구"><strong>웹페이지 미리보기</strong><button type="button" id="editToggle">문구 수정하기</button><button type="button" id="saveEdited">수정본 HTML 저장</button><span id="editorHelp">문구 수정 후 저장 버튼을 누르면 파일로 내려받습니다.</span></div>
+<script>
+(function(){
+ const selectors=['header nav a','header .flex.items-center.space-x-3 span','#hero h1','#hero p','#hero > div span','#about h2','#about p','#history h2','#history h3','#history p','#history .space-y-6 > div > div','#home-menu h2','#home-menu p','#photo-strip h2','#photo-strip p','#photo-strip figcaption','#home-menu strong','#home-menu .menu-text span','#nowon-panel h2','#nowon-panel p','#purchase-panel h2','#purchase-panel h3','#purchase-panel p','#purchase-panel .recommend-badge','#purchase-panel .recommend-price','#tour-details h2','#tour-details h3','#tour-details p','#tour-details li','#printableCertificate .cert-title','#printableCertificate .cert-body','#printableCertificate .cert-org > div','#quiz > div > div:first-child h2','#quiz > div > div:first-child p','#reservation > div > div:first-child h2','#reservation > div > div:first-child p','footer span','footer p'];
+ const targets=Array.from(new Set(selectors.flatMap(s=>Array.from(document.querySelectorAll(s))))).filter(el=>!el.closest('#editorBar'));
+ targets.forEach(el=>el.setAttribute('data-page-edit',''));
+ let editing=false;
+ const toggle=document.getElementById('editToggle'), help=document.getElementById('editorHelp');
+ toggle.addEventListener('click',()=>{editing=!editing; document.body.classList.toggle('editing',editing); targets.forEach(el=>{if(editing){el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false')}else{el.removeAttribute('contenteditable');el.removeAttribute('spellcheck')}});toggle.textContent=editing?'수정 끝내기':'문구 수정하기';help.textContent=editing?'점선으로 표시된 문구를 클릭해 수정하세요.':'문구 수정 후 저장 버튼을 누르면 파일로 내려받습니다.';});
+ targets.forEach(el=>el.addEventListener('click',e=>{if(editing){if(el.closest('a'))e.preventDefault();e.stopPropagation()}}));
+ document.getElementById('saveEdited').addEventListener('click',()=>{
+   const copy=document.documentElement.cloneNode(true);
+   copy.querySelector('body').classList.remove('editing'); copy.querySelector('body').dataset.view='home'; copy.querySelectorAll('[data-gallery-clone]').forEach(el=>el.remove()); copy.querySelectorAll('img[alt="바이쿱 임시 로고"]').forEach(el=>el.setAttribute('src','logo.png'));
+   copy.querySelectorAll('[data-page-edit]').forEach(el=>{el.removeAttribute('contenteditable');el.removeAttribute('spellcheck')});
+   copy.querySelector('#editToggle').textContent='문구 수정하기';
+   copy.querySelector('#editorHelp').textContent='문구 수정 후 저장 버튼을 누르면 파일로 내려받습니다.';
+   copy.querySelector('#quizUserInfo').classList.remove('hidden'); copy.querySelector('#quizContainer').classList.add('hidden'); copy.querySelector('#resultContainer').classList.add('hidden');
+   copy.querySelector('#quizQuestions').innerHTML=''; copy.querySelectorAll('#scoreMessage,#scoreSubText,#certName,#certSchool,#certCourse,#certNo,#certDate').forEach(el=>el.textContent=''); copy.querySelectorAll('input').forEach(el=>{if(el.type==='text'||el.type==='tel')el.removeAttribute('value');if(el.type==='radio'||el.type==='checkbox')el.removeAttribute('checked')});
+   copy.querySelector('#detailModal').classList.add('hidden');copy.querySelector('#modalContent').innerHTML='';
+   copy.querySelector('#reservationFormWrapper').classList.add('hidden'); copy.querySelector('#selectedDateInfo').textContent='달력에서 날짜를 선택해 주세요.';copy.querySelector('#calendarDays').innerHTML='';
+   const blob=new Blob(['<!DOCTYPE html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}), url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download='바이쿱-홈페이지-수정본.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+})();
+</script>
+
+<script>
+(function(){const allowed=['home','about','education','nowon','tour','purchase','quiz','contact'];document.querySelectorAll('[data-open-view]').forEach(el=>el.addEventListener('click',()=>{if(document.body.classList.contains('editing'))return;const view=el.dataset.openView;if(!allowed.includes(view))return;document.body.dataset.view=view;window.scrollTo({top:0,behavior:'auto'});}));})();
+</script>
+
+
+<style>
+.nowon-day{min-height:78px;padding:7px;border:1px solid #e2e8f0;border-radius:12px;text-align:left;background:#fff;color:#334155;font-size:13px;font-weight:700;transition:border-color .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.nowon-day:hover:not(:disabled){border-color:#10b981;box-shadow:0 2px 8px #04785714}.nowon-day[aria-pressed="true"]{border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #10b981}.nowon-day:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}.nowon-day:focus-visible,.nowon-slot:focus-visible{outline:3px solid #059669;outline-offset:2px}.nowon-slot[aria-pressed="true"]{background:#059669;color:#fff;border-color:#059669}.nowon-slot:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}.nowon-day-status{font-size:10px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.nowon-day-free{color:#047857}.nowon-day-booked{color:#b45309}.nowon-day-muted{color:#94a3b8}.nowon-slot-status{line-height:1.1}.nowon-submit-ready{background:#059669!important;color:white!important;cursor:pointer!important}@media(max-width:550px){.nowon-day{min-height:78px;padding:4px;border-radius:9px}.nowon-day-status{font-size:9px}#nowon-panel input,#reservation input,#reservation select{font-size:16px}}
+</style>
+<script>
+(function(){
+ const panel=document.getElementById('nowon-panel'), title=document.getElementById('nowon-month-title'), calendar=document.getElementById('nowon-calendar-days'), info=document.getElementById('nowon-selected-info'), slots=document.getElementById('nowon-slots'), form=document.getElementById('nowon-apply'), submit=document.getElementById('nowon-submit'), result=document.getElementById('nowon-result'), notice=document.getElementById('nowon-backend-notice'), legend=document.getElementById('nowon-calendar-legend');
+ const names=['오전반','오후 1반','오후 2반'], slotButtons=Array.from(panel.querySelectorAll('[data-nowon-slot]'));
+ function koreaToday(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
+ const initial=koreaToday();let year=Number(initial.slice(0,4)),month=Number(initial.slice(5,7))-1,selected='',selectedSlot='',reserved={},mode='offline',sequence=0,busy=false;
+ const bridge=!!API_URL; const gs=(window.google&&google.script&&google.script.run)?google.script.run:runner;
+ function monthKey(){return year+'-'+String(month+1).padStart(2,'0')}
+ function resetSelection(){selected='';selectedSlot='';busy=false;info.textContent='달력에서 날짜를 선택해 주세요.';slots.classList.add('hidden');form.classList.add('hidden');slotButtons.forEach(b=>b.setAttribute('aria-pressed','false'));result.textContent=''}
+ function confirmed(date){const list=reserved[date];return Array.isArray(list)?names.filter(n=>list.includes(n)):[]}
+ function setNotice(){if(mode==='ready'){notice.textContent='실제 예약 현황을 표시합니다. 확정된 반은 다시 신청할 수 없습니다.';legend.textContent='각 날짜에 예약 가능한 반과 확정된 반의 개수를 표시합니다.'}else if(mode==='loading'){notice.textContent='예약 현황을 확인하고 있습니다. 잠시만 기다려 주세요.';legend.textContent='예약 현황 확인 중입니다.'}else if(mode==='error'){notice.textContent='예약 현황을 불러오지 못했습니다. 전화로 문의해 주세요.';legend.textContent='연결 오류로 실제 예약 가능 여부를 확인할 수 없습니다.'}else{notice.textContent='예약 시스템 연결 전입니다. 예약 상태와 온라인 접수는 확인할 수 없으므로 전화로 문의해 주세요.';legend.textContent='예약 시스템 연결 전에는 실제 예약 가능 여부를 표시하지 않습니다.'}}
+ function refreshSubmit(){const ready=mode==='ready'&&!!selectedSlot&&!busy&&!confirmed(selected).includes(selectedSlot);submit.disabled=!ready;submit.classList.toggle('nowon-submit-ready',ready);submit.textContent=busy?'접수 중...':ready?'교육 신청하기':'신청 접수 준비 중'}
+ function updateSlots(){const booked=confirmed(selected);slotButtons.forEach(b=>{const name=b.dataset.nowonSlot,isBooked=mode==='ready'&&booked.includes(name),status=b.querySelector('.nowon-slot-status');b.disabled=mode==='loading'||mode==='error'||isBooked;status.textContent=mode==='ready'?(isBooked?'확정':'예약가능'):mode==='loading'?'확인 중':mode==='error'?'확인 불가':'연결 전';b.setAttribute('aria-pressed',String(selectedSlot===name));});if(mode==='ready'&&selectedSlot&&booked.includes(selectedSlot)){selectedSlot='';form.classList.add('hidden');slotButtons.forEach(b=>b.setAttribute('aria-pressed','false'))}refreshSubmit()}
+ function render(){title.textContent=year+'년 '+(month+1)+'월';calendar.replaceChildren();const leading=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate(),today=koreaToday();for(let i=0;i<leading;i++){const blank=document.createElement('div');blank.setAttribute('aria-hidden','true');calendar.appendChild(blank)}for(let day=1;day<=days;day++){const iso=monthKey()+'-'+String(day).padStart(2,'0'),b=document.createElement('button'),n=document.createElement('span');b.type='button';b.className='nowon-day';n.textContent=String(day);b.appendChild(n);const past=iso<today;let statusText='';if(past){b.disabled=true;statusText='지난 날짜'}else if(mode==='ready'){const count=confirmed(iso).length;const free=document.createElement('span'),booked=document.createElement('span');free.className='nowon-day-status nowon-day-free';free.textContent='예약가능 '+(3-count);booked.className='nowon-day-status nowon-day-booked';booked.textContent='확정 '+count;b.append(free,booked);statusText='예약가능 '+(3-count)+'개, 확정 '+count+'개'}else statusText=mode==='loading'?'확인 중':mode==='error'?'확인 불가':'연결 전';if(past||mode!=='ready'){const tag=document.createElement('span');tag.className='nowon-day-status nowon-day-muted';tag.textContent=statusText;b.appendChild(tag)}b.setAttribute('aria-label',year+'년 '+(month+1)+'월 '+day+'일 '+statusText);b.setAttribute('aria-pressed',String(selected===iso));b.addEventListener('click',()=>{selected=iso;selectedSlot='';result.textContent='';info.textContent='선택 날짜: '+iso+' · 교육 반을 선택해 주세요.';slots.classList.remove('hidden');form.classList.add('hidden');render();updateSlots()});calendar.appendChild(b)}setNotice();updateSlots()}
+ function loadMonth(){const requestMonth=monthKey(),token=++sequence;if(!bridge){mode='offline';reserved={};render();return}mode='loading';reserved={};render();gs.withSuccessHandler(response=>{if(token!==sequence||requestMonth!==monthKey())return;if(!response||!response.ok||response.month!==requestMonth||!response.reserved||typeof response.reserved!=='object'){mode='error';reserved={}}else{mode='ready';reserved=response.reserved}render()}).withFailureHandler(()=>{if(token!==sequence)return;mode='error';reserved={};render()}).getAvailability(requestMonth)}
+ panel.querySelector('#nowon-prev').addEventListener('click',()=>{month--;if(month<0){month=11;year--}resetSelection();loadMonth()});panel.querySelector('#nowon-next').addEventListener('click',()=>{month++;if(month>11){month=0;year++}resetSelection();loadMonth()});
+ slotButtons.forEach(b=>b.addEventListener('click',()=>{if(!selected||b.disabled)return;selectedSlot=b.dataset.nowonSlot;info.textContent='선택 날짜: '+selected+' · '+selectedSlot;result.textContent='';form.classList.remove('hidden');updateSlots()}));
+ form.addEventListener('submit',e=>{e.preventDefault();if(!bridge||mode!=='ready'||!selected||!selectedSlot||busy)return;const request={date:selected,slot:selectedSlot,organization:document.getElementById('nowon-org').value.trim(),person:document.getElementById('nowon-person').value.trim(),phone:document.getElementById('nowon-phone').value.trim(),people:Number(document.getElementById('nowon-people').value)};busy=true;result.textContent='';refreshSubmit();gs.withSuccessHandler(response=>{busy=false;if(response&&response.ok){form.reset();selectedSlot='';form.classList.add('hidden');result.textContent='예약이 확정되었습니다.';info.textContent='선택 날짜: '+request.date+' · '+request.slot+' 예약 확정';}else{result.textContent=response&&response.code==='ALREADY_BOOKED'?'다른 곳에서 먼저 신청하여 이 반은 이미 확정되었습니다. 다른 반을 선택해 주세요.':'신청을 완료하지 못했습니다. 다시 시도하거나 전화로 문의해 주세요.';selectedSlot='';form.classList.add('hidden')}loadMonth()}).withFailureHandler(()=>{busy=false;result.textContent='서버 응답을 확인하지 못했습니다. 중복 신청을 피하려면 예약 현황을 확인한 후 다시 시도해 주세요.';selectedSlot='';form.classList.add('hidden');loadMonth()}).createReservation(request)});
+ document.querySelectorAll('[data-open-view="nowon"]').forEach(el=>el.addEventListener('click',()=>{if(!document.body.classList.contains('editing')){resetSelection();loadMonth()}}));window.addEventListener('focus',()=>{if(document.body.dataset.view==='nowon'&&!busy)loadMonth()});resetSelection();loadMonth();
+})();
+</script>
 </body>
 </html>
