@@ -23,7 +23,6 @@ const SHEET_NOWON = '노원구예약';
 const SHEET_SCHOOL = '학교교육신청';
 const NOWON_SLOTS = ['오전반', '오후 1반', '오후 2반'];
 const SCHOOL_CAPACITY_PER_DAY = 2;   // 학교 교육: 하루 최대 2팀
-const DEDUPE_MINUTES = 30;           // 같은 신청이 이 시간 안에 다시 들어오면 중복으로 봅니다
 
 
 // ─── 웹앱 진입점 ─────────────────────────────────────────────────────
