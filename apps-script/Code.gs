@@ -24,7 +24,7 @@ const SHEET_SCHOOL = '학교교육신청';
 const NOWON_SLOTS = ['오전반', '오후 1반', '오후 2반'];
 const SCHOOL_CAPACITY_PER_DAY = 2;   // 학교 교육: 하루 최대 2팀
 const DEDUPE_MINUTES = 30;           // 같은 신청이 이 시간 안에 다시 들어오면 중복으로 봅니다
-const NOTIFY_EMAIL = '';             // 예: 'bikecoop@naver.com' — 비워 두면 알림 메일을 보내지 않습니다
+
 
 // ─── 웹앱 진입점 ─────────────────────────────────────────────────────
 function doGet(e) {
@@ -187,15 +187,6 @@ function reserveNowon_(d) {
     sheet.getRange(rowIndex, 8).setValue('확정(일정 등록 실패)');
   }
 
-  notify_(['[바이쿱 홈페이지] 노원구 교육 신청이 접수되었습니다.',
-    '교육일: ' + date + ' ' + slot,
-    '기관·학교명: ' + org,
-    '담당자: ' + person,
-    '연락처: ' + phone,
-    '인원: ' + people + '명',
-    '시트: https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit'
-  ].join('\n'));
-
   return { ok: true, code: 'OK', date: date, slot: slot };
 }
 
@@ -263,16 +254,6 @@ function reserveSchool_(d) {
   } catch (err) {
     sheet.getRange(rowIndex, 9).setValue('확정(일정 등록 실패)');
   }
-
-  notify_(['[바이쿱 홈페이지] 학교 교육 신청이 접수되었습니다.',
-    '교육일: ' + date,
-    '지역: ' + region,
-    '학교명: ' + school,
-    '학급수: ' + classes + ' / 학생수: ' + students,
-    '담당 선생님 연락처: ' + phone,
-    '담당 강사단: ' + (instructor || '미지정'),
-    '시트: https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit'
-  ].join('\n'));
 
   return { ok: true, code: 'OK', date: date };
 }
@@ -351,11 +332,6 @@ function parseDate_(key) {
 function todayKey_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'); }
 
 function stamp_(d) { return Utilities.formatDate(d || new Date(), TZ, 'yyyy-MM-dd HH:mm'); }
-
-function notify_(text) {
-  if (!NOTIFY_EMAIL) return;
-  try { MailApp.sendEmail(NOTIFY_EMAIL, '바이쿱 홈페이지 신청 접수', text); } catch (err) { /* 알림 실패는 접수에 영향 없음 */ }
-}
 
 // ─── 점검용 (편집기에서 실행) ────────────────────────────────────────
 /** 시트 두 탭과 헤더를 준비하고, 읽기 결과를 돌려줍니다. 처음 한 번 실행하세요. */
