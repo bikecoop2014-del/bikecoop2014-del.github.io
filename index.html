@@ -969,7 +969,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
         /* ── 신청 접수 백엔드(Google Apps Script 웹앱) 연결 ──────────────
            SCRIPT_URL 에 웹앱 배포 주소(.../exec)를 넣으면 신청이 구글 시트·캘린더에
            실제로 기록됩니다. 플레이스홀더 그대로면 화면은 미리보기로 동작합니다. */
-        const SCRIPT_URL = "여기에_구글_웹앱_URL을_붙여넣으세요";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby485PTyR6ibkwgEaQnF-GnenFmM57VwPdeJ1vflFEskQzeGicLIuCpEB34nqIYjHHh1A/exec";
         const API_URL = /^https?:\/\//.test(SCRIPT_URL) ? SCRIPT_URL : "";
 
         let apiSeq = 0;
