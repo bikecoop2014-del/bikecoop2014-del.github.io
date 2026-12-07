@@ -115,6 +115,45 @@ body.editing #purchase-panel .product-photo-edit{display:block}
         .school-day.school-day-full { cursor: not-allowed; }
         .school-day.school-day-past { opacity: .5; cursor: not-allowed; }
     </style>
+    <style id="cert-gallery-style">
+        /* 공식 인증서·표창장 갤러리 (#history) */
+        #history, #about { scroll-margin-top: 92px; }
+        #certGallery .cert-tile { display:block; width:100%; padding:0; font:inherit; background:#fff; border:1px solid #dbe6df; border-radius:12px; overflow:hidden; cursor:zoom-in; box-shadow:0 4px 16px rgba(20,80,55,.06); transition:transform .2s, border-color .2s, box-shadow .2s; }
+        #certGallery .cert-tile:hover { transform:translateY(-3px); border-color:#6dd1a4; box-shadow:0 12px 26px rgba(20,100,65,.13); }
+        #certGallery .cert-tile:focus-visible { outline:3px solid #059669; outline-offset:3px; }
+        #certGallery .cert-thumb { position:relative; display:block; background:#f7faf8; aspect-ratio:849/1200; }
+        #certGallery .cert-thumb img { display:block; width:100%; height:100%; object-fit:contain; }
+        #certGallery .cert-hint { position:absolute; right:6px; bottom:6px; width:26px; height:26px; display:grid; place-items:center; border-radius:999px; background:rgba(6,40,30,.6); color:#fff; font-size:11px; line-height:1; }
+        #certGallery .cert-caption { margin-top:8px; font-size:11px; line-height:1.45; font-weight:800; color:#12352b; text-align:center; word-break:keep-all; }
+        #certGallery .cert-caption span { display:block; margin-top:2px; font-size:10px; font-weight:600; color:#6b7c74; }
+        @media (min-width:640px) {
+            #certGallery .cert-hint { right:10px; bottom:10px; width:32px; height:32px; font-size:13px; }
+            #certGallery .cert-caption { margin-top:10px; font-size:13px; }
+            #certGallery .cert-caption span { font-size:11.5px; }
+        }
+        /* 인증서 확대 보기 (라이트박스) */
+        .cert-lightbox { position:fixed; inset:0; z-index:1300; display:none; align-items:center; justify-content:center; padding:16px; }
+        .cert-lightbox.is-open { display:flex; }
+        .cert-lightbox__backdrop { position:absolute; inset:0; background:rgba(6,20,15,.86); }
+        .cert-lightbox__panel { position:relative; z-index:1; display:flex; flex-direction:column; width:min(100%,760px); max-height:calc(100vh - 32px); background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+        .cert-lightbox__bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px 12px 18px; border-bottom:1px solid #e6efea; background:#f8fbf9; }
+        .cert-lightbox__bar h3 { margin:0; font-size:15px; font-weight:800; color:#12352b; line-height:1.35; word-break:keep-all; }
+        .cert-lightbox__actions { display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+        .cert-lightbox__link, .cert-lightbox__close { border:0; border-radius:10px; font-size:12.5px; font-weight:700; padding:8px 12px; cursor:pointer; text-decoration:none; white-space:nowrap; }
+        .cert-lightbox__link { background:#e8f7ef; color:#047857; }
+        .cert-lightbox__link:hover { background:#d5f0e2; }
+        .cert-lightbox__close { background:#0f172a; color:#fff; }
+        .cert-lightbox__close:hover { background:#1e293b; }
+        .cert-lightbox__stage { overflow:auto; background:#f1f5f3; padding:12px; display:flex; justify-content:center; }
+        .cert-lightbox__stage img { display:block; max-width:100%; max-height:calc(100vh - 140px); width:auto; height:auto; margin:auto; border-radius:6px; background:#fff; box-shadow:0 6px 20px rgba(0,0,0,.12); }
+        @media (max-width:520px) {
+            .cert-lightbox { padding:8px; }
+            .cert-lightbox__bar { padding:10px 10px 10px 12px; flex-wrap:wrap; }
+            .cert-lightbox__bar h3 { font-size:13px; }
+            .cert-lightbox__stage { padding:6px; }
+            .cert-lightbox__stage img { max-height:calc(100vh - 150px); }
+        }
+    </style>
 </head>
 
 <body class="bg-slate-50 text-slate-800" data-view="home">
@@ -260,6 +299,34 @@ body.editing #purchase-panel .product-photo-edit{display:block}
                         <div class="font-bold text-slate-900 text-sm mt-0.5">2020년 12월 22일 · 제20-7034호</div>
                         <p class="text-xs text-slate-500 mt-1 leading-relaxed">행정안전부장관 표창 · 자전거 이용 활성화 및 안전한 이용 문화 확산</p>
                     </div>
+                </div>
+            </div>
+
+            <!-- 공식 인증서·표창장 갤러리 (누르면 확대) -->
+            <div id="certGallery" class="mb-12">
+                <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+                    <h3 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-stamp text-emerald-600 mr-2" aria-hidden="true"></i>공식 인증서·표창장</h3>
+                    <span class="text-xs text-slate-500">이미지를 누르면 크게 볼 수 있습니다</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 sm:gap-4">
+                    <figure class="m-0">
+                        <button type="button" class="cert-tile" data-cert-src="images/cert-coop.jpg" data-cert-title="사회적협동조합 설립인가증 · 인가 제4호" data-cert-alt="자전거문화사회적협동조합 사회적협동조합 설립인가증 (인가 제4호, 2014년 6월 12일, 행정안전부장관)" aria-label="사회적협동조합 설립인가증 크게 보기">
+                            <span class="cert-thumb"><img src="images/cert-coop.jpg" alt="자전거문화사회적협동조합 사회적협동조합 설립인가증 (인가 제4호)" width="849" height="1200" loading="lazy" decoding="async"><span class="cert-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span></span>
+                        </button>
+                        <figcaption class="cert-caption">설립인가증<span>인가 제4호 · 2014. 6. 12.</span></figcaption>
+                    </figure>
+                    <figure class="m-0">
+                        <button type="button" class="cert-tile" data-cert-src="images/cert-social.jpg" data-cert-title="사회적기업 인증서 · 제2019-243호" data-cert-alt="자전거문화사회적협동조합 사회적기업 인증서 (제2019-243호, 최초인증 2019년 11월 7일, 고용노동부장관)" aria-label="사회적기업 인증서 크게 보기">
+                            <span class="cert-thumb"><img src="images/cert-social.jpg" alt="자전거문화사회적협동조합 사회적기업 인증서 (제2019-243호)" width="849" height="1200" loading="lazy" decoding="async"><span class="cert-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span></span>
+                        </button>
+                        <figcaption class="cert-caption">사회적기업 인증서<span>제2019-243호 · 2019. 11. 7.</span></figcaption>
+                    </figure>
+                    <figure class="m-0">
+                        <button type="button" class="cert-tile" data-cert-src="images/cert-award.jpg" data-cert-title="행정안전부장관 표창장 · 제20-7034호" data-cert-alt="자전거문화사회적협동조합 행정안전부장관 표창장 (제20-7034호, 2020년 12월 22일)" aria-label="행정안전부장관 표창장 크게 보기">
+                            <span class="cert-thumb"><img src="images/cert-award.jpg" alt="자전거문화사회적협동조합 행정안전부장관 표창장 (제20-7034호)" width="849" height="1200" loading="lazy" decoding="async"><span class="cert-hint" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span></span>
+                        </button>
+                        <figcaption class="cert-caption">장관 표창장<span>제20-7034호 · 2020. 12. 22.</span></figcaption>
+                    </figure>
                 </div>
             </div>
 
@@ -1306,6 +1373,92 @@ body.editing #purchase-panel .product-photo-edit{display:block}
  slotButtons.forEach(b=>b.addEventListener('click',()=>{if(!selected||b.disabled)return;selectedSlot=b.dataset.nowonSlot;info.textContent='선택 날짜: '+selected+' · '+selectedSlot;result.textContent='';form.classList.remove('hidden');updateSlots()}));
  form.addEventListener('submit',e=>{e.preventDefault();if(!bridge||mode!=='ready'||!selected||!selectedSlot||busy)return;const request={date:selected,slot:selectedSlot,organization:document.getElementById('nowon-org').value.trim(),person:document.getElementById('nowon-person').value.trim(),phone:document.getElementById('nowon-phone').value.trim(),people:Number(document.getElementById('nowon-people').value)};busy=true;result.textContent='';refreshSubmit();gs.withSuccessHandler(response=>{busy=false;if(response&&response.ok){form.reset();selectedSlot='';form.classList.add('hidden');result.textContent='예약이 확정되었습니다.';info.textContent='선택 날짜: '+request.date+' · '+request.slot+' 예약 확정';}else{result.textContent=response&&response.code==='ALREADY_BOOKED'?'다른 곳에서 먼저 신청하여 이 반은 이미 확정되었습니다. 다른 반을 선택해 주세요.':'신청을 완료하지 못했습니다. 다시 시도하거나 전화로 문의해 주세요.';selectedSlot='';form.classList.add('hidden')}loadMonth()}).withFailureHandler(()=>{busy=false;result.textContent='서버 응답을 확인하지 못했습니다. 중복 신청을 피하려면 예약 현황을 확인한 후 다시 시도해 주세요.';selectedSlot='';form.classList.add('hidden');loadMonth()}).createReservation(request)});
  document.querySelectorAll('[data-open-view="nowon"]').forEach(el=>el.addEventListener('click',()=>{if(!document.body.classList.contains('editing')){resetSelection();loadMonth()}}));window.addEventListener('focus',()=>{if(document.body.dataset.view==='nowon'&&!busy)loadMonth()});resetSelection();loadMonth();
+})();
+</script>
+
+<!-- 인증서·표창장 확대 보기 (ESC · 배경 클릭으로 닫기) -->
+<div id="certLightbox" class="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="certLightboxTitle" aria-hidden="true">
+    <div class="cert-lightbox__backdrop" data-cert-close aria-hidden="true"></div>
+    <div class="cert-lightbox__panel">
+        <div class="cert-lightbox__bar">
+            <h3 id="certLightboxTitle">공식 인증서</h3>
+            <div class="cert-lightbox__actions">
+                <a id="certLightboxLink" class="cert-lightbox__link" href="images/cert-coop.jpg" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> 원본 크기로 열기</a>
+                <button type="button" class="cert-lightbox__close" data-cert-close aria-label="확대 보기 닫기"><i class="fa-solid fa-xmark" aria-hidden="true"></i> 닫기</button>
+            </div>
+        </div>
+        <div class="cert-lightbox__stage"><img id="certLightboxImg" src="images/cert-coop.jpg" alt=""></div>
+    </div>
+</div>
+<script>
+(function () {
+    var lb = document.getElementById('certLightbox');
+    if (!lb) return;
+    var img = document.getElementById('certLightboxImg');
+    var title = document.getElementById('certLightboxTitle');
+    var link = document.getElementById('certLightboxLink');
+    var lastFocus = null;
+
+    function open(src, label, alt) {
+        lastFocus = document.activeElement;
+        img.src = src;
+        img.alt = alt || label || '공식 인증서';
+        title.textContent = label || '공식 인증서';
+        link.href = src;
+        lb.classList.add('is-open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        var closeBtn = lb.querySelector('.cert-lightbox__close');
+        if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+        if (!lb.classList.contains('is-open')) return;
+        lb.classList.remove('is-open');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    document.querySelectorAll('[data-cert-src]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            open(btn.dataset.certSrc, btn.dataset.certTitle, btn.dataset.certAlt);
+        });
+    });
+    lb.querySelectorAll('[data-cert-close]').forEach(function (el) {
+        el.addEventListener('click', close);
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Esc') close();
+    });
+    lb.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var items = Array.prototype.filter.call(lb.querySelectorAll('a[href], button'), function (el) {
+            return !el.disabled && el.offsetParent !== null;
+        });
+        if (!items.length) return;
+        var first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+})();
+</script>
+
+<script>
+/* #history · #about 딥링크: 조합소개 화면을 열고 해당 위치로 이동 */
+(function () {
+    function openFromHash() {
+        var id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+        if (!id) return;
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (id === 'about' || id === 'history') document.body.dataset.view = 'about';
+        requestAnimationFrame(function () {
+            el.scrollIntoView({ block: 'start' });
+        });
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
 })();
 </script>
 </body>
