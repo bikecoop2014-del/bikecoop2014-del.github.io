@@ -88,17 +88,17 @@ body.editing #purchase-panel .product-photo-edit{display:block}
       #hero > div:first-child { opacity: .25; background-image: radial-gradient(#65ba91 1px, transparent 1px); }
       #hero h1 { color: #163d33; }
       #hero p { color: #496a61; }
-      #hero > div:nth-child(2) > span { color: #08744f; background: rgba(255,255,255,.8); border-color: #a5dfc2; }
-      #hero > div:nth-child(2) > div:first-child { border-color: #7ed8a8; box-shadow: 0 16px 35px rgba(13, 121, 79, .14); }
+      #hero .hero-badge { color: #08744f; background: rgba(255,255,255,.85); border-color: #a5dfc2; }
+      #hero .hero-logo-box { border-color: #7ed8a8; box-shadow: 0 12px 28px rgba(13, 121, 79, .14); }
     </style>
 
 <style id="home-layout-style">
-  #home-menu{padding:80px 20px;background:#fff} .home-menu-inner{max-width:1280px;margin:0 auto}.home-heading{text-align:center;margin-bottom:38px}.home-eyebrow{font-size:12px;font-weight:800;color:#079669;letter-spacing:.15em}.home-heading h2{font-size:30px;line-height:1.3;font-weight:800;color:#173d34;margin:8px 0}.home-heading p{color:#64748b;font-size:15px}.home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.home-card{display:flex;align-items:flex-start;gap:14px;width:100%;min-height:142px;padding:23px;background:#fff;border:1px solid #e2eee8;border-radius:18px;text-align:left;color:#1e293b;box-shadow:0 5px 20px rgba(20,80,55,.04);transition:transform .2s,border-color .2s,box-shadow .2s}.home-card:hover{transform:translateY(-4px);border-color:#6dd1a4;box-shadow:0 12px 28px rgba(20,100,65,.10)}.home-card:focus-visible{outline:3px solid #059669;outline-offset:3px}.menu-icon{flex:none;width:46px;height:46px;background:#e7f9ef;border-radius:13px;color:#059669;display:grid;place-items:center;font-size:19px}.menu-text{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}.menu-text strong{font-size:16px;line-height:1.4;font-weight:800;color:#183b32;word-break:keep-all}.menu-text span{font-size:13px;line-height:1.55;color:#718078;word-break:keep-all}.menu-arrow{color:#27a873;font-size:19px;line-height:1}
-  #detail-back{max-width:1280px;margin:0 auto;padding:12px 20px 0;position:sticky;top:80px;z-index:49;pointer-events:none}#detail-back button{pointer-events:auto;padding:10px 15px;border:1px solid #d5e9dd;background:white;border-radius:12px;color:#047857;font-weight:700;font-size:14px;box-shadow:0 3px 12px rgba(6,64,45,.15)}
+  #home-menu{padding:24px 20px 36px;background:#fff} .home-menu-inner{max-width:1280px;margin:0 auto}.home-heading{text-align:center;margin-bottom:18px}.home-eyebrow{font-size:11px;font-weight:800;color:#079669;letter-spacing:.15em}.home-heading h2{font-size:24px;line-height:1.25;font-weight:800;color:#173d34;margin:4px 0}.home-heading p{color:#64748b;font-size:14px}.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.home-card{display:flex;align-items:center;gap:12px;width:100%;min-height:78px;padding:14px 16px;background:#fff;border:1px solid #e2eee8;border-radius:16px;text-align:left;color:#1e293b;box-shadow:0 4px 16px rgba(20,80,55,.04);transition:transform .2s,border-color .2s,box-shadow .2s}.home-card:hover{transform:translateY(-3px);border-color:#6dd1a4;box-shadow:0 10px 24px rgba(20,100,65,.10)}.home-card:focus-visible{outline:3px solid #059669;outline-offset:3px}.menu-icon{flex:none;width:40px;height:40px;background:#e7f9ef;border-radius:11px;color:#059669;display:grid;place-items:center;font-size:17px}.menu-text{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.menu-text strong{font-size:15px;line-height:1.35;font-weight:800;color:#183b32;word-break:keep-all}.menu-text span{font-size:12.5px;line-height:1.4;color:#718078;word-break:keep-all}.menu-arrow{color:#27a873;font-size:18px;line-height:1}
+  #detail-back{max-width:1280px;margin:0 auto;padding:12px 20px 0;position:sticky;top:64px;z-index:49;pointer-events:none}#detail-back button{pointer-events:auto;padding:10px 15px;border:1px solid #d5e9dd;background:white;border-radius:12px;color:#047857;font-weight:700;font-size:14px;box-shadow:0 3px 12px rgba(6,64,45,.15)}
   #about,#history,#tour-details,#quiz,#reservation,#contact,#nowon-panel,#purchase-panel,#detail-back{display:none!important}
   body[data-view="about"] #about,body[data-view="about"] #history,body[data-view="tour"] #tour-details,body[data-view="quiz"] #quiz,body[data-view="education"] #reservation,body[data-view="contact"] #contact,body[data-view="nowon"] #nowon-panel,body[data-view="purchase"] #purchase-panel,body:not([data-view="home"]) #detail-back{display:block!important}
   body:not([data-view="home"]) #hero,body:not([data-view="home"]) #home-menu,body:not([data-view="home"]) #photo-strip{display:none!important}
-  @media(max-width:1023px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){#home-menu{padding:55px 16px}.home-grid{gap:10px}.home-card{min-height:155px;padding:16px 12px;gap:9px}.menu-icon{width:36px;height:36px;font-size:16px}.menu-text strong{font-size:14px;overflow-wrap:anywhere}.menu-text span{font-size:12px;overflow-wrap:anywhere}.menu-arrow{display:none}.home-heading h2{font-size:25px}}
+  @media(max-width:900px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){#home-menu{padding:20px 14px 28px}.home-grid{gap:9px}.home-card{min-height:84px;padding:12px 10px;gap:8px;align-items:flex-start}.menu-icon{width:34px;height:34px;font-size:15px}.menu-text strong{font-size:13.5px;overflow-wrap:anywhere}.menu-text span{font-size:11.5px;overflow-wrap:anywhere}.menu-arrow{display:none}.home-heading h2{font-size:21px}}
 </style>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <style id="apply-style">
@@ -160,36 +160,38 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 
     <!-- 상단 헤더 -->
     <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <img src="logo.png" alt="자전거문화사회적협동조합 로고" class="h-12 w-12 object-contain rounded-full shadow-sm border border-emerald-100" onerror="this.onerror=null;this.src='images/logo-fallback.svg'">
+                <img src="logo.png" alt="자전거문화사회적협동조합 로고" class="h-10 w-10 object-contain rounded-full shadow-sm border border-emerald-100" onerror="this.onerror=null;this.src='images/logo-fallback.svg'">
                 <div>
                     <span class="text-slate-900 font-extrabold text-sm sm:text-base block">자전거문화사회적협동조합</span>
-                    <span class="text-emerald-700 font-bold text-xs bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 inline-block mt-0.5">자전거면 충분하다!!</span>
+                    <span class="text-emerald-700 font-bold text-xs bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 inline-block">자전거면 충분하다!!</span>
                 </div>
             </div>
 
         </div>
     </header>
 
-    <!-- 첫 화면 (히어로 섹션 - 첫 화면 로고 추가 완료) -->
-    <section id="hero" class="relative bg-gradient-to-r from-emerald-900 to-slate-900 text-white py-24 overflow-hidden">
+    <!-- 첫 화면 (히어로 섹션 - 로고·문구 컴팩트 배치로 메뉴와 한 화면에 표시) -->
+    <section id="hero" class="relative bg-gradient-to-r from-emerald-900 to-slate-900 text-white py-6 md:py-7 overflow-hidden">
         <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
-            <!-- 첫 화면 중앙에 배치된 조합 정식 로고 이미지 -->
-            <div class="mb-6 bg-white p-3 rounded-full shadow-2xl border-4 border-emerald-400 transform hover:scale-105 transition">
-                <img src="logo.png" alt="자전거문화사회적협동조합 로고" class="h-32 w-32 object-contain rounded-full" onerror="this.onerror=null;this.src='images/logo-fallback.svg'">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-7 text-center md:text-left">
+            <!-- 첫 화면 조합 정식 로고 이미지 -->
+            <div class="hero-logo-box bg-white p-2 rounded-full shadow-xl border-4 border-emerald-400 shrink-0 transform hover:scale-105 transition">
+                <img src="logo.png" alt="자전거문화사회적협동조합 로고" class="h-20 w-20 md:h-24 md:w-24 object-contain rounded-full" onerror="this.onerror=null;this.src='images/logo-fallback.svg'">
             </div>
 
-            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-sm px-4 py-1.5 rounded-full inline-block mb-6 font-medium">
-                자전거면 충분하다!! 자전거문화사회적협동조합
-            </span>
-            <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
-                모두를 위한 자전거 교통 문화와<br>지속 가능한 미래를 열어갑니다
-            </h1>
-            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">
-                일상 중심의 자전거 교통 문화 정착 및 안전한 교육 환경을 조성합니다.
-            </p>
+            <div>
+                <span class="hero-badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs md:text-sm px-3.5 py-1 rounded-full inline-block mb-2 font-medium">
+                    자전거면 충분하다!! 자전거문화사회적협동조합
+                </span>
+                <h1 class="text-2xl md:text-4xl font-bold tracking-tight mb-1.5 leading-snug">
+                    모두를 위한 자전거 교통 문화와<br>지속 가능한 미래를 열어갑니다
+                </h1>
+                <p class="text-sm md:text-base text-slate-300">
+                    일상 중심의 자전거 교통 문화 정착 및 안전한 교육 환경을 조성합니다.
+                </p>
+            </div>
         </div>
     </section>
 
@@ -227,7 +229,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
  <input id="photo-file-input" type="file" accept="image/*" hidden>
 </section>
 <style>
-#photo-strip{padding:70px 0 95px;background:linear-gradient(130deg,#f1fbf5,#eef8fc);overflow:hidden}.photo-heading{text-align:center;padding:0 20px;margin-bottom:32px}.photo-heading h2{font-size:30px;line-height:1.3;font-weight:800;color:#173d34;margin:8px 0}.photo-heading p{font-size:14px;color:#64748b;line-height:1.6}.photo-viewport{overflow:hidden}.photo-track{display:flex;width:max-content;animation:photo-right 126s linear infinite}.photo-viewport:hover .photo-track,.photo-viewport:focus-within .photo-track,body.editing .photo-track{animation:none;transform:translateX(0)}body.editing .photo-viewport{overflow-x:auto}.photo-set{display:flex;gap:18px;padding-right:18px}.photo-card{width:300px;position:relative;flex:none;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #12543816}.photo-card img{display:block;width:300px;height:200px;object-fit:cover}.photo-card figcaption{font-size:14px;font-weight:700;color:#294a3e;padding:14px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gallery-edit-btn{display:none;position:absolute;top:10px;right:10px;background:#fff;color:#075e43;border:1px solid #a7e1c3;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;box-shadow:0 2px 8px #0002}body.editing .gallery-edit-btn{display:block}@keyframes photo-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}@media(prefers-reduced-motion:reduce){.photo-track{animation:none;transform:none}.photo-viewport{overflow-x:auto}}@media(max-width:550px){#photo-strip{padding:55px 0 85px}.photo-heading h2{font-size:25px}.photo-card{width:240px}.photo-card img{width:240px;height:170px}}
+#photo-strip{padding:48px 0 80px;background:linear-gradient(130deg,#f1fbf5,#eef8fc);overflow:hidden}.photo-heading{text-align:center;padding:0 20px;margin-bottom:32px}.photo-heading h2{font-size:30px;line-height:1.3;font-weight:800;color:#173d34;margin:8px 0}.photo-heading p{font-size:14px;color:#64748b;line-height:1.6}.photo-viewport{overflow:hidden}.photo-track{display:flex;width:max-content;animation:photo-right 126s linear infinite}.photo-viewport:hover .photo-track,.photo-viewport:focus-within .photo-track,body.editing .photo-track{animation:none;transform:translateX(0)}body.editing .photo-viewport{overflow-x:auto}.photo-set{display:flex;gap:18px;padding-right:18px}.photo-card{width:300px;position:relative;flex:none;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #12543816}.photo-card img{display:block;width:300px;height:200px;object-fit:cover}.photo-card figcaption{font-size:14px;font-weight:700;color:#294a3e;padding:14px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gallery-edit-btn{display:none;position:absolute;top:10px;right:10px;background:#fff;color:#075e43;border:1px solid #a7e1c3;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;box-shadow:0 2px 8px #0002}body.editing .gallery-edit-btn{display:block}@keyframes photo-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}@media(prefers-reduced-motion:reduce){.photo-track{animation:none;transform:none}.photo-viewport{overflow-x:auto}}@media(max-width:550px){#photo-strip{padding:55px 0 85px}.photo-heading h2{font-size:25px}.photo-card{width:240px}.photo-card img{width:240px;height:170px}}
 </style>
 <script>
 (function(){const root=document.getElementById('photo-strip'), track=root.querySelector('.photo-track'), original=root.querySelector('[data-gallery-original]'), duplicate=original.cloneNode(true);duplicate.removeAttribute('data-gallery-original');duplicate.setAttribute('data-gallery-clone','');duplicate.setAttribute('aria-hidden','true');duplicate.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));track.appendChild(duplicate);
