@@ -95,8 +95,8 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 <style id="home-layout-style">
   #home-menu{padding:24px 20px 36px;background:#fff} .home-menu-inner{max-width:1280px;margin:0 auto}.home-heading{text-align:center;margin-bottom:18px}.home-eyebrow{font-size:11px;font-weight:800;color:#079669;letter-spacing:.15em}.home-heading h2{font-size:24px;line-height:1.25;font-weight:800;color:#173d34;margin:4px 0}.home-heading p{color:#64748b;font-size:14px}.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.home-card{display:flex;align-items:center;gap:12px;width:100%;min-height:78px;padding:14px 16px;background:#fff;border:1px solid #e2eee8;border-radius:16px;text-align:left;color:#1e293b;box-shadow:0 4px 16px rgba(20,80,55,.04);transition:transform .2s,border-color .2s,box-shadow .2s}.home-card:hover{transform:translateY(-3px);border-color:#6dd1a4;box-shadow:0 10px 24px rgba(20,100,65,.10)}.home-card:focus-visible{outline:3px solid #059669;outline-offset:3px}.menu-icon{flex:none;width:40px;height:40px;background:#e7f9ef;border-radius:11px;color:#059669;display:grid;place-items:center;font-size:17px}.menu-text{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.menu-text strong{font-size:15px;line-height:1.35;font-weight:800;color:#183b32;word-break:keep-all}.menu-text span{font-size:12.5px;line-height:1.4;color:#718078;word-break:keep-all}.menu-arrow{color:#27a873;font-size:18px;line-height:1}
   #detail-back{max-width:1280px;margin:0 auto;padding:12px 20px 0;position:sticky;top:64px;z-index:49;pointer-events:none}#detail-back button{pointer-events:auto;padding:10px 15px;border:1px solid #d5e9dd;background:white;border-radius:12px;color:#047857;font-weight:700;font-size:14px;box-shadow:0 3px 12px rgba(6,64,45,.15)}
-  #about,#history,#tour-details,#quiz,#reservation,#contact,#nowon-panel,#purchase-panel,#detail-back{display:none!important}
-  body[data-view="about"] #about,body[data-view="about"] #history,body[data-view="tour"] #tour-details,body[data-view="quiz"] #quiz,body[data-view="education"] #reservation,body[data-view="contact"] #contact,body[data-view="nowon"] #nowon-panel,body[data-view="purchase"] #purchase-panel,body:not([data-view="home"]) #detail-back{display:block!important}
+  #about,#history,#tour-details,#quiz,#reservation,#contact,#nowon-panel,#purchase-panel,#bikefriends,#detail-back{display:none!important}
+  body[data-view="about"] #about,body[data-view="about"] #history,body[data-view="tour"] #tour-details,body[data-view="quiz"] #quiz,body[data-view="education"] #reservation,body[data-view="contact"] #contact,body[data-view="nowon"] #nowon-panel,body[data-view="purchase"] #purchase-panel,body[data-view="bikefriends"] #bikefriends,body:not([data-view="home"]) #detail-back{display:block!important}
   body:not([data-view="home"]) #hero,body:not([data-view="home"]) #home-menu,body:not([data-view="home"]) #photo-strip{display:none!important}
   @media(max-width:900px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){#home-menu{padding:20px 14px 28px}.home-grid{gap:9px}.home-card{min-height:84px;padding:12px 10px;gap:8px;align-items:flex-start}.menu-icon{width:34px;height:34px;font-size:15px}.menu-text strong{font-size:13.5px;overflow-wrap:anywhere}.menu-text span{font-size:11.5px;overflow-wrap:anywhere}.menu-arrow{display:none}.home-heading h2{font-size:21px}}
 </style>
@@ -154,6 +154,84 @@ body.editing #purchase-panel .product-photo-edit{display:block}
             .cert-lightbox__stage img { max-height:calc(100vh - 150px); }
         }
     </style>
+<style id="bikefriends-style">
+/* 바이크프렌즈 콘텐츠 (bikefriends.co.kr에서 이관) */
+.bf-entry{display:flex;align-items:center;gap:18px;width:100%;margin-top:12px;padding:14px 20px;border:1px solid #bfe6d3;border-radius:18px;background:linear-gradient(100deg,#eafaf1 0%,#f6fffa 45%,#eaf6ff 100%);text-align:left;color:#163d33;cursor:pointer;box-shadow:0 4px 16px rgba(20,80,55,.06);transition:transform .2s,border-color .2s,box-shadow .2s}
+.bf-entry:hover{transform:translateY(-3px);border-color:#5bcf9d;box-shadow:0 10px 24px rgba(20,100,65,.12)}
+.bf-entry:focus-visible{outline:3px solid #059669;outline-offset:3px}
+.bf-entry-thumbs{display:flex;flex:none;align-items:center}
+.bf-entry-thumb{width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,80,55,.15);overflow:hidden;display:block}
+.bf-entry-thumb + .bf-entry-thumb{margin-left:-12px}
+.bf-entry-thumb img{width:100%;height:100%;object-fit:contain;display:block;padding:2px}
+.bf-entry-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.bf-entry-eyebrow{font-size:11px;font-weight:800;letter-spacing:.08em;color:#079669}
+.bf-entry-title{font-size:18px;font-weight:850;line-height:1.3;color:#143c31}
+.bf-entry-desc{font-size:13px;line-height:1.5;color:#5b7168;word-break:keep-all}
+.bf-entry-arrow{flex:none;font-size:20px;font-weight:700;color:#1aa271;margin-left:6px}
+#bikefriends{padding:36px 20px 90px;background:linear-gradient(180deg,#f2fbf6 0%,#ffffff 340px)}
+.bf-wrap{max-width:1080px;margin:0 auto}
+.bf-hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;background:#fff;border:1px solid #d7ece1;border-radius:26px;padding:34px 36px;box-shadow:0 10px 34px rgba(16,80,55,.08);overflow:hidden;position:relative}
+.bf-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 92% 8%,#d9f5e6 0,transparent 42%),radial-gradient(circle at 0% 100%,#e3f2ff 0,transparent 38%);pointer-events:none}
+.bf-hero > *{position:relative}
+.bf-eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.16em;color:#079669;text-transform:uppercase}
+.bf-hero h2{font-size:36px;line-height:1.2;font-weight:900;color:#123a30;margin:6px 0 14px;letter-spacing:-.02em}
+.bf-vision-label{display:inline-block;margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.12em;color:#047857;background:#e6f8ee;border:1px solid #bce6d0;border-radius:999px;padding:4px 10px}
+.bf-vision-quote{font-size:21px;line-height:1.5;font-weight:800;color:#15473a;margin:0 0 12px;word-break:keep-all}
+.bf-vision-desc{font-size:14.5px;line-height:1.8;color:#466257;margin:0;word-break:keep-all}
+.bf-hero-art{margin:0;border-radius:20px;overflow:hidden;background:#fff7ec;border:1px solid #f2e3cf;box-shadow:0 8px 22px rgba(120,80,20,.12)}
+.bf-hero-art img{display:block;width:100%;height:auto}
+.bf-block{margin-top:56px}
+.bf-block-head{text-align:center;margin-bottom:26px}
+.bf-block-head h3{font-size:28px;font-weight:850;color:#143b31;margin:6px 0 6px;letter-spacing:-.01em}
+.bf-block-head p{font-size:14px;color:#64748b;margin:0}
+.bf-chars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bf-char{--bf-accent:#059669;--bf-soft:#e8f8ef;display:flex;gap:16px;background:#fff;border:1px solid #e0ece6;border-radius:22px;padding:18px 20px 20px;box-shadow:0 6px 22px rgba(20,80,55,.06);min-width:0}
+.bf-char--bada{--bf-accent:#059669;--bf-soft:#e6f8ee}
+.bf-char--dongsoo{--bf-accent:#c2740b;--bf-soft:#fdf3e2}
+.bf-char--asha{--bf-accent:#2563eb;--bf-soft:#e9f1ff}
+.bf-char--hoya{--bf-accent:#7c3aed;--bf-soft:#f1ebff}
+.bf-char-figure{flex:none;width:132px;display:flex;align-items:flex-end;justify-content:center;background:var(--bf-soft);border-radius:18px;padding:10px 6px 4px;align-self:stretch}
+.bf-char-figure img{display:block;width:100%;max-width:130px;height:auto;max-height:210px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.10))}
+.bf-char-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.bf-char-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.bf-char-head h4{font-size:23px;font-weight:900;color:#143b31;margin:0;letter-spacing:-.01em}
+.bf-chip{font-size:11.5px;font-weight:800;color:#fff;background:var(--bf-accent);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.bf-meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 10px}
+.bf-meta div{display:flex;align-items:center;gap:6px;font-size:12px;background:#f5f8f6;border:1px solid #e3ebe6;border-radius:8px;padding:3px 8px}
+.bf-meta dt{color:#6b7d74;font-weight:600;margin:0}
+.bf-meta dd{color:#173d33;font-weight:800;margin:0}
+.bf-char-desc{font-size:13.5px;line-height:1.7;color:#40594f;margin:0 0 12px;word-break:keep-all}
+.bf-stats{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.bf-stat{display:grid;grid-template-columns:46px 1fr 42px;align-items:center;gap:8px;font-size:12px}
+.bf-stat-name{font-weight:700;color:#4a6158}
+.bf-stat-bar{height:9px;border-radius:999px;background:#edf2ef;overflow:hidden}
+.bf-stat-fill{display:block;height:100%;border-radius:999px;background:var(--bf-accent);opacity:.88}
+.bf-stat-val{text-align:right;font-weight:800;color:#173d33;font-variant-numeric:tabular-nums}
+.bf-missions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bf-mission{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #e0ece6;border-radius:20px;padding:20px;box-shadow:0 5px 18px rgba(20,80,55,.05)}
+.bf-mission-icon{flex:none;width:58px;height:58px;border-radius:16px;background:#fff6ec;border:1px solid #f0e0cc;display:grid;place-items:center;overflow:hidden}
+.bf-mission-icon img{width:42px;height:auto;display:block}
+.bf-mission h4{font-size:17px;font-weight:850;color:#143b31;margin:2px 0 6px}
+.bf-mission p{font-size:13.5px;line-height:1.72;color:#4a6158;margin:0;word-break:keep-all}
+.bf-social{margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:linear-gradient(100deg,#0f8a62,#157a70);color:#fff;border-radius:20px;padding:22px 20px;box-shadow:0 10px 26px rgba(12,100,70,.2)}
+.bf-social span{font-size:11px;font-weight:800;letter-spacing:.16em;color:#c9f5df}
+.bf-social strong{font-size:21px;font-weight:850;line-height:1.4;word-break:keep-all}
+.bf-cta{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:34px}
+.bf-cta-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border:1px solid #dfece5;border-radius:22px;padding:24px;box-shadow:0 6px 22px rgba(20,80,55,.07)}
+.bf-cta-card--quiz{flex-direction:row;align-items:center;gap:18px}
+.bf-cta-banner{flex:none;width:120px;height:auto;display:block;border-radius:14px}
+.bf-cta-text{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.bf-cta-card h3{font-size:19px;font-weight:850;color:#143b31;margin:0}
+.bf-cta-card p{font-size:13.5px;line-height:1.65;color:#52685e;margin:0;word-break:keep-all}
+.bf-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s;margin-top:6px}
+.bf-btn:hover{transform:translateY(-2px);filter:brightness(.97)}
+.bf-btn:focus-visible{outline:3px solid #059669;outline-offset:3px}
+.bf-btn--primary{background:#059669;color:#fff}
+.bf-btn--youtube{background:#e62117;color:#fff}
+@media(max-width:820px){.bf-hero{grid-template-columns:1fr;padding:26px 22px}.bf-hero h2{font-size:30px}.bf-vision-quote{font-size:18px}.bf-chars{grid-template-columns:1fr}.bf-missions{grid-template-columns:1fr}.bf-cta{grid-template-columns:1fr}}
+@media(max-width:640px){.bf-entry{gap:12px;padding:12px 14px}.bf-entry-thumb{width:42px;height:42px}.bf-entry-title{font-size:16px}.bf-entry-arrow{display:none}}
+@media(max-width:520px){#bikefriends{padding:24px 14px 70px}.bf-char{gap:12px;padding:14px}.bf-char-figure{width:104px}.bf-char-head h4{font-size:20px}.bf-cta-card--quiz{flex-direction:column;align-items:flex-start}.bf-cta-banner{width:150px}}
+</style>
 </head>
 
 <body class="bg-slate-50 text-slate-800" data-view="home">
@@ -209,6 +287,11 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 <button type="button" class="home-card" data-open-view="quiz"><span class="menu-icon"><i class="fa-solid fa-bicycle" aria-hidden="true"></i></span><span class="menu-text"><strong>자전거안전지식능력시험</strong><span>문제를 풀고 안전 지식 확인</span></span><span class="menu-arrow" aria-hidden="true">→</span></button>
 <button type="button" class="home-card" data-open-view="contact"><span class="menu-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span class="menu-text"><strong>문의하기</strong><span>바이쿱 연락처와 오시는 길</span></span><span class="menu-arrow" aria-hidden="true">→</span></button></div>
       </div>
+        <button type="button" class="bf-entry" data-open-view="bikefriends" aria-label="바이크프렌즈 콘텐츠 보기">
+          <span class="bf-entry-thumbs" aria-hidden="true"><span class="bf-entry-thumb"><img src="images/bikefriends/bada_full.png" alt="" loading="lazy"></span><span class="bf-entry-thumb"><img src="images/bikefriends/dongsoo_full.png" alt="" loading="lazy"></span><span class="bf-entry-thumb"><img src="images/bikefriends/asha_full.png" alt="" loading="lazy"></span><span class="bf-entry-thumb"><img src="images/bikefriends/hoya_full.png" alt="" loading="lazy"></span></span>
+          <span class="bf-entry-text"><span class="bf-entry-eyebrow">BIKEFRIENDS · 만화와 캐릭터로 배우는 자전거 안전</span><strong class="bf-entry-title">바이크프렌즈를 만나보세요</strong><span class="bf-entry-desc">아이들이 안전하고 즐겁게 자전거를 탈 수 있는 세상 — 비전·미션, 캐릭터 4인방, 유튜브 콘텐츠를 소개합니다.</span></span>
+          <span class="bf-entry-arrow" aria-hidden="true">→</span>
+        </button>
     </main>
 
 <section id="photo-strip" aria-label="바이쿱 활동 사진">
@@ -239,6 +322,132 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 </script>
 
     <div id="detail-back"><button type="button" data-open-view="home">← 첫 화면으로</button></div>
+
+    <!-- 바이크프렌즈 콘텐츠 섹션 (bikefriends.co.kr 이관) -->
+    <section id="bikefriends" aria-label="바이크프렌즈">
+      <div class="bf-wrap">
+        <header class="bf-hero">
+          <div>
+            <span class="bf-eyebrow">BIKEFRIENDS</span>
+            <h2>바이크프렌즈</h2>
+            <p class="bf-vision-label">VISION</p>
+            <p class="bf-vision-quote">“만화에 메세지를 담아 아이들이 안전하고 즐겁게 자전거를 탈 수 있는 세상을 만들자”</p>
+            <p class="bf-vision-desc">바이크프렌즈는 아이들이 자전거를 타는 즐거움과 함께 안전의 중요성을 인식할 수 있는 문화를 조성하고자 합니다. 이를 위해, 만화와 캐릭터를 활용한 창의적인 교육 콘텐츠를 제공함으로써, 아이들이 안전하고 행복하게 자전거를 탈 수 있는 세상을 만듭니다.</p>
+          </div>
+          <figure class="bf-hero-art"><img src="images/bikefriends/hero_bg.jpg" alt="바이크프렌즈 친구들이 펼친 책 위로 모여 있는 일러스트" width="659" height="430" loading="lazy"></figure>
+        </header>
+
+        <section class="bf-block" aria-labelledby="bf-char-title">
+          <div class="bf-block-head">
+            <span class="bf-eyebrow">CHARACTERS</span>
+            <h3 id="bf-char-title">바이크프렌즈 4인방</h3>
+            <p>자전거를 사랑하는 네 친구를 소개합니다.</p>
+          </div>
+          <div class="bf-chars">
+            <article class="bf-char bf-char--bada">
+              <div class="bf-char-figure"><img src="images/bikefriends/bada_full.png" alt="바다 전신 캐릭터" width="345" height="500" loading="lazy"></div>
+              <div class="bf-char-body">
+                <div class="bf-char-head"><h4>바다</h4><span class="bf-chip">리더십</span></div>
+                <dl class="bf-meta"><div><dt>자전거 종류</dt><dd>로드바이크</dd></div><div><dt>강점</dt><dd>리더십</dd></div></dl>
+                <p class="bf-char-desc">체력 좋고 길도 잘 찾는다. 그러다 보니 늘 제일 앞에 서서 친구들을 이끈다. 바이크 프렌즈의 리더다. 스피드를 즐기며 로드바이크를 탄다.</p>
+                <div class="bf-stats" aria-label="바다 능력치">
+                  <div class="bf-stat"><span class="bf-stat-name">힘</span><span class="bf-stat-bar" role="img" aria-label="힘 50%"><span class="bf-stat-fill" style="width:50%"></span></span><span class="bf-stat-val">50%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">스피드</span><span class="bf-stat-bar" role="img" aria-label="스피드 100%"><span class="bf-stat-fill" style="width:100%"></span></span><span class="bf-stat-val">100%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">체력</span><span class="bf-stat-bar" role="img" aria-label="체력 80%"><span class="bf-stat-fill" style="width:80%"></span></span><span class="bf-stat-val">80%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">지성</span><span class="bf-stat-bar" role="img" aria-label="지성 50%"><span class="bf-stat-fill" style="width:50%"></span></span><span class="bf-stat-val">50%</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="bf-char bf-char--dongsoo">
+              <div class="bf-char-figure"><img src="images/bikefriends/dongsoo_full.png" alt="동수 전신 캐릭터" width="345" height="500" loading="lazy"></div>
+              <div class="bf-char-body">
+                <div class="bf-char-head"><h4>동수</h4><span class="bf-chip">친화력</span></div>
+                <dl class="bf-meta"><div><dt>자전거 종류</dt><dd>MTB(산악자전거)</dd></div><div><dt>강점</dt><dd>친화력</dd></div></dl>
+                <p class="bf-char-desc">듬직한 외모만큼이나 힘이 세서 한 손으로 자전거를 번쩍 들어버린다. 자연을 무척 좋아하고 산에서 MTB 타는 것을 즐긴다.</p>
+                <div class="bf-stats" aria-label="동수 능력치">
+                  <div class="bf-stat"><span class="bf-stat-name">힘</span><span class="bf-stat-bar" role="img" aria-label="힘 100%"><span class="bf-stat-fill" style="width:100%"></span></span><span class="bf-stat-val">100%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">스피드</span><span class="bf-stat-bar" role="img" aria-label="스피드 60%"><span class="bf-stat-fill" style="width:60%"></span></span><span class="bf-stat-val">60%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">체력</span><span class="bf-stat-bar" role="img" aria-label="체력 60%"><span class="bf-stat-fill" style="width:60%"></span></span><span class="bf-stat-val">60%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">지성</span><span class="bf-stat-bar" role="img" aria-label="지성 60%"><span class="bf-stat-fill" style="width:60%"></span></span><span class="bf-stat-val">60%</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="bf-char bf-char--asha">
+              <div class="bf-char-figure"><img src="images/bikefriends/asha_full.png" alt="아샤 전신 캐릭터" width="345" height="500" loading="lazy"></div>
+              <div class="bf-char-body">
+                <div class="bf-char-head"><h4>아샤</h4><span class="bf-chip">도전정신</span></div>
+                <dl class="bf-meta"><div><dt>자전거 종류</dt><dd>BMX(묘기용자전거)</dd></div><div><dt>강점</dt><dd>도전정신</dd></div></dl>
+                <p class="bf-char-desc">스릴을 즐기며 모험심이 강하다. 특히 운동신경과 신체능력이 매우 뛰어나다. BMX를 타며 아주 어려운 기술과 묘기를 해낼 수 있다.</p>
+                <div class="bf-stats" aria-label="아샤 능력치">
+                  <div class="bf-stat"><span class="bf-stat-name">힘</span><span class="bf-stat-bar" role="img" aria-label="힘 60%"><span class="bf-stat-fill" style="width:60%"></span></span><span class="bf-stat-val">60%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">스피드</span><span class="bf-stat-bar" role="img" aria-label="스피드 80%"><span class="bf-stat-fill" style="width:80%"></span></span><span class="bf-stat-val">80%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">체력</span><span class="bf-stat-bar" role="img" aria-label="체력 70%"><span class="bf-stat-fill" style="width:70%"></span></span><span class="bf-stat-val">70%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">지성</span><span class="bf-stat-bar" role="img" aria-label="지성 60%"><span class="bf-stat-fill" style="width:60%"></span></span><span class="bf-stat-val">60%</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="bf-char bf-char--hoya">
+              <div class="bf-char-figure"><img src="images/bikefriends/hoya_full.png" alt="호야 전신 캐릭터" width="345" height="500" loading="lazy"></div>
+              <div class="bf-char-body">
+                <div class="bf-char-head"><h4>호야</h4><span class="bf-chip">정비기술</span></div>
+                <dl class="bf-meta"><div><dt>자전거 종류</dt><dd>미니벨로</dd></div><div><dt>강점</dt><dd>정비기술</dd></div></dl>
+                <p class="bf-char-desc">자전거에 대해 모르는 게 없고 정비와 조립, 발명까지 뭐든 척척해내는 능력자지만 친구들에 비해 체력이 부족한 편이다. 그래서 접이식 미니벨로를 탄다.</p>
+                <div class="bf-stats" aria-label="호야 능력치">
+                  <div class="bf-stat"><span class="bf-stat-name">힘</span><span class="bf-stat-bar" role="img" aria-label="힘 30%"><span class="bf-stat-fill" style="width:30%"></span></span><span class="bf-stat-val">30%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">스피드</span><span class="bf-stat-bar" role="img" aria-label="스피드 50%"><span class="bf-stat-fill" style="width:50%"></span></span><span class="bf-stat-val">50%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">체력</span><span class="bf-stat-bar" role="img" aria-label="체력 50%"><span class="bf-stat-fill" style="width:50%"></span></span><span class="bf-stat-val">50%</span></div>
+                  <div class="bf-stat"><span class="bf-stat-name">지성</span><span class="bf-stat-bar" role="img" aria-label="지성 100%"><span class="bf-stat-fill" style="width:100%"></span></span><span class="bf-stat-val">100%</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="bf-block" aria-labelledby="bf-mission-title">
+          <div class="bf-block-head">
+            <span class="bf-eyebrow">MISSION</span>
+            <h3 id="bf-mission-title">바이크프렌즈의 미션</h3>
+          </div>
+          <div class="bf-missions">
+            <article class="bf-mission">
+              <span class="bf-mission-icon"><img src="images/bikefriends/icon1.jpg" alt="" width="82" height="79" loading="lazy"></span>
+              <div><h4>교육의 질 향상</h4><p>우리는 자전거 교육의 현장적 문제를 인식하고 정규 교육 과정 개발과 전문 강사 양성을 통해 아이들이 고품질의 교육을 받을 수 있도록 노력합니다. 만화와 캐릭터를 활용한 교육 자료는 교육의 질을 높이는 핵심 요소입니다.</p></div>
+            </article>
+            <article class="bf-mission">
+              <span class="bf-mission-icon"><img src="images/bikefriends/icon2.jpg" alt="" width="82" height="84" loading="lazy"></span>
+              <div><h4>자전거에 대한 관심도 상승</h4><p>한정된 교육 시간, 일회성 교육의 한계를 극복하기 위해 아이들이 좋아하는 만화와 캐릭터를 활용하여 자전거와 교통안전에 대한 지식을 재미있게 전달합니다. 이는 아이들이 지속적, 장기적으로 학습할 수 있도록 합니다.</p></div>
+            </article>
+            <article class="bf-mission">
+              <span class="bf-mission-icon"><img src="images/bikefriends/icon3.jpg" alt="" width="82" height="75" loading="lazy"></span>
+              <div><h4>꾸준한 콘텐츠 연구</h4><p>바이크프렌즈는 아이들이 자신을 투영하고 공감할 수 있는 캐릭터를 꾸준히 연구합니다. 만화와 캐릭터는 아이들에게 감동과 교훈을 주는 중요한 수단이 됩니다.</p></div>
+            </article>
+            <article class="bf-mission">
+              <span class="bf-mission-icon"><img src="images/bikefriends/icon4.jpg" alt="" width="81" height="79" loading="lazy"></span>
+              <div><h4>사회적 가치 인식</h4><p>친구들과 함께 단점과 결함을 극복해 가는 과정을 보며 공동체의 중요성을 깨닫고, 자신의 한계를 뛰어넘을 수 있다는 자신감과 자기 효능감을 얻습니다. 이러한 스토리텔링은 아이들에게 긍정적인 영향을 미치며, 사회적 상호작용의 가치를 깨닫게 합니다.</p></div>
+            </article>
+          </div>
+          <div class="bf-social"><span>SOCIAL MISSION</span><strong>어린이 교통사고 감소, 자전거 안전 교육의 질 향상</strong></div>
+        </section>
+
+        <section class="bf-cta" aria-label="바이크프렌즈 더 보기">
+          <div class="bf-cta-card bf-cta-card--quiz">
+            <img class="bf-cta-banner" src="images/bikefriends/quiz_banner.png" alt="바이크프렌즈 퀴즈 일러스트" width="508" height="410" loading="lazy">
+            <div class="bf-cta-text">
+              <span class="bf-eyebrow">QUIZ</span>
+              <h3>자전거 안전지식 능력고사</h3>
+              <p>바이크프렌즈와 함께 자전거 안전 지식을 확인해 보세요. 시험에 합격하면 수료증도 발급할 수 있습니다.</p>
+              <button type="button" class="bf-btn bf-btn--primary" data-open-view="quiz">자전거 안전지식 능력고사 풀러가기 →</button>
+            </div>
+          </div>
+          <div class="bf-cta-card">
+            <span class="bf-eyebrow" style="color:#d21f16">YOUTUBE</span>
+            <h3>바이크프렌즈 유튜브</h3>
+            <p>만화로 만나는 자전거 안전 이야기, 바이크프렌즈의 영상을 유튜브 채널에서 보실 수 있습니다.</p>
+            <a class="bf-btn bf-btn--youtube" href="https://www.youtube.com/@bikefriends_gogo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> 유튜브 보러가기 →</a>
+          </div>
+        </section>
+      </div>
+    </section>
 
     <!-- 조합 소개 섹션 -->
     <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1365,7 +1574,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 </script>
 
 <script>
-(function(){const allowed=['home','about','education','nowon','tour','purchase','quiz','contact'];document.querySelectorAll('[data-open-view]').forEach(el=>el.addEventListener('click',()=>{if(document.body.classList.contains('editing'))return;const view=el.dataset.openView;if(!allowed.includes(view))return;document.body.dataset.view=view;window.scrollTo({top:0,behavior:'auto'});}));})();
+(function(){const allowed=['home','about','education','nowon','tour','purchase','quiz','contact','bikefriends'];document.querySelectorAll('[data-open-view]').forEach(el=>el.addEventListener('click',()=>{if(document.body.classList.contains('editing'))return;const view=el.dataset.openView;if(!allowed.includes(view))return;document.body.dataset.view=view;window.scrollTo({top:0,behavior:'auto'});}));})();
 </script>
 
 
@@ -1472,6 +1681,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
         if (!el) return;
         if (id === 'about' || id === 'history') document.body.dataset.view = 'about';
         if (id === 'quiz') document.body.dataset.view = 'quiz';
+        if (id === 'bikefriends') document.body.dataset.view = 'bikefriends';
         requestAnimationFrame(function () {
             el.scrollIntoView({ block: 'start' });
         });
