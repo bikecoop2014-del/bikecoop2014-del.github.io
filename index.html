@@ -216,10 +216,10 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 .bf-social{margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:linear-gradient(100deg,#0f8a62,#157a70);color:#fff;border-radius:20px;padding:22px 20px;box-shadow:0 10px 26px rgba(12,100,70,.2)}
 .bf-social span{font-size:11px;font-weight:800;letter-spacing:.16em;color:#c9f5df}
 .bf-social strong{font-size:21px;font-weight:850;line-height:1.4;word-break:keep-all}
-.bf-cta{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:34px}
+.bf-cta{display:grid;grid-template-columns:1fr;gap:18px;margin-top:34px}
 .bf-cta-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border:1px solid #dfece5;border-radius:22px;padding:24px;box-shadow:0 6px 22px rgba(20,80,55,.07)}
-.bf-cta-card--quiz{flex-direction:row;align-items:center;gap:18px}
-.bf-cta-banner{flex:none;width:120px;height:auto;display:block;border-radius:14px}
+.bf-cta-card--youtube{flex-direction:row;align-items:center;justify-content:space-between;gap:24px}
+.bf-cta-card--youtube .bf-btn{flex:none;margin-top:0}
 .bf-cta-text{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
 .bf-cta-card h3{font-size:19px;font-weight:850;color:#143b31;margin:0}
 .bf-cta-card p{font-size:13.5px;line-height:1.65;color:#52685e;margin:0;word-break:keep-all}
@@ -230,7 +230,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 .bf-btn--youtube{background:#e62117;color:#fff}
 @media(max-width:820px){.bf-hero{grid-template-columns:1fr;padding:26px 22px}.bf-hero h2{font-size:30px}.bf-vision-quote{font-size:18px}.bf-chars{grid-template-columns:1fr}.bf-missions{grid-template-columns:1fr}.bf-cta{grid-template-columns:1fr}}
 @media(max-width:640px){.bf-entry{gap:12px;padding:12px 14px}.bf-entry-thumb{width:42px;height:42px}.bf-entry-title{font-size:16px}.bf-entry-arrow{display:none}}
-@media(max-width:520px){#bikefriends{padding:24px 14px 70px}.bf-char{gap:12px;padding:14px}.bf-char-figure{width:104px}.bf-char-head h4{font-size:20px}.bf-cta-card--quiz{flex-direction:column;align-items:flex-start}.bf-cta-banner{width:150px}}
+@media(max-width:520px){#bikefriends{padding:24px 14px 70px}.bf-char{gap:12px;padding:14px}.bf-char-figure{width:104px}.bf-char-head h4{font-size:20px}.bf-cta-card--youtube{flex-direction:column;align-items:flex-start}.bf-cta-card--youtube .bf-btn{margin-top:6px}}
 </style>
 </head>
 
@@ -430,19 +430,12 @@ body.editing #purchase-panel .product-photo-edit{display:block}
         </section>
 
         <section class="bf-cta" aria-label="바이크프렌즈 더 보기">
-          <div class="bf-cta-card bf-cta-card--quiz">
-            <img class="bf-cta-banner" src="images/bikefriends/quiz_banner.png" alt="바이크프렌즈 퀴즈 일러스트" width="508" height="410" loading="lazy">
+          <div class="bf-cta-card bf-cta-card--youtube">
             <div class="bf-cta-text">
-              <span class="bf-eyebrow">QUIZ</span>
-              <h3>자전거 안전지식 능력고사</h3>
-              <p>바이크프렌즈와 함께 자전거 안전 지식을 확인해 보세요. 시험에 합격하면 수료증도 발급할 수 있습니다.</p>
-              <button type="button" class="bf-btn bf-btn--primary" data-open-view="quiz">자전거 안전지식 능력고사 풀러가기 →</button>
+              <span class="bf-eyebrow" style="color:#d21f16">YOUTUBE</span>
+              <h3>바이크프렌즈 유튜브</h3>
+              <p>만화로 만나는 자전거 안전 이야기, 바이크프렌즈의 영상을 유튜브 채널에서 보실 수 있습니다.</p>
             </div>
-          </div>
-          <div class="bf-cta-card">
-            <span class="bf-eyebrow" style="color:#d21f16">YOUTUBE</span>
-            <h3>바이크프렌즈 유튜브</h3>
-            <p>만화로 만나는 자전거 안전 이야기, 바이크프렌즈의 영상을 유튜브 채널에서 보실 수 있습니다.</p>
             <a class="bf-btn bf-btn--youtube" href="https://www.youtube.com/@bikefriends_gogo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> 유튜브 보러가기 →</a>
           </div>
         </section>
