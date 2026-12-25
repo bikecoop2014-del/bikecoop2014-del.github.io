@@ -59,7 +59,7 @@
 
 ### 알림 메일
 
-- `Code.gs` 위쪽 `NOTIFY_EMAIL` 로 접수·취소 알림 메일을 보냅니다. 기본값은 `bikecoop@naver.com` 이며, 쉼표로 여러 주소를 넣을 수 있습니다(예: `'bikecoop@naver.com,bikecoop2014@gmail.com'`).
+- `Code.gs` 위쪽 `NOTIFY_EMAIL` 로 접수·취소 알림 메일을 보냅니다. 기본값은 `bikecoop2014@gmail.com`(지메일 단독 수신)이며, 쉼표로 여러 주소를 넣을 수 있습니다(예: `'bikecoop2014@gmail.com,bikecoop@naver.com'`).
 - 새 예약이 접수(`OK`)될 때와 취소(`CANCELLED`)될 때만 보냅니다. 중복 접수(`DUPLICATE`)·실패 응답에는 보내지 않습니다.
   - 제목 예: `[바이쿱 홈페이지] 노원구 예약 접수 · 2027-01-05 오전반 · OO어린이집`
   - 제목 예: `[바이쿱 홈페이지] 학교 교육 신청 · 2027-01-06 · OO초등학교`

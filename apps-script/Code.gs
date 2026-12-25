@@ -34,8 +34,8 @@ const SHEET_SCHOOL = '학교교육신청';
 const NOWON_SLOTS = ['오전반', '오후 1반', '오후 2반'];
 const SCHOOL_CAPACITY_PER_DAY = 2;   // 학교 교육: 하루 최대 2팀
 
-// 예약 접수·취소 알림을 받을 관리자 메일 (쉼표로 여러 주소 가능: 'bikecoop@naver.com,bikecoop2014@gmail.com')
-const NOTIFY_EMAIL = 'bikecoop@naver.com';
+// 예약 접수·취소 알림을 받을 관리자 메일 — 지메일 단독 수신 (쉼표로 여러 주소 가능: 'bikecoop2014@gmail.com,bikecoop@naver.com')
+const NOTIFY_EMAIL = 'bikecoop2014@gmail.com';
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit';
 const CANCEL_CLOSED_MSG = '당일 및 지난 일정은 전화로 문의해 주세요.';
 
