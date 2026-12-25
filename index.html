@@ -941,6 +941,32 @@ body.editing #purchase-panel .product-photo-edit{display:block}
               <button type="submit" id="nowon-submit" disabled class="w-full bg-slate-300 text-slate-700 font-semibold py-3 rounded-xl text-sm cursor-not-allowed">신청 접수 준비 중</button></form>
             <p id="nowon-result" class="text-sm leading-relaxed" role="status" aria-live="polite"></p>
             <div class="mt-6 pt-5 border-t border-slate-100 text-sm text-slate-600"><p>하루 3개 반으로 운영하는 신청 화면입니다.</p><a href="tel:0312717771" class="inline-block mt-3 font-semibold text-emerald-700 underline">전화 문의 031-271-7771</a></div>
+            <div class="bk-lookup" id="nowon-lookup">
+              <button type="button" class="bk-lookup-toggle" id="nowon-lookup-toggle" aria-expanded="false" aria-controls="nowon-lookup-body">
+                <span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 예약 확인 · 취소하기</span>
+                <i class="fa-solid fa-chevron-down bk-lookup-chev" aria-hidden="true"></i>
+              </button>
+              <div class="bk-lookup-body" id="nowon-lookup-body" hidden>
+                <div class="bk-lookup-desc">신청하신 교육 날짜와 기관명, 담당자 연락처로 예약을 확인하고 취소할 수 있습니다. 교육 전날까지만 온라인 취소가 가능하며, 당일·지난 일정은 전화(031-271-7771)로 문의해 주세요.</div>
+                <form class="bk-lookup-form" id="nowon-lookup-form" novalidate>
+                  <div>
+                    <label for="nowon-lookup-date" class="bk-lookup-label">교육 날짜</label>
+                    <input type="date" id="nowon-lookup-date" class="bk-lookup-input" required>
+                  </div>
+                  <div>
+                    <label for="nowon-lookup-name" class="bk-lookup-label">기관·학교명</label>
+                    <input type="text" id="nowon-lookup-name" class="bk-lookup-input" maxlength="80" placeholder="예: OO어린이집" required>
+                  </div>
+                  <div>
+                    <label for="nowon-lookup-phone" class="bk-lookup-label">담당자 연락처</label>
+                    <input type="tel" id="nowon-lookup-phone" class="bk-lookup-input" maxlength="20" placeholder="010-0000-0000" required>
+                  </div>
+                  <button type="submit" id="nowon-lookup-submit" class="bk-lookup-submit">예약 조회</button>
+                </form>
+                <div class="bk-lookup-status" id="nowon-lookup-status" role="status" aria-live="polite"></div>
+                <div class="bk-lookup-results" id="nowon-lookup-results"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1129,6 +1155,32 @@ body.editing #purchase-panel .product-photo-edit{display:block}
                     <div class="mt-8 pt-6 border-t border-slate-100 text-xs text-slate-500 space-y-2">
                         <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i><span>하루 최대 2팀까지 신청 가능합니다.</span></div>
                         <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i><span id="schoolConnectNotice">현재 신청 접수 및 예약 현황은 연결되지 않았습니다. 전화로 문의해 주세요.</span></div>
+                    </div>
+                    <div class="bk-lookup" id="school-lookup">
+                        <button type="button" class="bk-lookup-toggle" id="school-lookup-toggle" aria-expanded="false" aria-controls="school-lookup-body">
+                            <span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 예약 확인 · 취소하기</span>
+                            <i class="fa-solid fa-chevron-down bk-lookup-chev" aria-hidden="true"></i>
+                        </button>
+                        <div class="bk-lookup-body" id="school-lookup-body" hidden>
+                            <div class="bk-lookup-desc">신청하신 교육 날짜와 학교명, 담당 선생님 연락처로 예약을 확인하고 취소할 수 있습니다. 교육 전날까지만 온라인 취소가 가능하며, 당일·지난 일정은 전화(031-271-7771)로 문의해 주세요.</div>
+                            <form class="bk-lookup-form" id="school-lookup-form" novalidate>
+                                <div>
+                                    <label for="school-lookup-date" class="bk-lookup-label">교육 날짜</label>
+                                    <input type="date" id="school-lookup-date" class="bk-lookup-input" required>
+                                </div>
+                                <div>
+                                    <label for="school-lookup-name" class="bk-lookup-label">학교명</label>
+                                    <input type="text" id="school-lookup-name" class="bk-lookup-input" maxlength="80" placeholder="예: OO초등학교" required>
+                                </div>
+                                <div>
+                                    <label for="school-lookup-phone" class="bk-lookup-label">담당 선생님 연락처</label>
+                                    <input type="tel" id="school-lookup-phone" class="bk-lookup-input" maxlength="20" placeholder="010-0000-0000" required>
+                                </div>
+                                <button type="submit" id="school-lookup-submit" class="bk-lookup-submit">예약 조회</button>
+                            </form>
+                            <div class="bk-lookup-status" id="school-lookup-status" role="status" aria-live="polite"></div>
+                            <div class="bk-lookup-results" id="school-lookup-results"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1693,6 +1745,42 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 
 <style>
 .nowon-day{min-height:78px;padding:7px;border:1px solid #e2e8f0;border-radius:12px;text-align:left;background:#fff;color:#334155;font-size:13px;font-weight:700;transition:border-color .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.nowon-day:hover:not(:disabled){border-color:#10b981;box-shadow:0 2px 8px #04785714}.nowon-day[aria-pressed="true"]{border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #10b981}.nowon-day:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}.nowon-day:focus-visible,.nowon-slot:focus-visible{outline:3px solid #059669;outline-offset:2px}.nowon-slot[aria-pressed="true"]{background:#059669;color:#fff;border-color:#059669}.nowon-slot:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}.nowon-day-status{font-size:10px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.nowon-day-free{color:#047857}.nowon-day-booked{color:#b45309}.nowon-day-muted{color:#94a3b8}.nowon-slot-status{line-height:1.1}.nowon-submit-ready{background:#059669!important;color:white!important;cursor:pointer!important}@media(max-width:550px){.nowon-day{min-height:78px;padding:4px;border-radius:9px}.nowon-day-status{font-size:9px}#nowon-panel input,#reservation input,#reservation select{font-size:16px}}
+/* 예약 확인 · 취소하기 */
+.bk-lookup{margin-top:20px;padding-top:20px;border-top:1px solid #f1f5f9}
+.bk-lookup-toggle{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border:1px solid #a7f3d0;border-radius:12px;background:#ecfdf5;color:#047857;font-size:14px;font-weight:700;cursor:pointer;text-align:left;line-height:1.4}
+.bk-lookup-toggle:hover{background:#d1fae5}
+.bk-lookup-toggle:focus-visible,.bk-lookup-submit:focus-visible,.bk-lookup-cancel:focus-visible,.bk-lookup-confirm-yes:focus-visible,.bk-lookup-confirm-no:focus-visible{outline:3px solid #059669;outline-offset:2px}
+.bk-lookup-chev{transition:transform .2s;flex:none}
+.bk-lookup.is-open .bk-lookup-chev{transform:rotate(180deg)}
+.bk-lookup-body{margin-top:12px}
+.bk-lookup-desc{font-size:12px;line-height:1.6;color:#64748b;margin-bottom:12px}
+.bk-lookup-form{display:flex;flex-direction:column;gap:10px}
+.bk-lookup-label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:4px}
+.bk-lookup-input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:12px;font-size:16px;color:#0f172a;background:#fff;box-sizing:border-box}
+.bk-lookup-input:focus{outline:none;border-color:#10b981;box-shadow:0 0 0 2px #10b98133}
+.bk-lookup-submit{width:100%;min-height:44px;padding:10px 14px;border:0;border-radius:12px;background:#059669;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.bk-lookup-submit:hover{background:#047857}
+.bk-lookup-submit:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
+.bk-lookup-status{font-size:13px;line-height:1.6;margin-top:10px;color:#475569;white-space:pre-line}
+.bk-lookup-status:empty{display:none}
+.bk-lookup-status.ok{color:#047857;font-weight:600}
+.bk-lookup-status.err{color:#b45309}
+.bk-lookup-results{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.bk-lookup-results:empty{display:none}
+.bk-lookup-card{border:1px solid #d1fae5;background:#f0fdf9;border-radius:14px;padding:14px}
+.bk-lookup-card-title{font-size:15px;font-weight:700;color:#0f172a;margin-bottom:4px;line-height:1.4}
+.bk-lookup-card-meta{font-size:13px;color:#475569;line-height:1.6}
+.bk-lookup-card-actions{margin-top:10px}
+.bk-lookup-cancel{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid #fca5a5;background:#fff;color:#b91c1c;font-size:14px;font-weight:700;cursor:pointer}
+.bk-lookup-cancel:hover:not(:disabled){background:#fef2f2}
+.bk-lookup-cancel:disabled{border-color:#e2e8f0;color:#94a3b8;background:#f8fafc;cursor:not-allowed}
+.bk-lookup-closed{font-size:12px;color:#b45309;line-height:1.5;margin-top:8px}
+.bk-lookup-confirm{padding:12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa}
+.bk-lookup-confirm-q{font-size:13px;font-weight:700;color:#9a3412;margin-bottom:10px;line-height:1.5}
+.bk-lookup-confirm-btns{display:flex;gap:8px;flex-wrap:wrap}
+.bk-lookup-confirm-yes{min-height:44px;padding:10px 14px;border:0;border-radius:12px;background:#dc2626;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.bk-lookup-confirm-yes:disabled{background:#fca5a5;cursor:not-allowed}
+.bk-lookup-confirm-no{min-height:44px;padding:10px 14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#334155;font-size:14px;font-weight:700;cursor:pointer}
 </style>
 <script>
 (function(){
@@ -1712,7 +1800,142 @@ body.editing #purchase-panel .product-photo-edit{display:block}
  panel.querySelector('#nowon-prev').addEventListener('click',()=>{month--;if(month<0){month=11;year--}resetSelection();loadMonth()});panel.querySelector('#nowon-next').addEventListener('click',()=>{month++;if(month>11){month=0;year++}resetSelection();loadMonth()});
  slotButtons.forEach(b=>b.addEventListener('click',()=>{if(!selected||b.disabled)return;selectedSlot=b.dataset.nowonSlot;info.textContent='선택 날짜: '+selected+' · '+selectedSlot;result.textContent='';form.classList.remove('hidden');updateSlots()}));
  form.addEventListener('submit',e=>{e.preventDefault();if(!bridge||mode!=='ready'||!selected||!selectedSlot||busy)return;const request={date:selected,slot:selectedSlot,organization:document.getElementById('nowon-org').value.trim(),person:document.getElementById('nowon-person').value.trim(),phone:document.getElementById('nowon-phone').value.trim(),people:Number(document.getElementById('nowon-people').value)};busy=true;result.textContent='';refreshSubmit();gs.withSuccessHandler(response=>{busy=false;if(response&&response.ok){form.reset();selectedSlot='';form.classList.add('hidden');result.textContent='예약이 확정되었습니다.';info.textContent='선택 날짜: '+request.date+' · '+request.slot+' 예약 확정';}else{result.textContent=response&&response.code==='ALREADY_BOOKED'?'다른 곳에서 먼저 신청하여 이 반은 이미 확정되었습니다. 다른 반을 선택해 주세요.':'신청을 완료하지 못했습니다. 다시 시도하거나 전화로 문의해 주세요.';selectedSlot='';form.classList.add('hidden')}loadMonth()}).withFailureHandler(()=>{busy=false;result.textContent='서버 응답을 확인하지 못했습니다. 중복 신청을 피하려면 예약 현황을 확인한 후 다시 시도해 주세요.';selectedSlot='';form.classList.add('hidden');loadMonth()}).createReservation(request)});
- document.querySelectorAll('[data-open-view="nowon"]').forEach(el=>el.addEventListener('click',()=>{if(!document.body.classList.contains('editing')){resetSelection();loadMonth()}}));window.addEventListener('focus',()=>{if(document.body.dataset.view==='nowon'&&!busy)loadMonth()});resetSelection();loadMonth();
+ document.querySelectorAll('[data-open-view="nowon"]').forEach(el=>el.addEventListener('click',()=>{if(!document.body.classList.contains('editing')){resetSelection();loadMonth()}}));window.addEventListener('focus',()=>{if(document.body.dataset.view==='nowon'&&!busy)loadMonth()});resetSelection();loadMonth();window.__bkRefreshNowon=loadMonth;
+})();
+</script>
+<script>
+/* 예약 확인 · 취소하기 (노원구 어린이교통공원 · 학교 교육 공통) */
+(function(){
+  var OLD_SERVER_MSG='예약 취소 기능을 서버에 반영하는 중입니다. 급한 취소는 전화로 문의해 주세요.';
+  var CONFIG=[
+    { type:'nowon', p:'nowon-lookup', refresh:function(){ if(typeof window.__bkRefreshNowon==='function') window.__bkRefreshNowon(); } },
+    { type:'school', p:'school-lookup', refresh:function(){ if(typeof window.loadSchoolMonth==='function') window.loadSchoolMonth(); } }
+  ];
+  function digits(v){ return String(v||'').replace(/\D/g,''); }
+  function $(id){ return document.getElementById(id); }
+  function fmtDate(iso){
+    var m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m) return String(iso||'');
+    var d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
+    var wd=['일','월','화','수','목','금','토'][d.getDay()];
+    return Number(m[1])+'년 '+Number(m[2])+'월 '+Number(m[3])+'일 ('+wd+')';
+  }
+  function mk(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined&&text!==null) e.textContent=text; return e; }
+  function setStatus(node,text,kind){ node.textContent=text||''; node.className='bk-lookup-status'+(kind?' '+kind:''); }
+
+  CONFIG.forEach(function(cfg){
+    var root=$(cfg.p); if(!root) return;
+    var toggle=$(cfg.p+'-toggle'), body=$(cfg.p+'-body'), form=$(cfg.p+'-form'), status=$(cfg.p+'-status'), results=$(cfg.p+'-results'), submit=$(cfg.p+'-submit');
+    var dateInput=$(cfg.p+'-date'), nameInput=$(cfg.p+'-name'), phoneInput=$(cfg.p+'-phone');
+    if(!toggle||!body||!form||!status||!results||!submit) return;
+    var open=false, busy=false;
+
+    function setOpen(next){ open=!!next; body.hidden=!open; root.classList.toggle('is-open',open); toggle.setAttribute('aria-expanded',String(open)); }
+    toggle.addEventListener('click',function(){ setOpen(!open); });
+    function clearResults(){ results.replaceChildren(); }
+
+    function cancelItem(query,item,card){
+      var actions=card.querySelector('.bk-lookup-card-actions');
+      var box=mk('div','bk-lookup-confirm');
+      box.appendChild(mk('div','bk-lookup-confirm-q','정말 이 예약을 취소하시겠습니까?'));
+      var btns=mk('div','bk-lookup-confirm-btns');
+      var yes=mk('button','bk-lookup-confirm-yes','예, 취소합니다'); yes.type='button';
+      var no=mk('button','bk-lookup-confirm-no','돌아가기'); no.type='button';
+      btns.appendChild(yes); btns.appendChild(no); box.appendChild(btns);
+      actions.replaceChildren(box);
+
+      no.addEventListener('click',function(){ actions.replaceChildren(card._cancelBtn); });
+      yes.addEventListener('click',function(){
+        if(busy) return;
+        busy=true; yes.disabled=true; no.disabled=true; submit.disabled=true;
+        setStatus(status,'예약을 취소하는 중입니다...','');
+        var params={ type:cfg.type, date:query.date, name:query.name, phone:query.phone };
+        if(cfg.type==='nowon'&&item.slot) params.slot=item.slot;
+        apiCall('cancel',params).then(function(res){
+          busy=false; submit.disabled=false;
+          if(!res||res.action!=='cancel'||typeof res.ok!=='boolean'){
+            setStatus(status,OLD_SERVER_MSG,'err'); actions.replaceChildren(card._cancelBtn); return;
+          }
+          if(res.ok&&res.code==='CANCELLED'){
+            setStatus(status,'예약이 취소되었습니다. 달력에서 해당 일정이 다시 열렸습니다.','ok');
+            if(card.parentNode) card.parentNode.removeChild(card);
+            cfg.refresh(); return;
+          }
+          var code=res.code;
+          if(code==='CANCEL_CLOSED') setStatus(status,'교육 당일 및 지난 일정은 온라인으로 취소할 수 없습니다. 전화(031-271-7771)로 문의해 주세요.','err');
+          else if(code==='NOT_FOUND') setStatus(status,'예약을 찾지 못했습니다. 이미 취소되었거나 입력하신 정보가 일치하지 않습니다.','err');
+          else if(code==='AMBIGUOUS') setStatus(status,'같은 조건의 예약이 여러 건입니다. 취소할 반을 선택해 다시 시도하거나 전화로 문의해 주세요.','err');
+          else if(code==='BUSY') setStatus(status,'요청이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.','err');
+          else if(code==='BAD_PHONE') setStatus(status,'연락처를 다시 확인해 주세요.','err');
+          else if(code==='BAD_DATE') setStatus(status,'교육 날짜를 다시 선택해 주세요.','err');
+          else if(code==='BAD_ORG'||code==='BAD_SCHOOL') setStatus(status,'기관·학교명을 다시 확인해 주세요.','err');
+          else setStatus(status,'취소를 완료하지 못했습니다. 전화(031-271-7771)로 문의해 주세요.','err');
+          actions.replaceChildren(card._cancelBtn);
+        }).catch(function(){
+          busy=false; submit.disabled=false;
+          setStatus(status,'서버 응답을 확인하지 못했습니다. 잠시 후 다시 시도하거나 전화로 문의해 주세요.','err');
+          actions.replaceChildren(card._cancelBtn);
+        });
+      });
+    }
+
+    function renderItems(query,items){
+      clearResults();
+      items.forEach(function(item){
+        var card=mk('div','bk-lookup-card');
+        var title=cfg.type==='school' ? fmtDate(item.date)+' · '+item.school : fmtDate(item.date)+' · '+item.slot;
+        card.appendChild(mk('div','bk-lookup-card-title',title));
+        if(cfg.type==='school'){
+          card.appendChild(mk('div','bk-lookup-card-meta',(item.region?item.region+' · ':'')+'학급 '+item.classCount+'개 · 학생 '+item.studentCount+'명'));
+        }else{
+          card.appendChild(mk('div','bk-lookup-card-meta',item.organization+' · 신청 인원 '+item.people+'명'));
+        }
+        var actions=mk('div','bk-lookup-card-actions');
+        var btn=mk('button','bk-lookup-cancel','예약 취소'); btn.type='button';
+        card._cancelBtn=btn;
+        if(item.canCancel===false){
+          btn.disabled=true; actions.appendChild(btn); card.appendChild(actions);
+          card.appendChild(mk('div','bk-lookup-closed',item.cancelReason||'당일 및 지난 일정은 전화로 문의해 주세요.'));
+        }else{
+          actions.appendChild(btn); card.appendChild(actions);
+          btn.addEventListener('click',function(){ cancelItem(query,item,card); });
+        }
+        results.appendChild(card);
+      });
+    }
+
+    function runLookup(){
+      if(busy) return;
+      var date=dateInput.value, name=nameInput.value.trim(), phone=phoneInput.value.trim(), phoneDigits=digits(phone);
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ clearResults(); setStatus(status,'교육 날짜를 선택해 주세요.','err'); return; }
+      if(!name){ clearResults(); setStatus(status,'기관·학교명을 입력해 주세요.','err'); nameInput.focus(); return; }
+      if(phoneDigits.length<8||phoneDigits.length>11){ clearResults(); setStatus(status,'연락처를 정확히 입력해 주세요. (숫자 8~11자리)','err'); phoneInput.focus(); return; }
+      if(typeof apiCall!=='function'){ setStatus(status,OLD_SERVER_MSG,'err'); return; }
+
+      busy=true; submit.disabled=true; clearResults();
+      setStatus(status,'예약을 확인하고 있습니다...','');
+      apiCall('lookup',{ type:cfg.type, date:date, name:name, phone:phone }).then(function(res){
+        busy=false; submit.disabled=false;
+        if(!res||res.action!=='lookup'||!Array.isArray(res.items)){ setStatus(status,OLD_SERVER_MSG,'err'); return; }
+        if(!res.ok){
+          var code=res.code;
+          if(code==='BAD_DATE') setStatus(status,'교육 날짜를 다시 선택해 주세요.','err');
+          else if(code==='BAD_PHONE') setStatus(status,'연락처를 정확히 입력해 주세요. (숫자 8~11자리)','err');
+          else if(code==='BAD_ORG'||code==='BAD_SCHOOL') setStatus(status,'기관·학교명을 입력해 주세요.','err');
+          else setStatus(status,'예약을 확인하지 못했습니다. 잠시 후 다시 시도하거나 전화(031-271-7771)로 문의해 주세요.','err');
+          return;
+        }
+        if(!res.items.length){ setStatus(status,'일치하는 예약을 찾지 못했습니다. 날짜·'+(cfg.type==='school'?'학교명':'기관명')+'·연락처를 확인해 주세요.','err'); return; }
+        setStatus(status,'예약을 '+res.items.length+'건 찾았습니다.','');
+        renderItems({ date:date, name:name, phone:phone },res.items);
+      }).catch(function(){
+        busy=false; submit.disabled=false;
+        setStatus(status,'서버 응답을 확인하지 못했습니다. 잠시 후 다시 시도하거나 전화(031-271-7771)로 문의해 주세요.','err');
+      });
+    }
+
+    form.addEventListener('submit',function(e){ e.preventDefault(); runLookup(); });
+  });
 })();
 </script>
 

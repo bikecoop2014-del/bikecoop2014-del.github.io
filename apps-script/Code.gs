@@ -13,7 +13,17 @@
  *      {ok:true, month, type, capacity, reserved:{ 'YYYY-MM-DD': ['오전반', ...] | 숫자 }}
  *  - 접수(GET/POST): action=reserve, type=nowon|school, data(JSON)
  *      {ok:true, code:'OK'|'DUPLICATE', date, slot?} / {ok:false, code:'ALREADY_BOOKED'|'FULL'|...}
+ *  - 예약 조회(GET/POST): action=lookup, type=nowon|school, date=YYYY-MM-DD, name(기관·학교명), phone
+ *      {ok:true, action:'lookup', type, items:[{ date, slot, organization, people, canCancel, cancelReason? }]}
+ *      (school 항목: { date, region, school, classCount, studentCount, canCancel, cancelReason? })
+ *  - 예약 취소(GET/POST): action=cancel, type=nowon|school, date, name, phone [, slot]
+ *      {ok:true, action:'cancel', code:'CANCELLED', type, date, slot?, calendarDeleted}
+ *      / {ok:false, action:'cancel', code:'CANCEL_CLOSED'|'NOT_FOUND'|'AMBIGUOUS'|'BAD_...'|'BUSY'}
  *  - callback 이 있으면 JSONP(자바스크립트)로 감싸 돌려줍니다. (GitHub Pages → Apps Script 교차 출처 대응)
+ *
+ * 알림 메일
+ *  - 새 예약 접수(OK) · 예약 취소(CANCELLED) 때 NOTIFY_EMAIL 로 요약 메일을 보냅니다.
+ *  - 메일 발송이 실패해도 접수·취소 자체는 그대로 성공 처리합니다.
  */
 
 // ─── 설정 ────────────────────────────────────────────────────────────
@@ -24,6 +34,11 @@ const SHEET_SCHOOL = '학교교육신청';
 const NOWON_SLOTS = ['오전반', '오후 1반', '오후 2반'];
 const SCHOOL_CAPACITY_PER_DAY = 2;   // 학교 교육: 하루 최대 2팀
 
+// 예약 접수·취소 알림을 받을 관리자 메일 (쉼표로 여러 주소 가능: 'bikecoop@naver.com,bikecoop2014@gmail.com')
+const NOTIFY_EMAIL = 'bikecoop@naver.com';
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit';
+const CANCEL_CLOSED_MSG = '당일 및 지난 일정은 전화로 문의해 주세요.';
+
 
 // ─── 웹앱 진입점 ─────────────────────────────────────────────────────
 function doGet(e) {
@@ -32,6 +47,10 @@ function doGet(e) {
   try {
     if (p.action === 'reserve') {
       out = reserve_(p.type || 'nowon', parseData_(p));
+    } else if (p.action === 'lookup') {
+      out = lookup_(p.type || 'nowon', p);
+    } else if (p.action === 'cancel') {
+      out = cancel_(p.type || 'nowon', p);
     } else {
       out = availability_(p.month, p.type || 'nowon');
     }
@@ -51,8 +70,13 @@ function doPost(e) {
   }
   let out;
   try {
-    if (body.action === 'availability') {
+    const action = body.action || p.action || '';
+    if (action === 'availability') {
       out = availability_(body.month || p.month, body.type || p.type || 'nowon');
+    } else if (action === 'lookup') {
+      out = lookup_(body.type || p.type || 'nowon', body);
+    } else if (action === 'cancel') {
+      out = cancel_(body.type || p.type || 'nowon', body);
     } else {
       out = reserve_(body.type || p.type || 'nowon', body.data || body.request || body);
     }
@@ -67,6 +91,8 @@ function getAvailability(month) { return availability_(month, 'nowon'); }
 function getSchoolAvailability(month) { return availability_(month, 'school'); }
 function createReservation(request) { return reserve_('nowon', request); }
 function createSchoolReservation(request) { return reserve_('school', request); }
+function lookupReservation(request) { const r = request || {}; return lookup_(r.type || 'nowon', r); }
+function cancelReservation(request) { const r = request || {}; return cancel_(r.type || 'nowon', r); }
 
 // ─── 응답 ───────────────────────────────────────────────────────────
 function output_(obj, callback) {
@@ -186,6 +212,11 @@ function reserveNowon_(d) {
     sheet.getRange(rowIndex, 8).setValue('확정(일정 등록 실패)');
   }
 
+  notifyReserve_('nowon', {
+    date: date, slot: slot, organization: org, person: person, phone: phone, people: people,
+    now: now, calendarCreated: !!eventId
+  });
+
   return { ok: true, code: 'OK', date: date, slot: slot };
 }
 
@@ -254,7 +285,248 @@ function reserveSchool_(d) {
     sheet.getRange(rowIndex, 9).setValue('확정(일정 등록 실패)');
   }
 
+  notifyReserve_('school', {
+    date: date, region: region, school: school, classes: classes, students: students,
+    phone: phone, instructor: instructor, now: now, calendarCreated: !!eventId
+  });
+
   return { ok: true, code: 'OK', date: date };
+}
+
+// ─── 예약 조회 (본인 확인: 날짜 + 기관/학교명 + 연락처) ─────────────
+function lookup_(type, params) {
+  const kind = normalizeType_(type);
+  const p = params || {};
+  const date = dateKey_(p.date);
+  const name = normalizeName_(pickParam_(p, ['name', 'organization', 'school']));
+  const phoneKey = digits_(pickParam_(p, ['phone', 'tel']));
+
+  if (!date) return { ok: false, action: 'lookup', code: 'BAD_DATE', type: kind };
+  if (!name) return { ok: false, action: 'lookup', code: kind === 'school' ? 'BAD_SCHOOL' : 'BAD_ORG', type: kind };
+  if (phoneKey.length < 8 || phoneKey.length > 11) return { ok: false, action: 'lookup', code: 'BAD_PHONE', type: kind };
+
+  const sheet = getSheet_(kind);
+  const rows = readRows_(sheet);
+  const today = todayKey_();
+  const canCancel = date > today;
+  const items = [];
+
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    const matched = kind === 'school'
+      ? matchSchoolRow_(r, date, name, phoneKey)
+      : matchNowonRow_(r, date, name, phoneKey);
+    if (!matched) continue;
+
+    if (kind === 'school') {
+      const item = {
+        date: date,
+        region: clean_(r[2], 40),
+        school: clean_(r[3], 80),
+        classCount: toInt_(r[4]),
+        studentCount: toInt_(r[5]),
+        canCancel: canCancel
+      };
+      if (!canCancel) item.cancelReason = CANCEL_CLOSED_MSG;
+      items.push(item);
+    } else {
+      const item = {
+        date: date,
+        slot: String(r[2] || '').trim(),
+        organization: clean_(r[3], 80),
+        people: toInt_(r[6]),
+        canCancel: canCancel
+      };
+      if (!canCancel) item.cancelReason = CANCEL_CLOSED_MSG;
+      items.push(item);
+    }
+  }
+
+  return { ok: true, action: 'lookup', type: kind, items: items };
+}
+
+// ─── 예약 취소 (교육 전날까지만 온라인 취소 가능) ────────────────────
+function cancel_(type, params) {
+  const kind = normalizeType_(type);
+  const p = params || {};
+  const date = dateKey_(p.date);
+  const name = normalizeName_(pickParam_(p, ['name', 'organization', 'school']));
+  const phoneKey = digits_(pickParam_(p, ['phone', 'tel']));
+  const slotWanted = String(p.slot || '').trim();
+
+  if (!date) return { ok: false, action: 'cancel', code: 'BAD_DATE', type: kind };
+  if (!name) return { ok: false, action: 'cancel', code: kind === 'school' ? 'BAD_SCHOOL' : 'BAD_ORG', type: kind };
+  if (phoneKey.length < 8 || phoneKey.length > 11) return { ok: false, action: 'cancel', code: 'BAD_PHONE', type: kind };
+  if (date <= todayKey_()) return { ok: false, action: 'cancel', code: 'CANCEL_CLOSED', type: kind, date: date };
+
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return { ok: false, action: 'cancel', code: 'BUSY', type: kind };
+  try {
+    const sheet = getSheet_(kind);
+    const rows = readRows_(sheet);
+    const hits = [];
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      const matched = kind === 'school'
+        ? matchSchoolRow_(r, date, name, phoneKey)
+        : matchNowonRow_(r, date, name, phoneKey);
+      if (!matched) continue;
+      if (kind === 'nowon' && slotWanted && String(r[2] || '').trim() !== slotWanted) continue;
+      hits.push(i);
+    }
+    if (!hits.length) return { ok: false, action: 'cancel', code: 'NOT_FOUND', type: kind, date: date };
+    if (hits.length > 1 && (kind === 'school' || !slotWanted)) {
+      return { ok: false, action: 'cancel', code: 'AMBIGUOUS', type: kind, date: date };
+    }
+
+    const idx = hits[0];
+    const r = rows[idx];
+    const rowIndex = idx + 2;  // 1행은 머리글
+    const now = new Date();
+    const statusCol = kind === 'school' ? 9 : 8;   // 학교 9열 / 노원구 8열
+    const eventCol = kind === 'school' ? 10 : 9;   // 학교 10열 / 노원구 9열
+    const cancelledStamp = '취소 (' + stamp_(now) + ')';
+
+    sheet.getRange(rowIndex, statusCol).setValue(cancelledStamp);
+
+    let calendarDeleted = false;
+    const eventId = String(r[eventCol - 1] || '').trim();
+    if (eventId) {
+      try {
+        const ev = CalendarApp.getDefaultCalendar().getEventById(eventId);
+        if (ev) { ev.deleteEvent(); calendarDeleted = true; }
+      } catch (err) {
+        calendarDeleted = false;
+      }
+    }
+
+    const out = {
+      ok: true, action: 'cancel', code: 'CANCELLED', type: kind, date: date,
+      calendarDeleted: calendarDeleted
+    };
+    if (kind === 'nowon') out.slot = String(r[2] || '').trim();
+
+    notifyCancel_(kind, r, date, cancelledStamp, calendarDeleted, now);
+    return out;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function matchNowonRow_(r, date, name, phoneKey) {
+  if (dateKey_(r[1]) !== date) return false;
+  if (isCancelled_(r[7])) return false;
+  if (digits_(r[5]) !== phoneKey) return false;
+  if (normalizeName_(r[3]) !== name) return false;
+  return true;
+}
+
+function matchSchoolRow_(r, date, name, phoneKey) {
+  if (dateKey_(r[1]) !== date) return false;
+  if (isCancelled_(r[8])) return false;
+  if (digits_(r[6]) !== phoneKey) return false;
+  if (normalizeName_(r[3]) !== name) return false;
+  return true;
+}
+
+// ─── 알림 메일 (실패해도 접수·취소는 그대로 성공) ────────────────────
+function sendNotify_(subject, lines) {
+  if (!NOTIFY_EMAIL) return false;
+  try {
+    MailApp.sendEmail({ to: NOTIFY_EMAIL, subject: subject, body: lines.join('\n') });
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+function notifyReserve_(kind, d) {
+  try {
+    const calStatus = d.calendarCreated ? '등록됨' : '등록 실패 (시트 상태 확인)';
+    if (kind === 'school') {
+      sendNotify_('[바이쿱 홈페이지] 학교 교육 신청 · ' + d.date + ' · ' + d.school, [
+        '홈페이지에서 새 학교 교육 신청이 접수되었습니다.',
+        '',
+        '유형: 학교 교육',
+        '교육일: ' + d.date,
+        '지역: ' + d.region,
+        '학교명: ' + d.school,
+        '학급수: ' + d.classes + '학급',
+        '학생수: ' + d.students + '명',
+        '담당 선생님 연락처: ' + d.phone,
+        '담당 강사단: ' + (d.instructor || '미지정'),
+        '접수시각: ' + stamp_(d.now),
+        '캘린더 일정: ' + calStatus,
+        '',
+        '시트: ' + SHEET_URL
+      ]);
+    } else {
+      sendNotify_('[바이쿱 홈페이지] 노원구 예약 접수 · ' + d.date + ' ' + d.slot + ' · ' + d.organization, [
+        '홈페이지에서 새 노원구 예약이 접수되었습니다.',
+        '',
+        '유형: 노원구 어린이교통공원',
+        '교육일: ' + d.date,
+        '반: ' + d.slot,
+        '기관·학교명: ' + d.organization,
+        '담당자: ' + d.person,
+        '연락처: ' + d.phone,
+        '인원: ' + d.people + '명',
+        '접수시각: ' + stamp_(d.now),
+        '캘린더 일정: ' + calStatus,
+        '',
+        '시트: ' + SHEET_URL
+      ]);
+    }
+  } catch (err) {
+    // 알림 실패는 무시
+  }
+}
+
+function notifyCancel_(kind, r, date, cancelledStamp, calendarDeleted, now) {
+  try {
+    const calStatus = calendarDeleted ? '예' : '아니오 (일정ID 없음 또는 이미 삭제됨)';
+    if (kind === 'school') {
+      const school = clean_(r[3], 80);
+      sendNotify_('[바이쿱 홈페이지] 학교 교육 취소 · ' + date + ' · ' + school, [
+        '홈페이지에서 학교 교육 예약이 취소되었습니다.',
+        '',
+        '유형: 학교 교육',
+        '교육일: ' + date,
+        '지역: ' + clean_(r[2], 40),
+        '학교명: ' + school,
+        '학급수: ' + toInt_(r[4]) + '학급',
+        '학생수: ' + toInt_(r[5]) + '명',
+        '담당 선생님 연락처: ' + clean_(r[6], 20),
+        '담당 강사단: ' + (clean_(r[7], 60) || '미지정'),
+        '취소시각: ' + stamp_(now),
+        '시트 상태: ' + cancelledStamp,
+        '캘린더 일정 자동 삭제: ' + calStatus,
+        '',
+        '시트: ' + SHEET_URL
+      ]);
+    } else {
+      const org = clean_(r[3], 80);
+      const slot = String(r[2] || '').trim();
+      sendNotify_('[바이쿱 홈페이지] 노원구 예약 취소 · ' + date + ' ' + slot + ' · ' + org, [
+        '홈페이지에서 노원구 예약이 취소되었습니다.',
+        '',
+        '유형: 노원구 어린이교통공원',
+        '교육일: ' + date,
+        '반: ' + slot,
+        '기관·학교명: ' + org,
+        '담당자: ' + clean_(r[4], 40),
+        '연락처: ' + clean_(r[5], 20),
+        '인원: ' + toInt_(r[6]) + '명',
+        '취소시각: ' + stamp_(now),
+        '시트 상태: ' + cancelledStamp,
+        '캘린더 일정 자동 삭제: ' + calStatus,
+        '',
+        '시트: ' + SHEET_URL
+      ]);
+    }
+  } catch (err) {
+    // 알림 실패는 무시
+  }
 }
 
 // ─── 시트 도우미 ────────────────────────────────────────────────────
@@ -296,6 +568,18 @@ function clean_(v, max) {
 }
 
 function digits_(v) { return String(v || '').replace(/\D/g, ''); }
+
+function normalizeType_(type) { return String(type || '').trim().toLowerCase() === 'school' ? 'school' : 'nowon'; }
+
+function normalizeName_(v) { return clean_(v, 80).toLowerCase(); }
+
+function pickParam_(p, keys) {
+  for (let i = 0; i < keys.length; i++) {
+    const v = p[keys[i]];
+    if (v !== undefined && v !== null && String(v).trim() !== '') return String(v);
+  }
+  return '';
+}
 
 function toInt_(v) {
   const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]/g, ''));
@@ -349,4 +633,11 @@ function setup() {
 function testAvailability() {
   const month = Utilities.formatDate(new Date(), TZ, 'yyyy-MM');
   return JSON.stringify(availability_(month, 'nowon')) + '\n' + JSON.stringify(availability_(month, 'school'));
+}
+
+/** 쓰기 없이 예약 조회만 해 봅니다. (예: testLookup('2027-01-05', 'OO어린이집', '01000000000', 'nowon')) */
+function testLookup(date, organization, phone, type) {
+  return JSON.stringify(lookup_(type || 'nowon', {
+    date: date, name: organization, phone: phone
+  }));
 }
