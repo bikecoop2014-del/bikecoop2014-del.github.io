@@ -18,7 +18,13 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:image" content="https://bikecoop2014-del.github.io/logo.png">
     <link rel="icon" href="logo.png" type="image/png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1EAB4B">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="바이쿱">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -1797,6 +1803,17 @@ body.editing #purchase-panel .product-photo-edit{display:block}
     window.addEventListener('hashchange', openFromHash);
     openFromHash();
 })();
+</script>
+
+<script>
+/* PWA: 서비스워커 등록 (홈 화면 추가 시 앱처럼 동작) */
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function (err) {
+            console.warn('Service worker registration failed:', err);
+        });
+    });
+}
 </script>
 </body>
 </html>

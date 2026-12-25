@@ -1,0 +1,31 @@
+{
+  "name": "자전거문화사회적협동조합 (바이쿱)",
+  "short_name": "바이쿱",
+  "description": "자전거문화사회적협동조합(바이쿱)은 2014년 6월 안전행정부 인가 제4호로 설립된 비영리 사회적협동조합이자 고용노동부 인증 사회적기업입니다. 찾아가는 자전거 안전교육과 정비·납품, 정책·문화, 시설 위탁 운영으로 일상 속 자전거 문화를 만들며, 누적 교육 인원 18만 명 이상을 기록했습니다.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "ko",
+  "background_color": "#ffffff",
+  "theme_color": "#1EAB4B",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
