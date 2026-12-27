@@ -1,7 +1,7 @@
 /**
  * 바이쿱(자전거문화사회적협동조합) 홈페이지 신청 접수 · Google Apps Script
  * ------------------------------------------------------------------
- * 홈페이지(https://bikecoop.or.kr/)의 신청 폼(학교 교육 · 노원구 어린이교통공원 · 1:1 개인강습)을 받아
+ * 홈페이지(https://bikecoop.or.kr/)의 신청 폼(학교 교육 · 노원구 어린이교통공원 · 개인·소그룹 강습)을 받아
  *  1) 구글 시트 '바이쿱_홈페이지_신청내역'의 탭에 기록하고
  *  2) 구글 캘린더(기본 캘린더)에 일정을 등록합니다.
  *
@@ -41,12 +41,28 @@ const SHEET_LESSON = '개인강습예약';
 const NOWON_SLOTS = ['오전반', '오후 1반', '오후 2반'];
 const SCHOOL_CAPACITY_PER_DAY = 2;   // 학교 교육: 하루 최대 2팀
 
-// 1:1 개인강습 — 과정 2종 (2026-12-27 진태 님 확정)
-//  - 20% 할인가 160,000원 (정가 200,000원), 할인 안내 ~2027-01-15
+// 개인·소그룹 강습 — 과정 2종 · 수업 방식 5종 (2026-12-28 진태 님 확정)
+//  - 20% 할인가: 1:1 개인레슨 160,000원(정가 200,000원) / 소규모 그룹레슨 1인 120,000원(정가 1인 150,000원), 할인 안내 ~2027-01-15
+//  - 1:1 개인레슨(평일·주말 동일): 50분×4회(50x4) · 100분×2회(100x2) · 200분 원데이(200x1)
+//  - 소규모 그룹레슨(2~5인 직접 구성): 50분×4회(50x4) · 100분×2회(100x2)
 const LESSON_COURSES = {
-  weekday: { label: '평일 1:1 개인레슨 (50분×4회)', price: 160000, minutes: 50, shortLabel: '평일 4회' },
-  weekend: { label: '주말·공휴일 하루완성 원데이클래스 (200분+α)', price: 160000, minutes: 200, shortLabel: '원데이' }
+  individual: {
+    key: 'individual', label: '1:1 개인레슨', price: 160000, minPeople: 1, maxPeople: 1, group: false,
+    formats: {
+      '50x4': { key: '50x4', label: '50분×4회', minutes: 50 },
+      '100x2': { key: '100x2', label: '100분×2회', minutes: 100 },
+      '200x1': { key: '200x1', label: '200분 원데이', minutes: 200 }
+    }
+  },
+  group: {
+    key: 'group', label: '소규모 그룹레슨', price: 120000, minPeople: 2, maxPeople: 5, group: true,
+    formats: {
+      '50x4': { key: '50x4', label: '50분×4회', minutes: 50 },
+      '100x2': { key: '100x2', label: '100분×2회', minutes: 100 }
+    }
+  }
 };
+const LESSON_DEFAULT_FORMAT = '50x4';
 // 결제 방법 — 스마트스토어 안내 없음, '수원페이'는 카드형만 (모바일형 제외)
 const LESSON_PAYMENTS = {
   card: '현장 결제 (카드)',
@@ -318,10 +334,13 @@ function reserveSchool_(d) {
   return { ok: true, code: 'OK', date: date };
 }
 
-// ─── 1:1 개인강습 접수 (개인강습예약 탭) ─────────────────────────────
+// ─── 개인·소그룹 강습 접수 (개인강습예약 탭) ────────────────────────────
 function reserveLesson_(d) {
   const date = dateKey_(d.date);
   const courseKey = normalizeLessonCourse_(d.course);
+  const formatRaw = d.format !== undefined && d.format !== null && String(d.format).trim() !== ''
+    ? d.format
+    : (d.session !== undefined && d.session !== null && String(d.session).trim() !== '' ? d.session : '');
   const time = normalizeLessonTime_(d.time !== undefined && d.time !== null && String(d.time).trim() !== '' ? d.time : d.slot);
   const name = clean_(d.name, 40);
   const age = clean_(d.age, 40);
@@ -331,6 +350,28 @@ function reserveLesson_(d) {
   const requests = clean_(d.requests, 300);
 
   if (!courseKey) return { ok: false, code: 'BAD_COURSE' };
+  const course = LESSON_COURSES[courseKey];
+
+  // 수업 방식: individual 50x4·100x2·200x1 / group 50x4·100x2 (group + 200x1 거부)
+  let formatKey;
+  if (formatRaw && String(formatRaw).trim() !== '') {
+    formatKey = normalizeLessonFormat_(formatRaw, courseKey);
+  } else {
+    // 생략 시 과정 문자열에 적힌 회차를 따르고, 없으면 기본 50분×4회 (이전 weekday/weekend 호환)
+    const courseText = String(d.course || '');
+    const inferred = (courseText.indexOf('원데이') >= 0 || courseText.indexOf('200분') >= 0) ? '200x1'
+      : (courseText.indexOf('100분') >= 0 ? '100x2' : '50x4');
+    formatKey = normalizeLessonFormat_(inferred, courseKey);
+  }
+  if (!formatKey) return { ok: false, code: 'BAD_FORMAT' };
+  const fmt = course.formats[formatKey];
+
+  let headcount = 1;
+  if (course.group) {
+    headcount = normalizeLessonHeadcount_(d.headcount);
+    if (!headcount) return { ok: false, code: 'BAD_HEADCOUNT' };
+  }
+
   if (!date) return { ok: false, code: 'BAD_DATE' };
   if (date < todayKey_()) return { ok: false, code: 'PAST_DATE' };
   if (!time) return { ok: false, code: 'BAD_TIME' };
@@ -339,17 +380,19 @@ function reserveLesson_(d) {
   if (phoneKey.length < 8 || phoneKey.length > 11) return { ok: false, code: 'BAD_PHONE' };
   if (!payment) return { ok: false, code: 'BAD_PAYMENT' };
 
-  const course = LESSON_COURSES[courseKey];
+  const courseLabel = lessonCourseLabel_(courseKey, formatKey, headcount);
+  const totalPrice = course.price * headcount;
   const sheet = getSheet_('lesson');
   const rows = readRows_(sheet);
   const now = new Date();
 
-  // 같은 신청(날짜·시간·연락처·이름)이 이미 들어와 있으면 중복 처리 (재전송·네트워크 재시도 대비)
+  // 같은 신청(날짜·시간·과정·연락처·이름)이 이미 들어와 있으면 중복 처리 (재전송·네트워크 재시도 대비)
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
     if (isCancelled_(r[1])) continue;
     if (dateKey_(r[3]) !== date) continue;
     if (String(r[4] || '').trim() !== time) continue;
+    if (String(r[2] || '').trim() !== courseLabel) continue;
     if (digits_(r[7]) === phoneKey && normalizeName_(r[5]) === normalizeName_(name)) {
       return { ok: true, code: 'DUPLICATE', date: date, time: time };
     }
@@ -360,12 +403,12 @@ function reserveLesson_(d) {
   sheet.getRange(rowIndex, 10).setNumberFormat('#,##0');
   sheet.getRange(rowIndex, 11, 1, 4).setNumberFormat('@');
   sheet.getRange(rowIndex, 1, 1, 14).setValues([[
-    stamp_(now), '접수', course.label, date, time, name, age, phone, payment, course.price, requests, '', '', ''
+    stamp_(now), '접수', courseLabel, date, time, name, age, phone, payment, totalPrice, requests, '', '', ''
   ]]);
 
   let eventId = '';
   try {
-    const ev = createLessonEvent_(course, date, time, name, age, phone, payment, requests, now);
+    const ev = createLessonEvent_(course, fmt, headcount, courseLabel, date, time, name, age, phone, payment, totalPrice, requests, now);
     eventId = ev.getId();
     sheet.getRange(rowIndex, 12).setValue(eventId);
   } catch (err) {
@@ -373,26 +416,34 @@ function reserveLesson_(d) {
   }
 
   notifyReserve_('lesson', {
-    date: date, time: time, course: course.label, name: name, age: age, phone: phone,
-    payment: payment, price: course.price, requests: requests, now: now, calendarCreated: !!eventId
+    date: date, time: time, courseKey: courseKey, course: courseLabel, formatLabel: fmt.label,
+    badgeLabel: course.group ? ('소그룹 ' + headcount + '인') : '1:1', headcount: headcount,
+    name: name, age: age, phone: phone, payment: payment, price: totalPrice,
+    unitPrice: course.price, requests: requests, now: now, calendarCreated: !!eventId
   });
 
-  return { ok: true, code: 'OK', date: date, time: time };
+  return {
+    ok: true, code: 'OK', date: date, time: time, course: courseLabel,
+    format: formatKey, headcount: headcount, amount: totalPrice
+  };
 }
 
-function createLessonEvent_(course, date, time, name, age, phone, payment, requests, now) {
+function createLessonEvent_(course, fmt, headcount, courseLabel, date, time, name, age, phone, payment, totalPrice, requests, now) {
   const cal = CalendarApp.getDefaultCalendar();
-  const title = '[1:1 강습] ' + name + ' · ' + course.shortLabel + ' · ' + time;
+  const badge = course.group ? ('소그룹 ' + headcount + '인') : '1:1 강습';
+  const title = '[' + badge + '] ' + name + ' · ' + fmt.label + ' · ' + time;
   const description = [
-    '1:1 개인강습 예약 (홈페이지 접수)',
-    '과정: ' + course.label,
+    '개인·소그룹 강습 예약 (홈페이지 접수)',
+    '과정: ' + courseLabel,
+    '수업 방식: ' + fmt.label + ' (' + fmt.minutes + '분)',
+    '인원: ' + headcount + '명',
     '희망일: ' + date,
     '희망시간: ' + time,
     '신청자: ' + name,
     '수강생 연령: ' + age,
     '연락처: ' + phone,
     '결제방식: ' + payment,
-    '금액: ' + course.price + '원 (20% 할인가)',
+    '금액: ' + totalPrice + '원' + (course.group ? ' (1인 ' + course.price + '원 × ' + headcount + '명, 20% 할인가)' : ' (20% 할인가)'),
     '요청사항: ' + (requests || '없음'),
     '접수시각: ' + stamp_(now)
   ].join('\n');
@@ -400,7 +451,7 @@ function createLessonEvent_(course, date, time, name, age, phone, payment, reque
   if (hm) {
     const start = parseDate_(date);
     start.setHours(Number(hm[1]), Number(hm[2]), 0, 0);
-    const end = new Date(start.getTime() + course.minutes * 60000);
+    const end = new Date(start.getTime() + fmt.minutes * 60000);
     return cal.createEvent(title, start, end, { description: description });
   }
   return cal.createAllDayEvent(title, parseDate_(date), { description: description });
@@ -607,18 +658,21 @@ function notifyReserve_(kind, d) {
         '시트: ' + SHEET_URL
       ]);
     } else if (kind === 'lesson') {
-      sendNotify_('[바이쿱 홈페이지] 1:1 개인강습 예약 접수 · ' + d.date + ' ' + d.time + ' · ' + d.name, [
-        '홈페이지에서 새 1:1 개인강습 예약 신청이 접수되었습니다.',
+      const isGroup = d.courseKey === 'group';
+      sendNotify_('[바이쿱 홈페이지] 개인·소그룹 강습 예약 접수 · ' + d.date + ' ' + d.time + ' · ' + d.name + ' (' + d.badgeLabel + ' · ' + d.formatLabel + ')', [
+        '홈페이지에서 새 개인·소그룹 강습 예약 신청이 접수되었습니다.',
         '',
-        '유형: 1:1 개인강습',
+        '유형: 개인·소그룹 강습',
         '과정: ' + d.course,
+        '수업 방식: ' + d.formatLabel,
+        '인원: ' + d.headcount + '명',
         '희망일: ' + d.date,
         '희망시간: ' + d.time,
         '신청자: ' + d.name,
         '수강생 연령: ' + d.age,
         '연락처: ' + d.phone,
         '결제방식: ' + d.payment,
-        '금액: ' + d.price + '원 (20% 할인가)',
+        '금액: ' + d.price + '원' + (isGroup ? ' (1인 ' + d.unitPrice + '원 × ' + d.headcount + '명, 20% 할인가)' : ' (20% 할인가)'),
         '요청사항: ' + (d.requests || '없음'),
         '접수시각: ' + stamp_(d.now),
         '캘린더 일정: ' + calStatus,
@@ -672,11 +726,17 @@ function notifyCancel_(kind, r, date, cancelledStamp, calendarDeleted, now) {
     } else if (kind === 'lesson') {
       const name = clean_(r[5], 40);
       const time = String(r[4] || '').trim();
-      sendNotify_('[바이쿱 홈페이지] 1:1 개인강습 예약 취소 · ' + date + ' ' + time + ' · ' + name, [
-        '홈페이지에서 1:1 개인강습 예약이 취소되었습니다.',
+      const courseText = clean_(r[2], 80);
+      const info = lessonCourseInfoFromLabel_(courseText);
+      const tag = info.headcount > 1 ? ('소그룹 ' + info.headcount + '인') : '1:1';
+      const fmtPart = info.formatLabel ? (' · ' + info.formatLabel) : '';
+      sendNotify_('[바이쿱 홈페이지] 개인·소그룹 강습 예약 취소 · ' + date + ' ' + time + ' · ' + name + ' (' + tag + fmtPart + ')', [
+        '홈페이지에서 개인·소그룹 강습 예약이 취소되었습니다.',
         '',
-        '유형: 1:1 개인강습',
-        '과정: ' + clean_(r[2], 80),
+        '유형: 개인·소그룹 강습',
+        '과정: ' + courseText,
+        '수업 방식: ' + (info.formatLabel || '—'),
+        '인원: ' + info.headcount + '명',
         '희망일: ' + date,
         '희망시간: ' + time,
         '신청자: ' + name,
@@ -773,14 +833,56 @@ function normalizeType_(type) {
   return 'nowon';
 }
 
-// 1:1 개인강습 값 정리: 과정(weekday|weekend 또는 과정명), 결제(키 또는 표시명), 희망시간(오전/오후 또는 HH:MM)
+// 개인·소그룹 강습 값 정리: 과정(individual|group, 이전 weekday/weekend 호환), 수업 방식(50x4|100x2|200x1), 결제(키 또는 표시명), 희망시간(오전/오후 또는 HH:MM)
 function normalizeLessonCourse_(v) {
   const s = clean_(v, 80);
   if (!s) return '';
   const low = s.toLowerCase();
-  if (low === 'weekday' || s.indexOf('평일') >= 0) return 'weekday';
-  if (low === 'weekend' || s.indexOf('원데이') >= 0 || s.indexOf('주말') >= 0) return 'weekend';
+  if (low === 'group' || low === 'smallgroup' || low === '소규모' || s.indexOf('그룹') >= 0 || s.indexOf('소그룹') >= 0 || s.indexOf('소규모') >= 0) return 'group';
+  if (low === 'individual' || low === 'weekday' || low === 'weekend' || low === '1:1' || s.indexOf('개인') >= 0 || s.indexOf('평일') >= 0 || s.indexOf('원데이') >= 0 || s.indexOf('주말') >= 0) return 'individual';
   return '';
+}
+
+// 수업 방식 정리 — 생략 시 기본 50x4. 과정에 없는 방식(예: 소규모 그룹+200x1)은 '' → BAD_FORMAT
+function normalizeLessonFormat_(v, courseKey) {
+  const s = clean_(v, 30).toLowerCase().replace(/\s+/g, '').replace(/x/g, '×');
+  if (!s) return LESSON_DEFAULT_FORMAT;
+  let key = '';
+  if (s === '50×4' || s === '50×4회' || s === '50분×4' || s === '50분×4회') key = '50x4';
+  else if (s === '100×2' || s === '100×2회' || s === '100분×2' || s === '100분×2회') key = '100x2';
+  else if (s === '200×1' || s === '200×1회' || s === '200분' || s === '200분원데이' || s === '원데이' || s === '200분하루완성(원데이)') key = '200x1';
+  if (!key) return '';
+  const course = LESSON_COURSES[courseKey];
+  if (!course || !course.formats[key]) return '';
+  return key;
+}
+
+// 소규모 그룹 신청 인원 — 2~5 정수만 허용, 아니면 0 → BAD_HEADCOUNT
+function normalizeLessonHeadcount_(v) {
+  const s = String(v === undefined || v === null ? '' : v).trim();
+  if (!/^\d+$/.test(s)) return 0;
+  const n = Number(s);
+  return (n >= 2 && n <= 5) ? n : 0;
+}
+
+// 시트 '과정' 칸에 들어가는 이름 — 1:1 개인레슨 (100분×2회) / 소규모 그룹레슨 (100분×2회 · 3인)
+function lessonCourseLabel_(courseKey, formatKey, headcount) {
+  const course = LESSON_COURSES[courseKey];
+  const fmt = course.formats[formatKey];
+  if (course.group) return course.label + ' (' + fmt.label + ' · ' + headcount + '인)';
+  return course.label + ' (' + fmt.label + ')';
+}
+
+// 시트 '과정' 문자열에서 수업 방식·인원 읽기 (취소 알림용)
+function lessonCourseInfoFromLabel_(label) {
+  const s = String(label || '');
+  const m = s.match(/·\s*(\d+)\s*인/);
+  const headcount = m ? Number(m[1]) : 1;
+  let formatLabel = '';
+  if (s.indexOf('200분') >= 0 || s.indexOf('원데이') >= 0) formatLabel = '200분 원데이';
+  else if (s.indexOf('100분') >= 0) formatLabel = '100분×2회';
+  else if (s.indexOf('50분') >= 0) formatLabel = '50분×4회';
+  return { headcount: headcount, formatLabel: formatLabel };
 }
 
 function normalizeLessonPayment_(v) {
