@@ -2,7 +2,7 @@
  * 전략: 같은 출처(GET·문서 내비게이션)는 네트워크 우선, 실패(오프라인) 시에만 캐시 폴백.
  * 외부 도메인(script.google.com, CDN, 폰트 등)·POST·API 요청은 가로채지 않고 그대로 통과시킨다.
  */
-const CACHE_NAME = 'bikecoop-pwa-v1';
+const CACHE_NAME = 'bikecoop-pwa-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
