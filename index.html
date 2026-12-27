@@ -2294,12 +2294,6 @@ body.editing #purchase-panel .product-photo-edit{display:block}
     function openFromHash() {
         var id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
         if (!id) return;
-        var el = document.getElementById(id);
-        if (!el) return;
-        if (id === 'about' || id === 'history') document.body.dataset.view = 'about';
-        if (id === 'quiz') document.body.dataset.view = 'quiz';
-        if (id === 'bikefriends') document.body.dataset.view = 'bikefriends';
-        if (id === 'sns') document.body.dataset.view = 'sns';
         if (id === 'lesson-reservation' || id === 'lesson') {
             document.body.dataset.view = 'lesson';
             requestAnimationFrame(function () {
@@ -2308,6 +2302,12 @@ body.editing #purchase-panel .product-photo-edit{display:block}
             });
             return;
         }
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (id === 'about' || id === 'history') document.body.dataset.view = 'about';
+        if (id === 'quiz') document.body.dataset.view = 'quiz';
+        if (id === 'bikefriends') document.body.dataset.view = 'bikefriends';
+        if (id === 'sns') document.body.dataset.view = 'sns';
         requestAnimationFrame(function () {
             el.scrollIntoView({ block: 'start' });
         });
