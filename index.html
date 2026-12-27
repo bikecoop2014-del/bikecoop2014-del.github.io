@@ -2298,7 +2298,10 @@ body.editing #purchase-panel .product-photo-edit{display:block}
             document.body.dataset.view = 'lesson';
             requestAnimationFrame(function () {
                 var lp = document.getElementById('lesson-panel');
-                if (lp) lp.scrollIntoView({ block: 'start' });
+                if (lp) {
+                    var y = lp.getBoundingClientRect().top + window.pageYOffset - 120;
+                    window.scrollTo(0, Math.max(0, y));
+                }
             });
             return;
         }
