@@ -940,14 +940,14 @@ body.editing #purchase-panel .product-photo-edit{display:block}
               <div><label for="nowon-people" class="block text-xs font-semibold text-slate-600 mb-1">교육 인원</label><input id="nowon-people" required type="number" min="1" placeholder="인원을 입력해 주세요" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></div>
               <button type="submit" id="nowon-submit" disabled class="w-full bg-slate-300 text-slate-700 font-semibold py-3 rounded-xl text-sm cursor-not-allowed">신청 접수 준비 중</button></form>
             <p id="nowon-result" class="text-sm leading-relaxed" role="status" aria-live="polite"></p>
-            <div class="mt-6 pt-5 border-t border-slate-100 text-sm text-slate-600"><p>하루 3개 반으로 운영하는 신청 화면입니다.</p><a href="tel:0312717771" class="inline-block mt-3 font-semibold text-emerald-700 underline">전화 문의 031-271-7771</a></div>
+            <div class="mt-6 pt-5 border-t border-slate-100 text-sm text-slate-600"><p>하루 3개 반으로 운영하는 신청 화면입니다.</p><a href="tel:029733925" class="inline-block mt-3 font-semibold text-emerald-700 underline">예약·운영 문의 02-973-3925</a></div>
             <div class="bk-lookup" id="nowon-lookup">
               <button type="button" class="bk-lookup-toggle" id="nowon-lookup-toggle" aria-expanded="false" aria-controls="nowon-lookup-body">
                 <span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 예약 확인 · 취소하기</span>
                 <i class="fa-solid fa-chevron-down bk-lookup-chev" aria-hidden="true"></i>
               </button>
               <div class="bk-lookup-body" id="nowon-lookup-body" hidden>
-                <div class="bk-lookup-desc">신청하신 교육 날짜와 기관명, 담당자 연락처로 예약을 확인하고 취소할 수 있습니다. 교육 전날까지만 온라인 취소가 가능하며, 당일·지난 일정은 전화(031-271-7771)로 문의해 주세요.</div>
+                <div class="bk-lookup-desc">신청하신 교육 날짜와 기관명, 담당자 연락처로 예약을 확인하고 취소할 수 있습니다. 교육 전날까지만 온라인 취소가 가능하며, 당일·지난 일정은 전화(02-973-3925)로 문의해 주세요.</div>
                 <form class="bk-lookup-form" id="nowon-lookup-form" novalidate>
                   <div>
                     <label for="nowon-lookup-date" class="bk-lookup-label">교육 날짜</label>
@@ -1374,7 +1374,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
                 <div class="mt-6 pt-5 border-t border-slate-700 space-y-3" id="nowon-contact">
                     <h3 class="text-white font-bold text-base">노원구 어린이교통공원</h3>
                     <p class="leading-relaxed"><i class="fa-solid fa-location-dot w-6 text-emerald-500" aria-hidden="true"></i> 주소: 서울특별시 노원구 덕릉로 483 (중계동)</p>
-                    <p><i class="fa-solid fa-phone w-6 text-emerald-500" aria-hidden="true"></i> 전화: <a href="tel:07070089931" class="text-emerald-400 underline hover:text-emerald-300">070-7008-9931</a></p>
+                    <p><i class="fa-solid fa-phone w-6 text-emerald-500" aria-hidden="true"></i> 예약·운영 문의: <a href="tel:029733925" class="text-emerald-400 underline hover:text-emerald-300">02-973-3925</a></p>
                 </div>
             </div>
         </div>
@@ -1406,7 +1406,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
                     <p class="text-slate-600 text-sm leading-relaxed mb-4">
                         노원구 어린이교통공원 관련 사업에 대한 자세한 내용은 바이쿱으로 문의해 주세요.
                     </p>
-                    <a href="tel:0312717771" class="block w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold text-sm text-center hover:bg-emerald-700 transition mb-2">전화 문의: 031-271-7771</a>
+                    <a href="tel:029733925" class="block w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold text-sm text-center hover:bg-emerald-700 transition mb-2">전화 문의: 02-973-3925</a>
                     <button onclick="closeModal()" class="w-full bg-slate-900 text-white py-3 rounded-xl font-semibold text-sm hover:bg-slate-800 transition">닫기</button>
                 `;
             } else if (type === 'purchase') {
@@ -2023,9 +2023,9 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 (function(){
   var OLD_SERVER_MSG='예약 취소 기능을 서버에 반영하는 중입니다. 급한 취소는 전화로 문의해 주세요.';
   var CONFIG=[
-    { type:'nowon', p:'nowon-lookup', nameLabel:'기관·학교명', nameWord:'기관명', refresh:function(){ if(typeof window.__bkRefreshNowon==='function') window.__bkRefreshNowon(); } },
-    { type:'school', p:'school-lookup', nameLabel:'학교명', nameWord:'학교명', refresh:function(){ if(typeof window.loadSchoolMonth==='function') window.loadSchoolMonth(); } },
-    { type:'lesson', p:'lesson-lookup', nameLabel:'신청자 이름', nameWord:'이름', refresh:function(){} }
+    { type:'nowon', p:'nowon-lookup', nameLabel:'기관·학교명', nameWord:'기관명', phone:'02-973-3925', refresh:function(){ if(typeof window.__bkRefreshNowon==='function') window.__bkRefreshNowon(); } },
+    { type:'school', p:'school-lookup', nameLabel:'학교명', nameWord:'학교명', phone:'031-271-7771', refresh:function(){ if(typeof window.loadSchoolMonth==='function') window.loadSchoolMonth(); } },
+    { type:'lesson', p:'lesson-lookup', nameLabel:'신청자 이름', nameWord:'이름', phone:'031-271-7771', refresh:function(){} }
   ];
   function digits(v){ return String(v||'').replace(/\D/g,''); }
   function $(id){ return document.getElementById(id); }
@@ -2079,7 +2079,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
             cfg.refresh(); return;
           }
           var code=res.code;
-          if(code==='CANCEL_CLOSED') setStatus(status,'교육 당일 및 지난 일정은 온라인으로 취소할 수 없습니다. 전화(031-271-7771)로 문의해 주세요.','err');
+          if(code==='CANCEL_CLOSED') setStatus(status,'교육 당일 및 지난 일정은 온라인으로 취소할 수 없습니다. 전화('+cfg.phone+')로 문의해 주세요.','err');
           else if(code==='NOT_FOUND') setStatus(status,'예약을 찾지 못했습니다. 이미 취소되었거나 입력하신 정보가 일치하지 않습니다.','err');
           else if(code==='AMBIGUOUS') setStatus(status,'같은 조건의 예약이 여러 건입니다. 취소할 반을 선택해 다시 시도하거나 전화로 문의해 주세요.','err');
           else if(code==='BUSY') setStatus(status,'요청이 몰리고 있습니다. 잠시 후 다시 시도해 주세요.','err');
@@ -2087,7 +2087,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
           else if(code==='BAD_DATE') setStatus(status,'교육 날짜를 다시 선택해 주세요.','err');
           else if(code==='BAD_ORG'||code==='BAD_SCHOOL'||code==='BAD_NAME') setStatus(status,cfg.nameLabel+'을 다시 확인해 주세요.','err');
           else if(code==='BAD_TIME') setStatus(status,'희망 시간을 다시 확인해 주세요.','err');
-          else setStatus(status,'취소를 완료하지 못했습니다. 전화(031-271-7771)로 문의해 주세요.','err');
+          else setStatus(status,'취소를 완료하지 못했습니다. 전화('+cfg.phone+')로 문의해 주세요.','err');
           actions.replaceChildren(card._cancelBtn);
         }).catch(function(){
           busy=false; submit.disabled=false;
@@ -2144,7 +2144,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
           else if(code==='BAD_PHONE') setStatus(status,'연락처를 정확히 입력해 주세요. (숫자 8~11자리)','err');
           else if(code==='BAD_ORG'||code==='BAD_SCHOOL'||code==='BAD_NAME') setStatus(status,cfg.nameLabel+'을 입력해 주세요.','err');
           else if(code==='BAD_TIME') setStatus(status,'희망 시간을 다시 확인해 주세요.','err');
-          else setStatus(status,'예약을 확인하지 못했습니다. 잠시 후 다시 시도하거나 전화(031-271-7771)로 문의해 주세요.','err');
+          else setStatus(status,'예약을 확인하지 못했습니다. 잠시 후 다시 시도하거나 전화('+cfg.phone+')로 문의해 주세요.','err');
           return;
         }
         if(!res.items.length){ setStatus(status,'일치하는 예약을 찾지 못했습니다. 날짜·'+(cfg.nameWord||'기관명')+'·연락처를 확인해 주세요.','err'); return; }
@@ -2152,7 +2152,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
         renderItems({ date:date, name:name, phone:phone },res.items);
       }).catch(function(){
         busy=false; submit.disabled=false;
-        setStatus(status,'서버 응답을 확인하지 못했습니다. 잠시 후 다시 시도하거나 전화(031-271-7771)로 문의해 주세요.','err');
+        setStatus(status,'서버 응답을 확인하지 못했습니다. 잠시 후 다시 시도하거나 전화('+cfg.phone+')로 문의해 주세요.','err');
       });
     }
 
