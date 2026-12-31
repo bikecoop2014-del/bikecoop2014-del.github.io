@@ -2295,6 +2295,17 @@ body.editing #purchase-panel .product-photo-edit{display:block}
             });
             return;
         }
+        if (id === 'nowon' || id === 'nowon-panel') {
+            document.body.dataset.view = 'nowon';
+            requestAnimationFrame(function () {
+                var np = document.getElementById('nowon-panel');
+                if (np) {
+                    var y = np.getBoundingClientRect().top + window.pageYOffset - 80;
+                    window.scrollTo(0, Math.max(0, y));
+                }
+            });
+            return;
+        }
         var el = document.getElementById(id);
         if (!el) return;
         if (id === 'about' || id === 'history') document.body.dataset.view = 'about';
