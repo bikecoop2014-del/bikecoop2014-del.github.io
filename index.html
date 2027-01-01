@@ -2532,13 +2532,15 @@ body.editing #purchase-panel .product-photo-edit{display:block}
         }
         if (id === 'grand-slam' || id === 'tour' || id === 'tour-details') {
             document.body.dataset.view = 'tour';
-            requestAnimationFrame(function () {
-                var gs = document.getElementById('grand-slam');
-                if (gs) {
-                    var y = gs.getBoundingClientRect().top + window.pageYOffset - 80;
-                    window.scrollTo(0, Math.max(0, y));
-                }
-            });
+            var alignGrand = function () {
+                var sec = document.getElementById('tour-details');
+                if (!sec) return;
+                var y = sec.getBoundingClientRect().top + window.pageYOffset - 72;
+                window.scrollTo(0, Math.max(0, y));
+            };
+            requestAnimationFrame(alignGrand);
+            setTimeout(alignGrand, 150);
+            setTimeout(alignGrand, 600);
             return;
         }
         var el = document.getElementById(id);
