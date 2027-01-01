@@ -862,25 +862,131 @@ body.editing #purchase-panel .product-photo-edit{display:block}
         </div>
     </section>
 
-    <!-- 바이쿱 블로그의 2027 국토종주 프로그램 안내 -->
+    <!-- 바이쿱 블로그의 2027 국토종주 프로그램 안내 + 자체 신청 폼 -->
     <section id="tour-details" class="py-20 bg-emerald-50/70 border-y border-emerald-100">
+      <span id="grand-slam" class="block" aria-hidden="true"></span>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
+        <div class="text-center mb-8">
           <span class="text-emerald-700 font-semibold text-sm tracking-wider">BIKECOOP GRAND SLAM</span>
-          <h2 class="text-3xl font-bold text-slate-900 mt-2 mb-3">자전거 국토종주 그랜드슬램</h2>
-          <p class="text-slate-600 max-w-2xl mx-auto">자전거로 도전하고, 함께 달리며, 끝까지 해내는 경험. 바이쿱의 청소년 국토종주 1년 대장정을 소개합니다.</p>
-          <p class="text-xs text-slate-500 mt-3">2026년 11월 27일 바이쿱 블로그 게시글 기준입니다. 모집 상황과 세부 일정은 원문에서 확인해 주세요.</p>
+          <h2 class="text-3xl font-bold text-slate-900 mt-2 mb-3" style="word-break:keep-all">자전거 국토종주 그랜드슬램</h2>
+          <p class="text-slate-600 max-w-2xl mx-auto leading-relaxed" style="word-break:keep-all">자전거로 도전하고, 함께 달리며, 끝까지 해내는 경험. 바이쿱의 청소년 국토종주 1년 대장정을 소개합니다.</p>
+          <p class="text-xs text-slate-500 mt-3" style="word-break:keep-all">2026년 11월 27일 바이쿱 블로그 게시글 기준입니다. 모집 상황과 세부 일정은 아래 신청 폼 또는 문의로 확인해 주세요.</p>
         </div>
-        <div class="grid lg:grid-cols-3 gap-8 items-start">
-          <figure class="bg-white p-3 rounded-2xl border border-emerald-100 shadow-sm">
-            <img src="images/grand-slam-poster.jpg" alt="바이쿱 2027 자전거 국토종주 1년 대장정 모집 안내 이미지" class="w-full rounded-xl">
-            <figcaption class="text-xs text-slate-500 p-3">출처: 바이쿱 공식 블로그, 2026.11.27</figcaption>
-          </figure>
-          <div class="lg:col-span-2 space-y-5">
+
+        <p class="max-w-4xl mx-auto mb-8 flex items-center justify-center gap-2 rounded-2xl bg-emerald-700 text-white px-5 py-4 text-center text-sm sm:text-base font-bold shadow-sm leading-relaxed" style="word-break:keep-all"><i class="fa-solid fa-van-shuttle" aria-hidden="true"></i><span>경기 남부(수원) 출발 · 동일 지역 3인 이상 신청 시 직접 픽업 지원</span></p>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- 자체 신청 폼 · 결제 안내 · 신청 확인 -->
+          <div class="lg:col-span-7 lg:order-2 space-y-5">
+            <div id="grand-slam-apply" class="bg-white p-6 md:p-8 rounded-2xl border border-emerald-100 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-xl font-bold text-slate-900" style="word-break:keep-all">국토종주 신청서</h3>
+                <span class="inline-block bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-3 py-1 rounded-lg">온라인 접수</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5" style="word-break:keep-all">아래 내용을 보내 주시면 담당자가 확인 후 연락드립니다. 접수 후 안내에 따라 가입비와 참여 회차 비용을 납부해 주세요.</p>
+              <form id="grand-slam-form" class="space-y-4" novalidate>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="gs-student" class="block text-xs font-semibold text-slate-600 mb-1">학생 이름 <span class="text-red-500">*</span></label>
+                    <input id="gs-student" required type="text" maxlength="40" autocomplete="off" placeholder="학생 이름" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                  </div>
+                  <div>
+                    <label for="gs-grade" class="block text-xs font-semibold text-slate-600 mb-1">학년 <span class="text-red-500">*</span></label>
+                    <select id="gs-grade" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                      <option value="">선택해 주세요</option>
+                      <option value="초5">초5</option>
+                      <option value="초6">초6</option>
+                      <option value="중1">중1</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="gs-guardian" class="block text-xs font-semibold text-slate-600 mb-1">보호자 성함 <span class="text-red-500">*</span></label>
+                    <input id="gs-guardian" required type="text" maxlength="40" autocomplete="name" placeholder="보호자 성함" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                  </div>
+                  <div>
+                    <label for="gs-phone" class="block text-xs font-semibold text-slate-600 mb-1">보호자 연락처 <span class="text-red-500">*</span></label>
+                    <input id="gs-phone" required type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                  </div>
+                </div>
+                <div>
+                  <label for="gs-region" class="block text-xs font-semibold text-slate-600 mb-1">거주 지역 <span class="text-red-500">*</span></label>
+                  <input id="gs-region" required type="text" maxlength="60" placeholder="예: 수원시 영통구 / 성남시 분당구" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed" style="word-break:keep-all">동일 지역에서 3인 이상 신청하면 직접 픽업을 지원합니다. 시·구까지 적어 주세요.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="gs-hope" class="block text-xs font-semibold text-slate-600 mb-1">희망 구분 <span class="text-red-500">*</span></label>
+                    <select id="gs-hope" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                      <option value="">선택해 주세요</option>
+                      <option value="2027 그랜드슬램 신청 (사전 OT 포함)">2027 그랜드슬램 신청 (사전 OT 포함)</option>
+                      <option value="사전 상담 후 결정">사전 상담 후 결정</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="gs-bike" class="block text-xs font-semibold text-slate-600 mb-1">자전거 보유 여부 <span class="text-slate-400 font-normal">(선택)</span></label>
+                    <select id="gs-bike" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                      <option value="">선택 안 함</option>
+                      <option value="보유">보유</option>
+                      <option value="미보유·대여 문의">미보유·대여 문의</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="gs-memo" class="block text-xs font-semibold text-slate-600 mb-1">요청·메모 <span class="text-slate-400 font-normal">(선택)</span></label>
+                  <textarea id="gs-memo" rows="3" maxlength="500" placeholder="대여 문의, 함께 신청하는 친구, 일정 관련 요청 등을 적어 주세요" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+                  <label class="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer" style="word-break:keep-all">
+                    <input id="gs-consent" type="checkbox" required class="mt-1 w-4 h-4 shrink-0 accent-emerald-600">
+                    <span><strong>개인정보 수집·이용에 동의합니다. (필수)</strong><br><span class="text-xs text-slate-500 leading-relaxed">수집 항목: 학생 이름·학년, 보호자 성함·연락처, 거주 지역, 자전거 보유 여부, 요청·메모 / 이용 목적: 국토종주 그랜드슬램 신청 접수 및 상담·일정 안내</span></span>
+                  </label>
+                </div>
+                <button type="submit" id="grand-slam-submit" disabled class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm transition">신청 접수 준비 중</button>
+              </form>
+              <p id="grand-slam-result" class="text-sm leading-relaxed" role="status" aria-live="polite"></p>
+              <div class="bk-lookup" id="grand-slam-lookup">
+                <button type="button" class="bk-lookup-toggle" id="grand-slam-lookup-toggle" aria-expanded="false" aria-controls="grand-slam-lookup-body">
+                  <span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 신청 확인하기</span>
+                  <i class="fa-solid fa-chevron-down bk-lookup-chev" aria-hidden="true"></i>
+                </button>
+                <div class="bk-lookup-body" id="grand-slam-lookup-body" hidden>
+                  <div class="bk-lookup-desc" style="word-break:keep-all">신청하신 학생 이름과 보호자 연락처로 접수 여부와 접수번호를 확인할 수 있습니다. 신청 내용 변경·취소는 전화(031-271-7771 · 010-4376-5553)나 카카오톡 문의로 연락해 주세요.</div>
+                  <form class="bk-lookup-form" id="grand-slam-lookup-form" novalidate>
+                    <div>
+                      <label for="grand-slam-lookup-name" class="bk-lookup-label">학생 이름</label>
+                      <input type="text" id="grand-slam-lookup-name" class="bk-lookup-input" maxlength="40" placeholder="학생 이름" required>
+                    </div>
+                    <div>
+                      <label for="grand-slam-lookup-phone" class="bk-lookup-label">보호자 연락처</label>
+                      <input type="tel" id="grand-slam-lookup-phone" class="bk-lookup-input" maxlength="20" placeholder="010-0000-0000" required>
+                    </div>
+                    <button type="submit" id="grand-slam-lookup-submit" class="bk-lookup-submit">신청 조회</button>
+                  </form>
+                  <div class="bk-lookup-status" id="grand-slam-lookup-status" role="status" aria-live="polite"></div>
+                  <div class="bk-lookup-results" id="grand-slam-lookup-results"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 md:p-8 rounded-2xl border border-emerald-100 shadow-sm" style="word-break:keep-all">
+              <h3 class="text-xl font-bold text-slate-900 mb-4">결제 안내</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">신청 접수 후 확인 연락을 드립니다. <strong class="text-slate-800">가입비 30만 원(사전 OT·인증수첩 포함)</strong>과 <strong class="text-slate-800">참여 회차별 비용</strong>을 납부합니다.</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-700 leading-relaxed">
+                <li class="flex gap-2"><i class="fa-solid fa-circle-check text-emerald-600 mt-1 text-xs" aria-hidden="true"></i><span>참여 회차별 납부제: 수도권 당일 15만 원 / 수도권 이외 지역 당일 20만 원 / 1박 2일 35만 원 / 제주 3박 4일 60만 원</span></li>
+                <li class="flex gap-2"><i class="fa-solid fa-building-columns text-emerald-600 mt-1 text-xs" aria-hidden="true"></i><span>계좌 입금: <strong>신협 131-017-061660</strong> (예금주: 자전거문화사회적협동조합)</span></li>
+                <li class="flex gap-2"><i class="fa-solid fa-credit-card text-emerald-600 mt-1 text-xs" aria-hidden="true"></i><span>현장 카드 · <strong>수원페이(카드형)</strong></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 프로그램 안내 -->
+          <div class="lg:col-span-5 lg:order-1 space-y-5">
             <div class="bg-white p-6 md:p-8 rounded-2xl border border-emerald-100 shadow-sm">
               <h3 class="text-xl font-bold text-slate-900 mb-4">2027년 1년 대장정</h3>
-              <p class="text-slate-600 leading-relaxed mb-5">초등학교 5학년부터 중학교 1학년까지 함께하는 소수정예 프로그램입니다. 4대강과 제주, 해안·섬 자전거길을 달리며 스스로 계획하고 협력하는 경험을 쌓습니다.</p>
-              <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
+              <p class="text-slate-600 leading-relaxed mb-5" style="word-break:keep-all">초등학교 5학년부터 중학교 1학년까지 함께하는 소수정예 프로그램입니다. 4대강과 제주, 해안·섬 자전거길을 달리며 스스로 계획하고 협력하는 경험을 쌓습니다.</p>
+              <ul class="space-y-3 text-sm text-slate-700 leading-relaxed" style="word-break:keep-all">
                 <li><strong>대상·인원:</strong> 초등 5학년~중학교 1학년, 선착순 10명 (회차별 최소 출발 5명)</li>
                 <li><strong>모집:</strong> 2027년 2월 12일까지, 선착순 조기 마감 가능</li>
                 <li><strong>사전 OT:</strong> 2027년 2월 20일, 서울사이클존. 체력 테스트와 자세 교정</li>
@@ -888,25 +994,37 @@ body.editing #purchase-panel .product-photo-edit{display:block}
                 <li><strong>코스:</strong> 4대강 633km, 제주환상자전거길 234km, 해안·섬 자전거길 등 총 1,857km</li>
               </ul>
             </div>
-            <div class="grid md:grid-cols-2 gap-5">
-              <div class="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm">
-                <h3 class="text-lg font-bold text-slate-900 mb-3">안전 지원</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">전문 가이드 2인과 서포트 차량 1인이 동행하며, 15인승 차량과 전용 트레일러, 20km 이동식 보급소를 운영합니다. 주행 상황은 학부모에게 공유합니다.</p>
-              </div>
-              <div class="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm">
-                <h3 class="text-lg font-bold text-slate-900 mb-3">참가 비용</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">가입비 30만 원(사전 OT·인증수첩 포함)과 참여 회차별 비용을 납부합니다. 수도권 당일 15만 원, 이외 지역 당일 20만 원, 1박 2일 35만 원, 제주 3박 4일 60만 원입니다.</p>
-              </div>
+            <div class="bg-white p-6 md:p-8 rounded-2xl border border-emerald-100 shadow-sm">
+              <h3 class="text-lg font-bold text-slate-900 mb-3">안전 지원</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" style="word-break:keep-all">전문 가이드 2인이 동행하며, 15인승 차량과 전용 트레일러, 20km 이동식 보급소를 운영합니다. 주행 상황은 학부모에게 공유합니다.</p>
             </div>
-            <div class="flex flex-wrap gap-3">
-              <a href="https://m.blog.naver.com/bikecoop/224494982145" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-xl font-semibold text-sm transition">블로그 원문 보기 →</a>
-              <a href="https://smartstore.naver.com/bikecoop2014/products/13901651039" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl font-semibold text-sm transition">신청 안내 보기 →</a>
-              <a href="tel:0312717771" class="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 px-5 py-3 rounded-xl font-semibold text-sm transition">문의 031-271-7771</a>
+            <div class="bg-white p-6 md:p-8 rounded-2xl border border-emerald-100 shadow-sm">
+              <h3 class="text-lg font-bold text-slate-900 mb-3">참가 비용</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" style="word-break:keep-all">가입비 30만 원(사전 OT·인증수첩 포함)과 참여 회차별 비용을 납부합니다. 수도권 당일 15만 원, 이외 지역 당일 20만 원, 1박 2일 35만 원, 제주 3박 4일 60만 원입니다.</p>
             </div>
-            <p class="text-xs text-slate-500">주관: 전국자전거학교연합회 / 자전거문화사회적협동조합(바이쿱)</p>
+            <div class="bg-white p-6 md:p-8 rounded-2xl border border-emerald-100 shadow-sm">
+              <h3 class="text-lg font-bold text-slate-900 mb-3">문의</h3>
+              <div class="space-y-3">
+                <a href="https://pf.kakao.com/_NGvkX/chat" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#FEE500] hover:bg-[#f5dc00] text-[#3C1E1E] px-5 py-3 rounded-xl font-bold text-sm transition" style="word-break:keep-all"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> 카카오톡 문의(바이쿱)</a>
+                <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-800" style="word-break:keep-all">
+                  <i class="fa-solid fa-phone text-emerald-600" aria-hidden="true"></i>
+                  <span>전화 문의</span>
+                  <a href="tel:0312717771" class="underline hover:text-emerald-600">031-271-7771</a>
+                  <span class="text-emerald-300" aria-hidden="true">/</span>
+                  <a href="tel:01043765553" class="underline hover:text-emerald-600">010-4376-5553</a>
+                </div>
+                <a href="https://m.blog.naver.com/bikecoop/224494982145" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-xl font-semibold text-sm transition">블로그 원문 보기 →</a>
+              </div>
+              <p class="text-xs text-slate-500 mt-4" style="word-break:keep-all">주관: 전국자전거학교연합회 / 자전거문화사회적협동조합(바이쿱)</p>
+            </div>
           </div>
         </div>
-        <div class="mt-10 grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+
+        <div class="mt-10 grid md:grid-cols-3 gap-6">
+          <figure class="bg-white p-3 rounded-2xl border border-emerald-100 shadow-sm">
+            <img src="images/grand-slam-poster.jpg" alt="바이쿱 2027 자전거 국토종주 1년 대장정 모집 안내 이미지" class="w-full rounded-xl" loading="lazy">
+            <figcaption class="text-xs text-slate-500 p-3">출처: 바이쿱 공식 블로그, 2026.11.27</figcaption>
+          </figure>
           <figure class="bg-white p-3 rounded-2xl border border-emerald-100 shadow-sm"><img src="images/grand-slam-course.png" alt="바이쿱 2027 국토종주 그랜드슬램 연간 코스 안내" class="w-full rounded-xl" loading="lazy"><figcaption class="text-sm text-slate-600 p-3">연간 코스 안내 · 바이쿱 공식 블로그</figcaption></figure>
           <figure class="bg-white p-3 rounded-2xl border border-emerald-100 shadow-sm"><img src="images/grand-slam-safety.jpg" alt="바이쿱 국토종주 안전 지원 시스템 안내" class="w-full rounded-xl" loading="lazy"><figcaption class="text-sm text-slate-600 p-3">안전 지원 안내 · 바이쿱 공식 블로그</figcaption></figure>
         </div>
@@ -1809,7 +1927,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 
 
 <style>
-.nowon-day{min-height:78px;padding:7px;border:1px solid #e2e8f0;border-radius:12px;text-align:left;background:#fff;color:#334155;font-size:13px;font-weight:700;transition:border-color .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.nowon-day:hover:not(:disabled){border-color:#10b981;box-shadow:0 2px 8px #04785714}.nowon-day[aria-pressed="true"]{border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #10b981}.nowon-day:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}.nowon-day:focus-visible,.nowon-slot:focus-visible{outline:3px solid #059669;outline-offset:2px}.nowon-slot[aria-pressed="true"]{background:#059669;color:#fff;border-color:#059669}.nowon-slot:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}.nowon-day-status{font-size:10px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.nowon-day-free{color:#047857}.nowon-day-booked{color:#b45309}.nowon-day-muted{color:#94a3b8}.nowon-slot-status{line-height:1.1}.nowon-slot-time{display:block;margin-top:2px;font-size:11px;font-weight:500;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;opacity:.85}.nowon-monday-notice{margin-top:8px;padding:8px 10px;border:1px solid #fde68a;border-radius:10px;background:#fffbeb;color:#92400e;font-size:12.5px;font-weight:700;line-height:1.45;text-align:left}.nowon-top-notice{max-width:48rem;margin:8px auto 0;padding:7px 12px;text-align:center;font-size:13px}.nowon-submit-ready{background:#059669!important;color:white!important;cursor:pointer!important}@media(max-width:550px){.nowon-day{min-height:78px;padding:4px;border-radius:9px}.nowon-slot{padding-left:2px;padding-right:2px}.nowon-slot-time{font-size:10.5px}.nowon-day-status{font-size:9px}#nowon-panel input,#reservation input,#reservation select{font-size:16px}}
+.nowon-day{min-height:78px;padding:7px;border:1px solid #e2e8f0;border-radius:12px;text-align:left;background:#fff;color:#334155;font-size:13px;font-weight:700;transition:border-color .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.nowon-day:hover:not(:disabled){border-color:#10b981;box-shadow:0 2px 8px #04785714}.nowon-day[aria-pressed="true"]{border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 2px #10b981}.nowon-day:disabled{background:#f8fafc;color:#94a3b8;cursor:not-allowed}.nowon-day:focus-visible,.nowon-slot:focus-visible{outline:3px solid #059669;outline-offset:2px}.nowon-slot[aria-pressed="true"]{background:#059669;color:#fff;border-color:#059669}.nowon-slot:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}.nowon-day-status{font-size:10px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.nowon-day-free{color:#047857}.nowon-day-booked{color:#b45309}.nowon-day-muted{color:#94a3b8}.nowon-slot-status{line-height:1.1}.nowon-slot-time{display:block;margin-top:2px;font-size:11px;font-weight:500;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;opacity:.85}.nowon-monday-notice{margin-top:8px;padding:8px 10px;border:1px solid #fde68a;border-radius:10px;background:#fffbeb;color:#92400e;font-size:12.5px;font-weight:700;line-height:1.45;text-align:left}.nowon-top-notice{max-width:48rem;margin:8px auto 0;padding:7px 12px;text-align:center;font-size:13px}.nowon-submit-ready{background:#059669!important;color:white!important;cursor:pointer!important}@media(max-width:550px){.nowon-day{min-height:78px;padding:4px;border-radius:9px}.nowon-slot{padding-left:2px;padding-right:2px}.nowon-slot-time{font-size:10.5px}.nowon-day-status{font-size:9px}#nowon-panel input,#reservation input,#reservation select{font-size:16px}#grand-slam-form input,#grand-slam-form select,#grand-slam-form textarea{font-size:16px}}
 /* 예약 확인 · 취소하기 */
 .bk-lookup{margin-top:20px;padding-top:20px;border-top:1px solid #f1f5f9}
 .bk-lookup-toggle{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border:1px solid #a7f3d0;border-radius:12px;background:#ecfdf5;color:#047857;font-size:14px;font-weight:700;cursor:pointer;text-align:left;line-height:1.4}
@@ -1846,6 +1964,9 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 .bk-lookup-confirm-yes{min-height:44px;padding:10px 14px;border:0;border-radius:12px;background:#dc2626;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
 .bk-lookup-confirm-yes:disabled{background:#fca5a5;cursor:not-allowed}
 .bk-lookup-confirm-no{min-height:44px;padding:10px 14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#334155;font-size:14px;font-weight:700;cursor:pointer}
+#grand-slam-form input,#grand-slam-form select,#grand-slam-form textarea{color:#0f172a;background:#fff;box-sizing:border-box}
+#grand-slam-form input:focus,#grand-slam-form select:focus,#grand-slam-form textarea:focus{outline:none;border-color:#10b981;box-shadow:0 0 0 2px #10b98133}
+#grand-slam-results-note{font-size:12px;color:#64748b;line-height:1.6;margin-top:8px;word-break:keep-all}
 </style>
 <style id="lesson-style">
 /* 개인·소그룹 강습 안내 — 어절 단위 줄바꿈(keep-all) 적용 */
@@ -1936,6 +2057,109 @@ body.editing #purchase-panel .product-photo-edit{display:block}
  document.querySelectorAll('[data-open-view="nowon"]').forEach(el=>el.addEventListener('click',()=>{if(!document.body.classList.contains('editing')){resetSelection();loadMonth()}}));window.addEventListener('focus',()=>{if(document.body.dataset.view==='nowon'&&!busy)loadMonth()});resetSelection();loadMonth();window.__bkRefreshNowon=loadMonth;
 })();
 </script>
+<script>
+/* 국토종주 그랜드슬램 자체 신청 폼 + 신청 확인 */
+(function(){
+  var form=document.getElementById('grand-slam-form'); if(!form) return;
+  var submit=document.getElementById('grand-slam-submit'), result=document.getElementById('grand-slam-result');
+  var bridge=(typeof API_URL==='string'&&!!API_URL);
+  var busy=false;
+  function setResult(text, ok){ if(!result) return; result.textContent=text||''; result.className='text-sm leading-relaxed mt-4 '+(text?(ok?'text-emerald-700 font-semibold':'text-red-600'):''); }
+  function sync(){
+    var ready=bridge&&!busy;
+    submit.disabled=!ready;
+    submit.classList.toggle('bg-emerald-600',ready); submit.classList.toggle('hover:bg-emerald-700',ready); submit.classList.toggle('text-white',ready);
+    submit.classList.toggle('bg-slate-300',!ready); submit.classList.toggle('text-slate-700',!ready); submit.classList.toggle('cursor-not-allowed',!ready);
+    submit.textContent=busy?'신청 중...':!bridge?'신청 접수 준비 중':'국토종주 신청하기';
+  }
+  function val(id){ var el=document.getElementById(id); return el?String(el.value||'').trim():''; }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!bridge||busy) return;
+    var student=val('gs-student'), grade=val('gs-grade'), guardian=val('gs-guardian'), phone=val('gs-phone'), region=val('gs-region'), hope=val('gs-hope'), bike=val('gs-bike'), memo=val('gs-memo');
+    var consent=document.getElementById('gs-consent');
+    if(!student){ setResult('학생 이름을 입력해 주세요.',false); document.getElementById('gs-student').focus(); return; }
+    if(!grade){ setResult('학년을 선택해 주세요.',false); document.getElementById('gs-grade').focus(); return; }
+    if(!guardian){ setResult('보호자 성함을 입력해 주세요.',false); document.getElementById('gs-guardian').focus(); return; }
+    var phoneDigits=phone.replace(/\D/g,'');
+    if(phoneDigits.length<8||phoneDigits.length>11){ setResult('보호자 연락처를 정확히 입력해 주세요. (숫자 8~11자리)',false); document.getElementById('gs-phone').focus(); return; }
+    if(!region){ setResult('거주 지역을 입력해 주세요. (예: 수원시 영통구)',false); document.getElementById('gs-region').focus(); return; }
+    if(!hope){ setResult('희망 구분을 선택해 주세요.',false); document.getElementById('gs-hope').focus(); return; }
+    if(!consent.checked){ setResult('개인정보 수집·이용에 동의해 주세요.',false); consent.focus(); return; }
+    var request={ student:student, grade:grade, guardian:guardian, phone:phone, region:region, hope:hope, bike:bike, memo:memo, consent:true };
+    busy=true; setResult('신청을 보내고 있습니다...',true); sync();
+    apiCall('reserve',{ type:'grand_slam', payload:JSON.stringify(request) }).then(function(res){
+      busy=false;
+      if(res&&res.ok){
+        if(res.code==='DUPLICATE'){
+          setResult('이미 접수된 신청입니다. 접수번호 '+(res.receiptNo||'-')+' · 담당자가 확인 후 연락드립니다.',true);
+        }else{
+          setResult('신청이 접수되었습니다. 접수번호 '+(res.receiptNo||'-')+' · 담당자가 확인 후 연락드립니다.',true);
+          form.reset();
+        }
+      }else{
+        var guide={ BAD_STUDENT:'학생 이름을 다시 확인해 주세요.', BAD_GRADE:'학년을 다시 선택해 주세요.', BAD_GUARDIAN:'보호자 성함을 입력해 주세요.', BAD_PHONE:'보호자 연락처를 다시 확인해 주세요.', BAD_REGION:'거주 지역을 입력해 주세요.', BAD_HOPE:'희망 구분을 다시 선택해 주세요.', BAD_BIKE:'자전거 보유 여부를 다시 선택해 주세요.', BAD_CONSENT:'개인정보 수집·이용에 동의해 주세요.', BUSY:'접수가 몰리고 있습니다. 잠시 후 다시 시도해 주세요.' };
+        setResult(guide[res&&res.code]||'신청을 완료하지 못했습니다. 전화(031-271-7771 · 010-4376-5553)나 카카오톡으로 문의해 주세요.',false);
+      }
+      sync();
+    }).catch(function(){
+      busy=false;
+      setResult('서버 응답을 확인하지 못했습니다. 전화(031-271-7771 · 010-4376-5553)로 문의해 주세요.',false);
+      sync();
+    });
+  });
+  sync();
+
+  var lroot=document.getElementById('grand-slam-lookup');
+  if(lroot){
+    var toggle=document.getElementById('grand-slam-lookup-toggle'), body=document.getElementById('grand-slam-lookup-body');
+    var lform=document.getElementById('grand-slam-lookup-form'), lstatus=document.getElementById('grand-slam-lookup-status'), lres=document.getElementById('grand-slam-lookup-results');
+    var lsubmit=document.getElementById('grand-slam-lookup-submit'), lname=document.getElementById('grand-slam-lookup-name'), lphone=document.getElementById('grand-slam-lookup-phone');
+    var lopen=false, lbusy=false;
+    function setLStatus(text, kind){ lstatus.textContent=text||''; lstatus.className='bk-lookup-status'+(kind?' '+kind:''); }
+    function mk(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined&&text!==null) e.textContent=text; return e; }
+    toggle.addEventListener('click',function(){ lopen=!lopen; body.hidden=!lopen; lroot.classList.toggle('is-open',lopen); toggle.setAttribute('aria-expanded',String(lopen)); });
+    lform.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(lbusy) return;
+      var name=lname.value.trim(), phone=lphone.value.trim(), pd=phone.replace(/\D/g,'');
+      if(!name){ lres.replaceChildren(); setLStatus('학생 이름을 입력해 주세요.','err'); lname.focus(); return; }
+      if(pd.length<8||pd.length>11){ lres.replaceChildren(); setLStatus('보호자 연락처를 정확히 입력해 주세요. (숫자 8~11자리)','err'); lphone.focus(); return; }
+      if(typeof apiCall!=='function'){ setLStatus('신청 확인 기능을 준비 중입니다. 전화로 문의해 주세요.','err'); return; }
+      lbusy=true; lsubmit.disabled=true; lres.replaceChildren(); setLStatus('신청 내역을 확인하고 있습니다...','');
+      apiCall('lookup',{ type:'grand_slam', name:name, phone:phone }).then(function(res){
+        lbusy=false; lsubmit.disabled=false;
+        if(!res||res.action!=='lookup'||!Array.isArray(res.items)){ setLStatus('신청 확인 기능을 서버에 반영하는 중입니다. 급한 확인은 전화(031-271-7771 · 010-4376-5553)로 문의해 주세요.','err'); return; }
+        if(!res.ok){
+          var code=res.code;
+          if(code==='BAD_PHONE') setLStatus('보호자 연락처를 정확히 입력해 주세요. (숫자 8~11자리)','err');
+          else if(code==='BAD_NAME') setLStatus('학생 이름을 입력해 주세요.','err');
+          else setLStatus('신청 내역을 확인하지 못했습니다. 잠시 후 다시 시도하거나 전화(031-271-7771)로 문의해 주세요.','err');
+          return;
+        }
+        if(!res.items.length){ setLStatus('일치하는 신청 내역을 찾지 못했습니다. 학생 이름과 보호자 연락처를 확인해 주세요.','err'); return; }
+        setLStatus('신청 내역을 '+res.items.length+'건 찾았습니다.','');
+        res.items.forEach(function(item){
+          var card=mk('div','bk-lookup-card');
+          card.appendChild(mk('div','bk-lookup-card-title',item.student+' ('+item.grade+') · '+item.receiptNo));
+          card.appendChild(mk('div','bk-lookup-card-meta','접수일시 '+item.receivedAt));
+          card.appendChild(mk('div','bk-lookup-card-meta','희망 구분: '+item.hope));
+          if(item.bike) card.appendChild(mk('div','bk-lookup-card-meta','자전거: '+item.bike));
+          card.appendChild(mk('div','bk-lookup-card-meta','상태: '+item.status));
+          lres.appendChild(card);
+        });
+        var note=mk('div',null,'신청 내용 변경·취소는 전화(031-271-7771 · 010-4376-5553)나 카카오톡 문의로 연락해 주세요.');
+        note.id='grand-slam-results-note';
+        lres.appendChild(note);
+      }).catch(function(){
+        lbusy=false; lsubmit.disabled=false;
+        setLStatus('서버 응답을 확인하지 못했습니다. 잠시 후 다시 시도하거나 전화(031-271-7771)로 문의해 주세요.','err');
+      });
+    });
+  }
+})();
+</script>
+
 <script>
 /* 예약 확인 · 취소하기 (노원구 어린이교통공원 · 학교 교육 공통) */
 (function(){
@@ -2279,7 +2503,7 @@ body.editing #purchase-panel .product-photo-edit{display:block}
 </script>
 
 <script>
-/* #history · #about 딥링크: 조합소개 화면을 열고 해당 위치로 이동 */
+/* #history · #about · #nowon · #grand-slam 딥링크: 해당 화면을 열고 그 위치로 이동 */
 (function () {
     function openFromHash() {
         var id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
@@ -2301,6 +2525,17 @@ body.editing #purchase-panel .product-photo-edit{display:block}
                 var np = document.getElementById('nowon-panel');
                 if (np) {
                     var y = np.getBoundingClientRect().top + window.pageYOffset - 80;
+                    window.scrollTo(0, Math.max(0, y));
+                }
+            });
+            return;
+        }
+        if (id === 'grand-slam' || id === 'tour' || id === 'tour-details') {
+            document.body.dataset.view = 'tour';
+            requestAnimationFrame(function () {
+                var gs = document.getElementById('grand-slam');
+                if (gs) {
+                    var y = gs.getBoundingClientRect().top + window.pageYOffset - 80;
                     window.scrollTo(0, Math.max(0, y));
                 }
             });

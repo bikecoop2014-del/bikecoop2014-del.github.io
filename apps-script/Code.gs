@@ -1,9 +1,9 @@
 /**
  * 바이쿱(자전거문화사회적협동조합) 홈페이지 신청 접수 · Google Apps Script
  * ------------------------------------------------------------------
- * 홈페이지(https://bikecoop.or.kr/)의 신청 폼(학교 교육 · 노원구 어린이교통공원 · 개인·소그룹 강습)을 받아
+ * 홈페이지(https://bikecoop.or.kr/)의 신청 폼(학교 교육 · 노원구 어린이교통공원 · 국토종주 그랜드슬램 · 개인·소그룹 강습)을 받아
  *  1) 구글 시트 '바이쿱_홈페이지_신청내역'의 탭에 기록하고
- *  2) 구글 캘린더(기본 캘린더)에 일정을 등록합니다.
+ *  2) 구글 캘린더(기본 캘린더)에 일정을 등록합니다. (국토종주 그랜드슬램은 날짜가 정해진 예약이 아니어서 캘린더 일정 없이 시트·알림 메일만 처리)
  *
  * 시트 URL: https://docs.google.com/spreadsheets/d/1lky5rOi2fk7TJDAzWBF7AC9Ut49ZVegtrWZ1BDmP7DY/edit
  * 배포 방법은 같은 폴더의 README.md 를 참고하세요.
@@ -11,13 +11,16 @@
  * 프런트엔드가 기대하는 응답 형식
  *  - 조회(GET): ?action=availability&type=nowon|school&month=YYYY-MM[&callback=함수명]
  *      {ok:true, month, type, capacity, reserved:{ 'YYYY-MM-DD': ['오전반', ...] | 숫자 }}
- *  - 접수(GET/POST): action=reserve, type=nowon|school|lesson, data(JSON)
+ *  - 접수(GET/POST): action=reserve, type=nowon|school|grand_slam|lesson, data(JSON)
  *      {ok:true, code:'OK'|'DUPLICATE', date, slot?|time?} / {ok:false, code:'ALREADY_BOOKED'|'FULL'|...}
+ *      (grand_slam 접수는 {ok:true, code:'OK'|'DUPLICATE', receiptNo:'GS-YYYYMMDD-NNN', type:'grand_slam'})
  *  - 예약 조회(GET/POST): action=lookup, type=nowon|school|lesson, date=YYYY-MM-DD, name(기관·학교명 / 신청자 이름), phone
  *      {ok:true, action:'lookup', type, items:[{ date, slot, organization, people, canCancel, cancelReason? }]}
  *      (school 항목: { date, region, school, classCount, studentCount, canCancel, cancelReason? })
  *      (lesson 항목: { date, time, course, payment, canCancel, cancelReason? })
- *  - 예약 취소(GET/POST): action=cancel, type=nowon|school|lesson, date, name, phone [, slot|time]
+ *      (grand_slam 조회: date 없이 name(학생 이름) + phone(보호자 연락처)
+ *       {ok:true, action:'lookup', type:'grand_slam', items:[{ receiptNo, student, grade, hope, bike, status, receivedAt }]})
+ *  - 예약 취소(GET/POST): action=cancel, type=nowon|school|lesson, date, name, phone [, slot|time]   (grand_slam 은 온라인 취소 없음 — CANCEL_UNSUPPORTED)
  *      {ok:true, action:'cancel', code:'CANCELLED', type, date, slot?|time?, calendarDeleted}
  *      / {ok:false, action:'cancel', code:'CANCEL_CLOSED'|'NOT_FOUND'|'AMBIGUOUS'|'BAD_...'|'BUSY'}
  *  - callback 이 있으면 JSONP(자바스크립트)로 감싸 돌려줍니다. (GitHub Pages → Apps Script 교차 출처 대응)
@@ -30,6 +33,7 @@
  *  - 노원구예약: 접수시각 / 교육일 / 반 / 기관·학교명 / 담당자 / 연락처 / 인원 / 상태 / 일정ID
  *  - 학교교육신청: 접수시각 / 교육일 / 지역 / 학교명 / 학급수 / 학생수 / 담당 선생님 연락처 / 강사단 / 상태 / 일정ID
  *  - 개인강습예약: 접수시각 / 상태 / 과정 / 희망날짜 / 희망시간 / 이름 / 연령/대상 / 연락처 / 결제방식 / 금액 / 요청사항 / 일정ID / 취소시각 / 문자발송
+ *  - 국토종주신청: 접수일시 / 접수번호 / 상태 / 학생이름 / 학년 / 보호자성함 / 연락처 / 거주지역 / 희망구분 / 자전거보유 / 메모 / 문자발송
  */
 
 // ─── 설정 ────────────────────────────────────────────────────────────
@@ -38,7 +42,15 @@ const TZ = 'Asia/Seoul';
 const SHEET_NOWON = '노원구예약';
 const SHEET_SCHOOL = '학교교육신청';
 const SHEET_LESSON = '개인강습예약';
+const SHEET_GRAND = '국토종주신청';
 const NOWON_SLOTS = ['오전반', '오후 1반', '오후 2반'];
+
+// 국토종주 그랜드슬램 신청 (2027-01-01 추가) — 날짜 예약이 아닌 프로그램 신청 접수
+//  - 학년: 초5 / 초6 / 중1, 희망 구분: 2027 그랜드슬램 신청 (사전 OT 포함) / 사전 상담 후 결정
+//  - 자전거 보유 여부(선택): 보유 / 미보유·대여 문의, 개인정보 수집·이용 동의 필수
+const GRAND_GRADES = ['초5', '초6', '중1'];
+const GRAND_HOPES = ['2027 그랜드슬램 신청 (사전 OT 포함)', '사전 상담 후 결정'];
+const GRAND_BIKES = ['보유', '미보유·대여 문의'];
 const SCHOOL_CAPACITY_PER_DAY = 2;   // 학교 교육: 하루 최대 2팀
 
 // 개인·소그룹 강습 — 과정 2종 · 수업 방식 5종 (2026-12-28 진태 님 확정)
@@ -63,7 +75,7 @@ const LESSON_COURSES = {
   }
 };
 const LESSON_DEFAULT_FORMAT = '50x4';
-// 결제 방법 — 스마트스토어 안내 없음, '수원페이'는 카드형만 (모바일형 제외)
+// 결제 방법 — 온라인 판매 링크 안내 없음, '수원페이'는 카드형만 안내
 const LESSON_PAYMENTS = {
   card: '현장 결제 (카드)',
   suwonpay: '현장 결제 (수원페이 카드형)',
@@ -147,6 +159,7 @@ function output_(obj, callback) {
 function availability_(month, type) {
   const m = normalizeMonth_(month);
   if (!m) return { ok: false, code: 'BAD_MONTH' };
+  if (normalizeType_(type) === 'grand') return { ok: false, code: 'UNSUPPORTED_TYPE' };   // 국토종주는 달력 예약 현황 없음
   const sheet = getSheet_(type);
   const rows = readRows_(sheet);
   const reserved = {};
@@ -180,6 +193,7 @@ function reserve_(type, data) {
     const kind = normalizeType_(type);
     if (kind === 'school') return reserveSchool_(data || {});
     if (kind === 'lesson') return reserveLesson_(data || {});
+    if (kind === 'grand') return reserveGrand_(data || {});
     return reserveNowon_(data || {});
   } finally {
     lock.releaseLock();
@@ -457,10 +471,102 @@ function createLessonEvent_(course, fmt, headcount, courseLabel, date, time, nam
   return cal.createAllDayEvent(title, parseDate_(date), { description: description });
 }
 
+// ─── 국토종주 그랜드슬램 신청 접수 (국토종주신청 탭) ─────────────────────
+// 날짜 예약이 아닌 프로그램 신청이므로 캘린더 일정 없이 시트에 기록하고 알림 메일을 보냅니다.
+function reserveGrand_(d) {
+  const student = clean_(d.student, 40);
+  const grade = normalizeGrandGrade_(d.grade);
+  const guardian = clean_(d.guardian, 40);
+  const phone = clean_(d.phone, 20);
+  const phoneKey = digits_(phone);
+  const region = clean_(d.region, 60);
+  const hope = normalizeGrandHope_(d.hope);
+  const bike = normalizeGrandBike_(d.bike);
+  const memo = clean_(d.memo !== undefined && d.memo !== null ? d.memo : d.requests, 500);
+  const consent = isConsent_(d.consent !== undefined && d.consent !== null ? d.consent : d.agree);
+
+  if (!student) return { ok: false, code: 'BAD_STUDENT' };
+  if (!grade) return { ok: false, code: 'BAD_GRADE' };
+  if (!guardian) return { ok: false, code: 'BAD_GUARDIAN' };
+  if (phoneKey.length < 8 || phoneKey.length > 11) return { ok: false, code: 'BAD_PHONE' };
+  if (!region) return { ok: false, code: 'BAD_REGION' };
+  if (!hope) return { ok: false, code: 'BAD_HOPE' };
+  if (bike === null) return { ok: false, code: 'BAD_BIKE' };
+  if (!consent) return { ok: false, code: 'BAD_CONSENT' };
+
+  const sheet = getSheet_('grand');
+  const rows = readRows_(sheet);
+  const now = new Date();
+
+  // 같은 신청(학생 이름 + 보호자 연락처)이 이미 들어와 있으면 중복 처리 (재전송·네트워크 재시도 대비)
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (isCancelled_(r[2])) continue;
+    if (digits_(r[6]) === phoneKey && normalizeName_(r[3]) === normalizeName_(student)) {
+      return { ok: true, code: 'DUPLICATE', receiptNo: String(r[1] || '').trim(), type: 'grand_slam' };
+    }
+  }
+
+  const receiptNo = nextGrandReceiptNo_(rows, now);
+  const rowIndex = sheet.getLastRow() + 1;
+  sheet.getRange(rowIndex, 1, 1, 12).setNumberFormat('@');
+  sheet.getRange(rowIndex, 1, 1, 12).setValues([[
+    stamp_(now), receiptNo, '접수', student, grade, guardian, phone, region, hope, bike, memo, ''
+  ]]);
+
+  notifyReserve_('grand', {
+    receiptNo: receiptNo, student: student, grade: grade, guardian: guardian, phone: phone,
+    region: region, hope: hope, bike: bike, memo: memo, now: now
+  });
+
+  return { ok: true, code: 'OK', receiptNo: receiptNo, type: 'grand_slam' };
+}
+
+// 접수번호 GS-YYYYMMDD-NNN (그날 접수 순번, 이미 있는 번호는 건너뜀)
+function nextGrandReceiptNo_(rows, now) {
+  const prefix = 'GS-' + Utilities.formatDate(now || new Date(), TZ, 'yyyyMMdd') + '-';
+  const used = {};
+  let seq = 0;
+  for (let i = 0; i < rows.length; i++) {
+    const no = String(rows[i][1] || '').trim();
+    if (no.indexOf(prefix) === 0) { used[no] = true; seq++; }
+  }
+  let candidate = prefix + pad3_(seq + 1);
+  while (used[candidate]) { seq++; candidate = prefix + pad3_(seq + 1); }
+  return candidate;
+}
+
+// 국토종주 신청 조회 — 학생 이름 + 보호자 연락처(숫자만). 전화번호·거주지역 등은 돌려주지 않습니다.
+function lookupGrand_(p) {
+  const name = normalizeName_(pickParam_(p, ['name', 'student']));
+  const phoneKey = digits_(pickParam_(p, ['phone', 'tel']));
+  if (!name) return { ok: false, action: 'lookup', code: 'BAD_NAME', type: 'grand_slam' };
+  if (phoneKey.length < 8 || phoneKey.length > 11) return { ok: false, action: 'lookup', code: 'BAD_PHONE', type: 'grand_slam' };
+  const rows = readRows_(getSheet_('grand'));
+  const items = [];
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (isCancelled_(r[2])) continue;
+    if (digits_(r[6]) !== phoneKey) continue;
+    if (normalizeName_(r[3]) !== name) continue;
+    items.push({
+      receiptNo: String(r[1] || '').trim(),
+      student: clean_(r[3], 40),
+      grade: clean_(r[4], 10),
+      hope: clean_(r[8], 60),
+      bike: clean_(r[9], 30),
+      status: clean_(r[2], 30),
+      receivedAt: String(r[0] || '').trim()
+    });
+  }
+  return { ok: true, action: 'lookup', type: 'grand_slam', items: items };
+}
+
 // ─── 예약 조회 (본인 확인: 날짜 + 기관/학교명 + 연락처) ─────────────
 function lookup_(type, params) {
   const kind = normalizeType_(type);
   const p = params || {};
+  if (kind === 'grand') return lookupGrand_(p);   // 국토종주: 날짜 없이 학생 이름 + 보호자 연락처로 조회
   const date = dateKey_(p.date);
   const name = normalizeName_(pickParam_(p, ['name', 'organization', 'school']));
   const phoneKey = digits_(pickParam_(p, ['phone', 'tel']));
@@ -525,6 +631,7 @@ function lookup_(type, params) {
 function cancel_(type, params) {
   const kind = normalizeType_(type);
   const p = params || {};
+  if (kind === 'grand') return { ok: false, action: 'cancel', code: 'CANCEL_UNSUPPORTED', type: 'grand_slam' };   // 국토종주는 온라인 취소 없음(전화·카카오톡 문의)
   const date = dateKey_(p.date);
   const name = normalizeName_(pickParam_(p, ['name', 'organization', 'school']));
   const phoneKey = digits_(pickParam_(p, ['phone', 'tel']));
@@ -657,6 +764,23 @@ function notifyReserve_(kind, d) {
         '',
         '시트: ' + SHEET_URL
       ]);
+    } else if (kind === 'grand') {
+      sendNotify_('[바이쿱 홈페이지] 국토종주 그랜드슬램 신청 접수 · ' + d.student + ' (' + d.grade + ')', [
+        '홈페이지에서 새 국토종주 그랜드슬램 신청이 접수되었습니다.',
+        '',
+        '유형: 자전거 국토종주 그랜드슬램',
+        '접수번호: ' + d.receiptNo,
+        '학생 이름: ' + d.student + ' (' + d.grade + ')',
+        '보호자 성함: ' + d.guardian,
+        '보호자 연락처: ' + d.phone,
+        '거주 지역: ' + d.region,
+        '희망 구분: ' + d.hope,
+        '자전거 보유: ' + (d.bike || '미선택'),
+        '요청·메모: ' + (d.memo || '없음'),
+        '접수시각: ' + stamp_(d.now),
+        '',
+        '시트: ' + SHEET_URL
+      ]);
     } else if (kind === 'lesson') {
       const isGroup = d.courseKey === 'group';
       sendNotify_('[바이쿱 홈페이지] 개인·소그룹 강습 예약 접수 · ' + d.date + ' ' + d.time + ' · ' + d.name + ' (' + d.badgeLabel + ' · ' + d.formatLabel + ')', [
@@ -780,9 +904,23 @@ function notifyCancel_(kind, r, date, cancelledStamp, calendarDeleted, now) {
 function getSheet_(type) {
   const kind = normalizeType_(type);
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const name = kind === 'school' ? SHEET_SCHOOL : kind === 'lesson' ? SHEET_LESSON : SHEET_NOWON;
+  const name = kind === 'school' ? SHEET_SCHOOL : kind === 'lesson' ? SHEET_LESSON : kind === 'grand' ? SHEET_GRAND : SHEET_NOWON;
   let sheet = ss.getSheetByName(name);
   if (!sheet) sheet = setupSheet_(ss, name, kind);
+  else if (kind === 'grand' && String(sheet.getRange(1, 1).getValue() || '').trim() === '') writeGrandHeader_(sheet);
+  return sheet;
+}
+
+// 국토종주신청 탭 머리글 (12열)
+function grandHeaders_() {
+  return ['접수일시', '접수번호', '상태', '학생이름', '학년', '보호자성함', '연락처', '거주지역', '희망구분', '자전거보유', '메모', '문자발송'];
+}
+
+function writeGrandHeader_(sheet) {
+  const headers = grandHeaders_();
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+  sheet.getRange('A:L').setNumberFormat('@');
+  sheet.setFrozenRows(1);
   return sheet;
 }
 
@@ -793,6 +931,8 @@ function setupSheet_(ss, name, kind) {
     headers = ['접수시각', '교육일', '지역', '학교명', '학급수', '학생수', '담당 선생님 연락처', '강사단', '상태', '일정ID'];
   } else if (kind === 'lesson') {
     headers = ['접수시각', '상태', '과정', '희망날짜', '희망시간', '이름', '연령/대상', '연락처', '결제방식', '금액', '요청사항', '일정ID', '취소시각', '문자발송'];
+  } else if (kind === 'grand') {
+    headers = grandHeaders_();
   } else {
     headers = ['접수시각', '교육일', '반', '기관·학교명', '담당자', '연락처', '인원', '상태', '일정ID'];
   }
@@ -802,6 +942,7 @@ function setupSheet_(ss, name, kind) {
     sheet.getRange('A:I').setNumberFormat('@');
     sheet.getRange('K:N').setNumberFormat('@');
   }
+  if (kind === 'grand') sheet.getRange('A:L').setNumberFormat('@');
   sheet.setFrozenRows(1);
   return sheet;
 }
@@ -830,7 +971,43 @@ function normalizeType_(type) {
   const t = String(type || '').trim().toLowerCase();
   if (t === 'school') return 'school';
   if (t === 'lesson' || t === 'lessonreservation' || t === 'private' || t === '개인강습') return 'lesson';
+  if (t === 'grand_slam' || t === 'grand-slam' || t === 'grandslam' || t === 'grand' || t === '국토종주' || t === '국토종주신청' || t === 'tour') return 'grand';
   return 'nowon';
+}
+
+// 국토종주 그랜드슬램 값 정리 — 학년(초5|초6|중1), 희망 구분(신청|상담), 자전거(보유|미보유·대여 문의, 빈 값 허용·잘못된 값은 null), 동의 여부
+function normalizeGrandGrade_(v) {
+  const s = clean_(v, 20).replace(/\s+/g, '').toLowerCase();
+  if (!s) return '';
+  for (let i = 0; i < GRAND_GRADES.length; i++) if (s === GRAND_GRADES[i].toLowerCase()) return GRAND_GRADES[i];
+  if (s === '초등5' || s === '초등5학년' || s === '초등학교5학년' || s === '초5학년' || s === '초등학교5' || s === '5') return '초5';
+  if (s === '초등6' || s === '초등6학년' || s === '초등학교6학년' || s === '초6학년' || s === '초등학교6' || s === '6') return '초6';
+  if (s === '중등1' || s === '중등1학년' || s === '중학교1학년' || s === '중1학년' || s === '중학교1' || s === '1') return '중1';
+  return '';
+}
+
+function normalizeGrandHope_(v) {
+  const s = clean_(v, 80);
+  if (!s) return '';
+  for (let i = 0; i < GRAND_HOPES.length; i++) if (s === GRAND_HOPES[i]) return GRAND_HOPES[i];
+  if (s.indexOf('상담') >= 0) return GRAND_HOPES[1];
+  if (s.indexOf('신청') >= 0 || s.indexOf('OT') >= 0 || s.indexOf('ot') >= 0 || s.indexOf('사전') >= 0) return GRAND_HOPES[0];
+  return '';
+}
+
+function normalizeGrandBike_(v) {
+  const s = clean_(v, 30);
+  if (!s) return '';
+  for (let i = 0; i < GRAND_BIKES.length; i++) if (s === GRAND_BIKES[i]) return GRAND_BIKES[i];
+  if (s.indexOf('대여') >= 0 || s.indexOf('미보유') >= 0 || s.indexOf('없') >= 0) return GRAND_BIKES[1];
+  if (s.indexOf('보유') >= 0 || s.indexOf('있') >= 0) return GRAND_BIKES[0];
+  return null;
+}
+
+function isConsent_(v) {
+  if (v === true || v === 1) return true;
+  const s = String(v === undefined || v === null ? '' : v).trim().toLowerCase();
+  return s === 'true' || s === '1' || s === 'y' || s === 'yes' || s === 'on' || s === '동의' || s === '동의합니다';
 }
 
 // 개인·소그룹 강습 값 정리: 과정(individual|group, 이전 weekday/weekend 호환), 수업 방식(50x4|100x2|200x1), 결제(키 또는 표시명), 희망시간(오전/오후 또는 HH:MM)
@@ -926,6 +1103,7 @@ function toInt_(v) {
 function isCancelled_(v) { return /취소/.test(String(v || '')); }
 
 function pad2_(n) { const s = String(n); return s.length < 2 ? '0' + s : s; }
+function pad3_(n) { var s = String(n); while (s.length < 3) s = '0' + s; return s; }
 
 function normalizeMonth_(month) {
   const s = String(month || '').trim();
@@ -954,11 +1132,11 @@ function todayKey_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd')
 function stamp_(d) { return Utilities.formatDate(d || new Date(), TZ, 'yyyy-MM-dd HH:mm'); }
 
 // ─── 점검용 (편집기에서 실행) ────────────────────────────────────────
-/** 시트 세 탭(노원구·학교교육·개인강습)과 헤더를 준비하고, 읽기 결과를 돌려줍니다. 처음 한 번 실행하세요. */
+/** 시트 네 탭(노원구·학교교육·개인강습·국토종주)과 헤더를 준비하고, 읽기 결과를 돌려줍니다. 처음 한 번 실행하세요. */
 function setup() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   const out = [];
-  [['nowon', SHEET_NOWON], ['school', SHEET_SCHOOL], ['lesson', SHEET_LESSON]].forEach(function (pair) {
+  [['nowon', SHEET_NOWON], ['school', SHEET_SCHOOL], ['lesson', SHEET_LESSON], ['grand', SHEET_GRAND]].forEach(function (pair) {
     const sheet = getSheet_(pair[0]);
     out.push(pair[1] + ': ' + sheet.getLastRow() + '행');
   });
@@ -972,7 +1150,7 @@ function testAvailability() {
   return JSON.stringify(availability_(month, 'nowon')) + '\n' + JSON.stringify(availability_(month, 'school'));
 }
 
-/** 쓰기 없이 예약 조회만 해 봅니다. (예: testLookup('2027-01-05', 'OO어린이집', '01000000000', 'nowon') / type='lesson'이면 이름 자리에 신청자 이름) */
+/** 쓰기 없이 예약 조회만 해 봅니다. (예: testLookup('2027-01-05', 'OO어린이집', '01000000000', 'nowon') / type='lesson'이면 이름 자리에 신청자 이름 / type='grand_slam'이면 이름 자리에 학생 이름) */
 function testLookup(date, organization, phone, type) {
   return JSON.stringify(lookup_(type || 'nowon', {
     date: date, name: organization, phone: phone
